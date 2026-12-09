@@ -1,3 +1,5 @@
+import '../data/ue5_lessons.dart';
+
 class GrammarTopic {
   final String id;
   final String title;
@@ -290,4 +292,5 @@ final List<GrammarTopic> grammarTopics = [
       {"type": "example", "french": "Ayez de la patience !", "translation": "Have patience !"}
     ],
   ),
+  ...ue5Grammar,
 ];

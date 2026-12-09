@@ -31,6 +31,8 @@ import '../verbs/verbs_page.dart';
 import '../words/photo_words_page.dart';
 import '../words/word_section_page.dart';
 import '../../services/ui_strings.dart';
+import '../exam/ue5_exam_page.dart';
+import '../../widgets/admin_gate.dart';
 
 void openPage(BuildContext context, Widget page) =>
     Navigator.push(context, MaterialPageRoute(builder: (_) => page));
@@ -136,6 +138,10 @@ class PracticeTab extends StatelessWidget {
       title: lp.translate('tab_practice'),
       intro: '',
       tiles: (context) => [
+        FeatureTile(emoji: '🎯', title: '🔒 ${tr(context, 'UE 5 exam')}', subtitle: 'Private: dates, checklist, subjects, my corrected essays, oral practice',
+            color: const Color(0xFF7B5CFF), onTap: () async {
+              if (await ensureAdmin(context) && context.mounted) openPage(context, const Ue5ExamPage());
+            }),
         FeatureTile(emoji: '🕵️', title: 'Le Dossier Bruxelles', subtitle: 'A night investigation in Brussels: your French is your only weapon',
             color: const Color(0xFFB8862E), onTap: openGame),
         FeatureTile(emoji: '📸', title: tr(context, 'Homework help'), subtitle: 'Photo of your homework: translation, hard words, checked answers',

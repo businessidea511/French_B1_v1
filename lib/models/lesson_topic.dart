@@ -1,3 +1,5 @@
+import '../data/ue5_lessons.dart';
+
 class LessonTopic {
   final String id;
   final String title;
@@ -76,4 +78,5 @@ final List<LessonTopic> lessonTopics = [
       {"type": "example", "french": "Elle cherche un emploi via Actiris.", "translation": "She is looking for a job via Actiris."}
     ],
   ),
+  ...ue5Lessons,
 ];

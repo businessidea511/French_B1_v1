@@ -1,0 +1,50 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:french_course_b1/data/exam_kit.dart';
+import 'package:french_course_b1/data/grammar_tricks.dart';
+import 'package:french_course_b1/data/ue5_exam.dart';
+import 'package:french_course_b1/models/grammar_topic.dart';
+import 'package:french_course_b1/models/lesson_topic.dart';
+
+void main() {
+  test('the two UE 5 chapters are lessons and the new grammar is in the grammar list', () {
+    final lessons = lessonTopics.map((l) => l.id).toSet();
+    expect(lessons, containsAll(['ue5_fetes', 'ue5_culture']));
+    final grammar = grammarTopics.map((g) => g.id).toSet();
+    for (final id in ['conseils', 'opinion_mode', 'pronoms_y_en', 'accord_pp', 'conjonctions_temps', 'indefinis', 'mise_en_relief', 'gerondif']) {
+      expect(grammar, contains(id));
+      expect(curatedTricksFor(id, ''), isNotNull, reason: id);
+    }
+    // Every chapter links only to grammar that exists.
+    for (final c in ue5Chapters) {
+      for (final id in c.grammarIds) {
+        expect(grammar, contains(id), reason: '${c.title}: $id');
+      }
+    }
+  });
+
+  test('UE 5 writing subjects are about 140 words and stay out of the public list', () {
+    final public = examSubjects.map((s) => s.id).toSet();
+    expect(ue5Subjects.any((s) => public.contains(s.id)), isFalse);
+    for (final s in ue5Subjects) {
+      expect(s.minWords <= 140 && s.maxWords >= 140, isTrue, reason: s.id);
+    }
+    expect(ue5Subjects.map((s) => s.id).toSet().length, ue5Subjects.length, reason: 'ids are unique');
+  });
+
+  test('each corrected essay has a subject to practise and explained corrections', () {
+    for (final e in ue5Essays) {
+      expect(ue5Subjects.any((s) => s.id == e.subjectId), isTrue, reason: e.title);
+      expect(e.fixes, isNotEmpty);
+      expect(e.corrected, isNot(e.original));
+      for (final f in e.fixes) {
+        expect(f.why, isNotEmpty);
+      }
+    }
+  });
+
+  test('the exam dates are in order', () {
+    for (var i = 1; i < ue5Calendar.length; i++) {
+      expect(ue5Calendar[i].day.isAfter(ue5Calendar[i - 1].day), isTrue);
+    }
+  });
+}

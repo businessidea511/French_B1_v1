@@ -1,0 +1,575 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../data/exam_kit.dart';
+import '../../data/roleplay_scenarios.dart';
+import '../../data/ue5_exam.dart';
+import '../../data/ue5_lessons.dart';
+import '../../models/grammar_topic.dart';
+import '../../models/lesson_topic.dart';
+import '../../services/admin_auth.dart';
+import '../../services/lessons_provider.dart';
+import '../../services/ui_strings.dart';
+import '../../theme/app_theme.dart';
+import '../../widgets/motion.dart';
+import '../../widgets/translated_text.dart';
+import '../../widgets/ui_kit.dart';
+import '../examen/examen_one_page.dart';
+import '../grammar/grammar_page.dart';
+import '../lessons/dynamic_lesson_page.dart';
+import '../roleplay/roleplay_page.dart';
+import 'writing_practice_page.dart';
+
+/// Everything for the UE 5 exam in one place: the dates, what each chapter
+/// asks (a checklist), writing subjects of about 140 words, Ahmad's corrected
+/// essays, the oral (plan, grading, topics with an AI examiner) and a full
+/// practice exam.
+class Ue5ExamPage extends StatefulWidget {
+  const Ue5ExamPage({super.key});
+
+  @override
+  State<Ue5ExamPage> createState() => _Ue5ExamPageState();
+}
+
+class _Ue5ExamPageState extends State<Ue5ExamPage> {
+  static const _prefKey = 'ue5_checked';
+  Set<String> _checked = {};
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((p) {
+      if (mounted) setState(() => _checked = (p.getStringList(_prefKey) ?? const []).toSet());
+    });
+  }
+
+  Future<void> _toggle(String key) async {
+    setState(() => _checked.contains(key) ? _checked.remove(key) : _checked.add(key));
+    final p = await SharedPreferences.getInstance();
+    await p.setStringList(_prefKey, _checked.toList());
+  }
+
+  void _open(Widget page) => Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+
+  GrammarTopic? _grammar(String id) {
+    final all = context.read<LessonsProvider>().allGrammar;
+    for (final g in all) {
+      if (g.id == id) return g;
+    }
+    for (final g in [...grammarTopics, ...ue5Grammar]) {
+      if (g.id == id) return g;
+    }
+    return null;
+  }
+
+  LessonTopic? _lesson(String id) {
+    for (final l in context.read<LessonsProvider>().allLessons) {
+      if (l.id == id) return l;
+    }
+    for (final l in ue5Lessons) {
+      if (l.id == id) return l;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!AdminAuth.isLoggedIn) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text('🔒 ${tr(context, 'Private page')}', style: TextStyle(color: AppTheme.textSecondary, fontSize: 18))),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: Text('🎯 ${tr(context, 'UE 5 exam')}')),
+      body: PageBody(
+        children: [
+          _countdown(),
+          SectionTitle(tr(context, 'How the exam works')),
+          _howItWorks(),
+          SectionTitle(tr(context, 'What you must know')),
+          for (final (i, c) in ue5Chapters.indexed) Entrance(index: i, child: _chapter(c)),
+          SectionTitle('✍️ ${tr(context, 'Writing: about 140 words')}'),
+          _writingTips(),
+          for (final s in ue5Subjects) _subjectCard(s),
+          SectionTitle('📝 ${tr(context, 'My essays, corrected')}'),
+          for (final e in ue5Essays) _essayCard(e),
+          SectionTitle('🎤 ${tr(context, 'Oral exam')}'),
+          _oralPlan(),
+          const SizedBox(height: 12),
+          for (final t in ue5OralTopics) _oralTopic(t),
+          SectionTitle('🎧 ${tr(context, 'Reading and listening')}'),
+          _comprehension(),
+        ],
+      ),
+    );
+  }
+
+  // ─── Dates ────────────────────────────────────────────────────────────────
+  Widget _countdown() {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final next = ue5Calendar.where((d) => !d.day.isBefore(today)).firstOrNull;
+    final days = next?.day.difference(today).inDays;
+    return GlassCard(
+      glow: AppTheme.primary,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (next != null)
+            Text(
+              days == 0 ? tr(context, 'Today!') : tr(context, '{n} days left', {'n': days}),
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900, color: AppTheme.textPrimary),
+            ),
+          const SizedBox(height: 10),
+          for (final d in ue5Calendar)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: 58,
+                    child: Text('${d.day.day.toString().padLeft(2, '0')}/${d.day.month.toString().padLeft(2, '0')}',
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(
+                            fontWeight: FontWeight.w900,
+                            color: d.day.isBefore(today) ? AppTheme.textTertiary : AppTheme.primary)),
+                  ),
+                  Expanded(
+                    child: TranslatedText(d.what,
+                        style: TextStyle(
+                            color: d.day.isBefore(today) ? AppTheme.textTertiary : AppTheme.textSecondary, height: 1.35)),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _howItWorks() {
+    const parts = [
+      ('📖', 'Reading', 'Understand a written text on a theme seen in class and answer questions about it.'),
+      ('🎧', 'Listening', 'Understand a video or an audio recording on a theme seen in class and answer questions.'),
+      ('✍️', 'Writing', 'Write a text of about 140 words on a theme seen in class. One hour.'),
+      ('🎤', 'Speaking, part 1', 'You get two subjects and choose one. You prepare for 10-15 minutes: a presentation (who? where? when? what? why?) and your opinion. Then you present it and the teacher asks you questions.'),
+      ('💬', 'Speaking, part 2', 'A discussion about your subject or a theme seen in class: traditions, good manners, stereotypes, reading, TV habits, ecology.'),
+    ];
+    return Column(
+      children: [
+        for (final (emoji, title, text) in parts)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: GlassCard(
+              radius: 18,
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(emoji, style: const TextStyle(fontSize: 24)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(tr(context, title),
+                            style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary, fontSize: 15)),
+                        const SizedBox(height: 4),
+                        TranslatedText(text, style: TextStyle(color: AppTheme.textSecondary, height: 1.4)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  // ─── Chapters ─────────────────────────────────────────────────────────────
+  Widget _chapter(Ue5Chapter c) {
+    final done = c.canDo.where((s) => _checked.contains('${c.title}|$s')).length;
+    final lesson = c.lessonId == null ? null : _lesson(c.lessonId!);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: GlassCard(
+        radius: 20,
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(c.emoji, style: const TextStyle(fontSize: 26)),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(c.title,
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppTheme.textPrimary)),
+                ),
+                Text('$done/${c.canDo.length}',
+                    style: TextStyle(fontWeight: FontWeight.w900, color: done == c.canDo.length ? AppTheme.success : AppTheme.textTertiary)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            for (final s in c.canDo)
+              InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => _toggle('${c.title}|$s'),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 5),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        _checked.contains('${c.title}|$s') ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
+                        size: 20,
+                        color: _checked.contains('${c.title}|$s') ? AppTheme.success : AppTheme.textTertiary,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(child: TranslatedText(s, style: TextStyle(color: AppTheme.textSecondary, height: 1.35))),
+                    ],
+                  ),
+                ),
+              ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                if (lesson != null)
+                  ActionChip(
+                    avatar: const Text('📖'),
+                    label: Text(tr(context, 'Lesson')),
+                    onPressed: () => _open(DynamicLessonPage(topic: lesson)),
+                  ),
+                for (final id in c.grammarIds)
+                  if (_grammar(id) case final g?)
+                    ActionChip(
+                      avatar: Text(g.icon),
+                      label: Text(g.title, textDirection: TextDirection.ltr),
+                      onPressed: () => _open(grammarPageFor(g)),
+                    ),
+              ],
+            ),
+            if (c.lessonId == null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: TranslatedText('Send the class pages of this chapter and it will get its own lesson.',
+                    style: TextStyle(color: AppTheme.textTertiary, fontSize: 12.5, height: 1.35)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─── Writing ──────────────────────────────────────────────────────────────
+  Widget _writingTips() {
+    return GlassCard(
+      radius: 18,
+      padding: const EdgeInsets.all(14),
+      child: TranslatedText(
+        'Plan: a greeting or an introduction, three short paragraphs with connectors (d\'abord, ensuite, de plus, enfin), then a conclusion with your opinion. '
+        'Show the chapter grammar: at least one subjonctif, a negative opinion (je ne pense pas que + subjonctif), a pronoun (y, en, lui, leur), a time conjunction. '
+        'Count your words: 120 to 160. Keep 5 minutes to check accents, agreements and verb endings.',
+        style: TextStyle(color: AppTheme.textSecondary, height: 1.45),
+      ),
+    );
+  }
+
+  Widget _subjectCard(ExamSubject s) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: () => _open(WritingEditorPage(subject: s)),
+        child: GlassCard(
+          radius: 20,
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(s.emoji, style: const TextStyle(fontSize: 26)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(s.title,
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary, fontSize: 15)),
+                    const SizedBox(height: 4),
+                    Text(s.instruction,
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(color: AppTheme.textSecondary, height: 1.4, fontSize: 13.5)),
+                  ],
+                ),
+              ),
+              Icon(Icons.edit_note_rounded, color: AppTheme.primary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _essayCard(Ue5Essay e) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: () => _open(Ue5EssayPage(essay: e)),
+        child: GlassCard(
+          radius: 20,
+          glow: AppTheme.warning,
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              Text(e.emoji, style: const TextStyle(fontSize: 26)),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(e.title,
+                        textDirection: TextDirection.ltr,
+                        style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary, fontSize: 15)),
+                    const SizedBox(height: 2),
+                    Text(tr(context, '{n} corrections', {'n': e.fixes.length}),
+                        style: TextStyle(color: AppTheme.textTertiary, fontSize: 13)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: AppTheme.textTertiary),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ─── Oral ─────────────────────────────────────────────────────────────────
+  Widget _oralPlan() {
+    const steps = [
+      ('1', 'Présentation générale', 'Qui ? Où ? Quand ? Quoi ? Pourquoi ? « Je voudrais vous présenter… »'),
+      ('2', 'Le déroulement', 'D\'abord… Ensuite, après avoir… Dès que… Pendant que… Enfin…'),
+      ('3', 'Si vous y participez…', '« …il faut que vous goûtiez / que vous respectiez… »'),
+      ('4', 'Mon avis', 'À mon avis… Ce qui me plaît, c\'est… Je ne pense pas que… Bien que…'),
+    ];
+    return GlassCard(
+      radius: 20,
+      glow: AppTheme.accent,
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TranslatedText('Part 1: your presentation. Prepare it in 10-15 minutes with this plan, then speak without reading (reading gets a failing mark).',
+              style: TextStyle(color: AppTheme.textPrimary, fontWeight: FontWeight.w700, height: 1.4)),
+          const SizedBox(height: 10),
+          for (final (n, title, text) in steps)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(radius: 12, backgroundColor: AppTheme.accent, child: Text(n, style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w900))),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(children: [
+                        TextSpan(text: '$title\n', style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary)),
+                        TextSpan(text: text, style: TextStyle(color: AppTheme.textSecondary, height: 1.4)),
+                      ]),
+                      textDirection: TextDirection.ltr,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 4),
+          TranslatedText('Graded out of 15: vocabulary /5, grammar /5, pronunciation and fluency /5.',
+              style: TextStyle(color: AppTheme.textTertiary, fontSize: 13, height: 1.35)),
+          const SizedBox(height: 10),
+          Text(tr(context, 'Part 2: the discussion. Practise each theme with the AI examiner:'),
+              style: TextStyle(color: AppTheme.textPrimary, fontWeight: FontWeight.w700, height: 1.4)),
+        ],
+      ),
+    );
+  }
+
+  Widget _oralTopic(Ue5OralTopic t) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: GlassCard(
+        radius: 20,
+        padding: const EdgeInsets.fromLTRB(14, 4, 14, 12),
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            leading: Text(t.emoji, style: const TextStyle(fontSize: 24)),
+            title: Text(t.title,
+                textDirection: TextDirection.ltr,
+                style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary, fontSize: 15)),
+            children: [
+              for (final q in t.questions)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('• ', style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.w900)),
+                      Expanded(child: Text(q, textDirection: TextDirection.ltr, style: TextStyle(color: AppTheme.textSecondary, height: 1.35))),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 6),
+              GlowButton(
+                label: tr(context, 'Practise with the AI examiner'),
+                icon: Icons.record_voice_over_rounded,
+                colors: [AppTheme.accent, AppTheme.primary],
+                onPressed: () => _open(RoleplayChatPage(scenario: _examiner(t))),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Scenario _examiner(Ue5OralTopic t) => Scenario(
+        'ue5_oral_${t.title.hashCode}',
+        t.emoji,
+        t.title,
+        'Answer the examiner like in the oral exam: give your opinion, a reason and an example each time, and use the subjonctif.',
+        'a friendly French teacher in Liège examining a B1 student at the oral exam (production orale en interaction) about « ${t.title} ». '
+            'Ask these questions one at a time, react to the answers, ask "Pourquoi ?" or for an example, and keep each turn short: ${t.questions.join(' | ')}',
+        'Bonjour ! On va parler un peu de ce thème : ${t.title.toLowerCase()}. ${t.questions.first}',
+      );
+
+  // ─── Comprehension ────────────────────────────────────────────────────────
+  Widget _comprehension() {
+    return GlassCard(
+      radius: 20,
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TranslatedText(
+            'The texts and recordings are about the themes seen in class. Read the questions first, then look for the answers; '
+            'with vrai / faux, find the sentence that proves it. Revise the vocabulary of the two lessons.',
+            style: TextStyle(color: AppTheme.textSecondary, height: 1.45),
+          ),
+          const SizedBox(height: 12),
+          GlowButton(
+            label: tr(context, 'Full practice exam'),
+            icon: Icons.quiz_rounded,
+            onPressed: () => _open(const ExamenOnePage()),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// One of Ahmad's essays: the corrected text, every correction explained, and the original.
+class Ue5EssayPage extends StatefulWidget {
+  final Ue5Essay essay;
+  const Ue5EssayPage({super.key, required this.essay});
+
+  @override
+  State<Ue5EssayPage> createState() => _Ue5EssayPageState();
+}
+
+class _Ue5EssayPageState extends State<Ue5EssayPage> {
+  bool _showOriginal = false;
+
+  int _words(String text) => RegExp(r"[\p{L}'’-]+", unicode: true).allMatches(text).length;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = widget.essay;
+    final subject = ue5Subjects.where((s) => s.id == e.subjectId).firstOrNull;
+    return Scaffold(
+      appBar: AppBar(title: Text(e.title, textDirection: TextDirection.ltr)),
+      body: PageBody(
+        children: [
+          SectionTitle('✅ ${tr(context, 'Corrected version')} · ${tr(context, '{n} words', {'n': _words(e.corrected)})}'),
+          GlassCard(
+            radius: 20,
+            glow: AppTheme.success,
+            padding: const EdgeInsets.all(16),
+            child: SelectableText(e.corrected,
+                textDirection: TextDirection.ltr,
+                style: TextStyle(fontSize: 16, height: 1.6, color: AppTheme.textPrimary)),
+          ),
+          const SizedBox(height: 10),
+          GlassCard(
+            radius: 18,
+            glow: AppTheme.warning,
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('💡', style: TextStyle(fontSize: 20)),
+                const SizedBox(width: 10),
+                Expanded(child: TranslatedText(e.tip, style: TextStyle(color: AppTheme.textSecondary, height: 1.4))),
+              ],
+            ),
+          ),
+          SectionTitle('🔧 ${tr(context, 'What was corrected')}'),
+          for (final f in e.fixes)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: GlassCard(
+                radius: 16,
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text.rich(
+                      TextSpan(children: [
+                        TextSpan(
+                            text: f.wrong,
+                            style: TextStyle(color: AppTheme.error, decoration: TextDecoration.lineThrough, fontWeight: FontWeight.w700)),
+                        TextSpan(text: '  →  ', style: TextStyle(color: AppTheme.textTertiary)),
+                        TextSpan(text: f.right, style: TextStyle(color: AppTheme.success, fontWeight: FontWeight.w900)),
+                      ]),
+                      textDirection: TextDirection.ltr,
+                    ),
+                    const SizedBox(height: 4),
+                    TranslatedText(f.why, style: TextStyle(color: AppTheme.textSecondary, fontSize: 13.5, height: 1.35)),
+                  ],
+                ),
+              ),
+            ),
+          const SizedBox(height: 6),
+          if (subject != null)
+            GlowButton(
+              label: tr(context, 'Write it again, timed, with a correction'),
+              icon: Icons.edit_note_rounded,
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => WritingEditorPage(subject: subject))),
+            ),
+          const SizedBox(height: 12),
+          TextButton.icon(
+            onPressed: () => setState(() => _showOriginal = !_showOriginal),
+            icon: Icon(_showOriginal ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+            label: Text(tr(context, 'My original text')),
+          ),
+          if (_showOriginal)
+            GlassCard(
+              radius: 18,
+              padding: const EdgeInsets.all(14),
+              child: SelectableText(e.original,
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(fontSize: 15, height: 1.55, color: AppTheme.textSecondary)),
+            ),
+        ],
+      ),
+    );
+  }
+}

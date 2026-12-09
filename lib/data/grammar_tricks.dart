@@ -1,3 +1,5 @@
+import 'ue5_tricks.dart';
+
 /// "Easy-peasy" memory cards for each grammar topic: the rule in one line,
 /// tricks to remember it, and the classic traps. Explanations are English
 /// (shown translated), examples are French.
@@ -81,6 +83,7 @@ class GrammarTricks {
 /// Hand-written tricks for the topics of the course. Custom topics are
 /// matched by words of their title (their id is random).
 const Map<String, GrammarTricks> curatedTricks = {
+  ...ue5Tricks,
   'present': GrammarTricks(
     'What happens now, habits and facts. Also for something that started in the past and is still true (with depuis).',
     [
