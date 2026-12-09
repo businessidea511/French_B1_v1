@@ -11,7 +11,9 @@ import '../../services/tts_service.dart';
 import '../../services/global_scroll_manager.dart';
 
 class ExamenOnePage extends StatefulWidget {
-  const ExamenOnePage({super.key});
+  /// A course's own themes, grammar and writing subjects; null = the general exam.
+  final ExamProfile? exam;
+  const ExamenOnePage({super.key, this.exam});
   @override
   State<ExamenOnePage> createState() => _ExamenOnePageState();
 }
@@ -125,7 +127,7 @@ class _ExamenOnePageState extends State<ExamenOnePage> {
     setState(() => _examPhase = 'loading');
     try {
       final lp = Provider.of<LanguageProvider>(context, listen: false);
-      final exam = await DeepSeekService.generateExam(lp.currentLanguage.englishName);
+      final exam = await DeepSeekService.generateExam(lp.currentLanguage.englishName, exam: widget.exam);
       setState(() {
         _examData = exam;
         _examPhase = 'listening';
@@ -1140,15 +1142,15 @@ class _ExamenOnePageState extends State<ExamenOnePage> {
       _iBullet('Écoute A : Vrai / Faux / On ne sait pas (6 affirmations)'),
       _iBullet('Écoute B : Choix multiple a/b/c (5 questions)'),
       _iBullet('Écoute C : Association 4 dialogues → 1 situation parmi 6'),
-      _iBullet('Grammaire : 10 QCM (Conditionnel, Voix Passive, COD/COI, Impératif, Comparatif/Superlatif)'),
+      _iBullet('Grammaire : 10 QCM (${widget.exam?.grammarLabel ?? 'Conditionnel, Voix Passive, COD/COI, Impératif, Comparatif/Superlatif'})'),
       _iBullet('Compréhension écrite : 3 QCM sur un texte'),
       _iBullet('Expression écrite : 1 sujet corrigé par l\'IA'),
       const SizedBox(height: 32),
       _iTitle('QUE FAIRE ?'),
       const SizedBox(height: 14),
-      _iSub('Vocabulaire :', 'La santé et le travail.'),
+      _iSub('Vocabulaire :', widget.exam == null ? 'La santé et le travail.' : 'Les thèmes du cours (fêtes et traditions, vie culturelle, écologie).'),
       const SizedBox(height: 8),
-      _iSub('Grammaire :', 'Conditionnel, Voix Passive, COD/COI, L\'Impératif, et Comparatifs/Superlatifs.'),
+      _iSub('Grammaire :', widget.exam?.grammarLabel ?? 'Conditionnel, Voix Passive, COD/COI, L\'Impératif, et Comparatifs/Superlatifs.'),
       const SizedBox(height: 8),
       _iSub('Structure :', '1. Écoute (A: Vrai/Faux → B: QCM a/b/c → C: Dialogues)\n2. Grammaire (10 QCM)\n3. Lecture (3 QCM)\n4. Rédaction (corrigée par IA)'),
       const SizedBox(height: 44),

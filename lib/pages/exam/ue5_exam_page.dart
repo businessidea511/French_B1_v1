@@ -468,7 +468,7 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
           GlowButton(
             label: tr(context, 'Full practice exam'),
             icon: Icons.quiz_rounded,
-            onPressed: () => _open(const ExamenOnePage()),
+            onPressed: () => _open(const ExamenOnePage(exam: ue5ExamProfile)),
           ),
         ],
       ),

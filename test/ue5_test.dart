@@ -47,4 +47,16 @@ void main() {
       expect(ue5Calendar[i].day.isAfter(ue5Calendar[i - 1].day), isTrue);
     }
   });
+
+  test('the UE 5 practice exam asks only the grammar of the exam sheet', () {
+    final g = ue5ExamProfile.grammar;
+    for (final topic in ['subjonctif', 'COD / COI', 'y and en', 'time conjunctions']) {
+      expect(g, contains(topic));
+    }
+    // Comparatif, superlatif, conditionnel and passive were the previous course: only named as things NOT to test.
+    expect(g, contains('Do NOT test the comparatif, the superlatif'));
+    expect(RegExp(r'questions on (Comparatif|Conditionnel|La voix passive)').hasMatch(g), isFalse);
+    expect(ue5ExamProfile.grammarLabel.toLowerCase(), isNot(contains('comparatif')));
+    expect(ue5ExamProfile.writing, contains('Liège'));
+  });
 }

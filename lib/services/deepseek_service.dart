@@ -1666,7 +1666,38 @@ Explanations in $targetLanguage. NO META-TALK.'''
   }
 
   // ── Generate a complete FLE Exam covering Listening, Grammar, Reading, and Writing ──
-  static Future<Map<String, dynamic>> generateExam(String targetLanguage) async {
+  static const _defaultListening = '''   - Choose randomly between the theme "la santé" or "le travail".
+''';
+  static const _defaultReading = '''   - Generate a reading comprehension text (B1 level, ~120-180 words) in French.
+''';
+  static const _defaultGrammar = '''   - Create exactly 10 multiple-choice questions testing the following:
+     - 2 questions on Conditionnel (Conditionnel présent)
+     - 2 questions on La voix passive (Passive voice transformations/agreement)
+     - 2 questions on COD / COI (Direct/Indirect object pronouns: le, la, les, lui, leur, etc.)
+     - 2 questions on L'Impératif (Imperative mood: orders, advice, prohibition — tu/nous/vous forms, irregular imperatives: être→sois, avoir→aie, aller→va, savoir→sache)
+     - 2 questions on Comparatif & Superlatif (Comparison of superiority, inferiority, equality, and superlatives)
+   - COD/COI pronoun questions MUST identify the object noun's gender and number in the preceding sentence context before asking for the pronoun.
+     ✅ GOOD: "Marie parle à son professeur. Elle ___ téléphone souvent." (COI -> lui)
+     ❌ BAD: "Elle ___ téléphone." (unclear reference)
+   - Impératif questions MUST provide a clear context (order, advice, instruction) and test plausible confusions (e.g. tu/nous/vous forms and irregulars).
+   - Comparatif & Superlatif questions MUST include a clear comparison sign clue in parentheses at the end of the sentence to guide the student:
+     - Use "(+)" for comparison of superiority (e.g., plus, le plus, meilleur)
+     - Use "(-)" for comparison of inferiority (e.g., moins, le moins)
+     - Use "(=)" for comparison of equality (e.g., aussi, autant)
+     ✅ GOOD: "Paris est ___ grand que Lyon. (+)" (correct option: plus)
+     ✅ GOOD: "Marie est ___ grande que sa mère. (=)" (correct option: aussi)
+     ✅ GOOD: "Le train est ___ rapide que l'avion. (-)" (correct option: moins)
+     - Options must test: plus / moins / aussi / autant / meilleur / mieux.
+''';
+  static const _defaultWriting = r'''   - Choose exactly ONE of these three prompts randomly:
+     - Option A (health): "Écrivez des conseils à un ami pour prendre soin de sa santé." (Write advice to a friend to take care of their health)
+     - Option B (interview): "Écrivez des conseils pour réussir un entretien d'embauche." (Write advice about a job interview)
+     - Option C (career_shift): "Rédigez un essai sur une reconversion professionnelle. Présentez-vous avec votre carrière actuelle, la carrière vers laquelle vous souhaitez vous orienter et pourquoi, ainsi que vos projets d'avenir." (Write an essay about shifting careers: current career, target career, why, and future plans)
+   - Provide a "topic_id" (health, interview, or career_shift), a "topic_title" (in French), and a detailed "prompt" instruction in French and the student's language.
+''';
+
+  /// [exam] replaces the course parts of the default exam (themes, grammar, writing subjects).
+  static Future<Map<String, dynamic>> generateExam(String targetLanguage, {ExamProfile? exam}) async {
     try {
       final response = await _chat({
           'messages': [
@@ -1680,8 +1711,7 @@ The exam MUST consist of the following sections:
 1. LISTENING SECTION (Compréhension Orale) — 3 EXERCISES:
 
 EXERCISE A (Vrai / Faux / On ne sait pas):
-   - Choose randomly between the theme "la santé" or "le travail".
-   - Generate a main audio scenario (realistic spoken French, A2 level, ~100-140 words) a student would listen to.
+${exam?.listening ?? _defaultListening}   - Generate a main audio scenario (realistic spoken French, A2 level, ~100-140 words) a student would listen to.
    - Create exactly 6 statements about this scenario:
      - At least 2 must be TRUE (answer: "vrai").
      - At least 2 must be FALSE (answer: "faux").
@@ -1704,38 +1734,14 @@ EXERCISE C (Association Dialogues → Situations):
 
 
 2. GRAMMAR SECTION (Grammaire):
-   - Create exactly 10 multiple-choice questions testing the following:
-     - 2 questions on Conditionnel (Conditionnel présent)
-     - 2 questions on La voix passive (Passive voice transformations/agreement)
-     - 2 questions on COD / COI (Direct/Indirect object pronouns: le, la, les, lui, leur, etc.)
-     - 2 questions on L'Impératif (Imperative mood: orders, advice, prohibition — tu/nous/vous forms, irregular imperatives: être→sois, avoir→aie, aller→va, savoir→sache)
-     - 2 questions on Comparatif & Superlatif (Comparison of superiority, inferiority, equality, and superlatives)
-   - COD/COI pronoun questions MUST identify the object noun's gender and number in the preceding sentence context before asking for the pronoun.
-     ✅ GOOD: "Marie parle à son professeur. Elle ___ téléphone souvent." (COI -> lui)
-     ❌ BAD: "Elle ___ téléphone." (unclear reference)
-   - Impératif questions MUST provide a clear context (order, advice, instruction) and test plausible confusions (e.g. tu/nous/vous forms and irregulars).
-   - Comparatif & Superlatif questions MUST include a clear comparison sign clue in parentheses at the end of the sentence to guide the student:
-     - Use "(+)" for comparison of superiority (e.g., plus, le plus, meilleur)
-     - Use "(-)" for comparison of inferiority (e.g., moins, le moins)
-     - Use "(=)" for comparison of equality (e.g., aussi, autant)
-     ✅ GOOD: "Paris est ___ grand que Lyon. (+)" (correct option: plus)
-     ✅ GOOD: "Marie est ___ grande que sa mère. (=)" (correct option: aussi)
-     ✅ GOOD: "Le train est ___ rapide que l'avion. (-)" (correct option: moins)
-     - Options must test: plus / moins / aussi / autant / meilleur / mieux.
-   - Questions and options must be in French. Explication in $targetLanguage.
+${exam?.grammar ?? _defaultGrammar}   - Questions and options must be in French. Explication in $targetLanguage.
 
 3. READING SECTION (Compréhension Écrite):
-   - Generate a reading comprehension text (B1 level, ~120-180 words) in French.
-   - Create exactly 3 multiple-choice comprehension questions about this text in French.
+${exam?.reading ?? _defaultReading}   - Create exactly 3 multiple-choice comprehension questions about this text in French.
    - Options in French. Explication in $targetLanguage.
 
 4. WRITING SECTION (Expression Écrite):
-   - Choose exactly ONE of these three prompts randomly:
-     - Option A (health): "Écrivez des conseils à un ami pour prendre soin de sa santé." (Write advice to a friend to take care of their health)
-     - Option B (interview): "Écrivez des conseils pour réussir un entretien d'embauche." (Write advice about a job interview)
-     - Option C (career_shift): "Rédigez un essai sur une reconversion professionnelle. Présentez-vous avec votre carrière actuelle, la carrière vers laquelle vous souhaitez vous orienter et pourquoi, ainsi que vos projets d'avenir." (Write an essay about shifting careers: current career, target career, why, and future plans)
-   - Provide a "topic_id" (health, interview, or career_shift), a "topic_title" (in French), and a detailed "prompt" instruction in French and $targetLanguage.
-
+${(exam?.writing ?? _defaultWriting).replaceAll("the student's language", targetLanguage)}
 STRICT FORMATTING AND QUALITY RULES:
 - Grammar, Reading MCQ questions must have exactly 4 unique options. Listening Exercise B has exactly 3 options.
 - The "correct" index for 4-option questions must be 0, 1, 2, or 3. For 3-option listening B questions, 0, 1, or 2.
@@ -1795,7 +1801,7 @@ STRICT FORMATTING AND QUALITY RULES:
     ]
   },
   "writing": {
-    "topic_id": "health" or "interview" or "career_shift",
+    "topic_id": "a short id of the chosen prompt",
     "topic_title": "...",
     "prompt": "..."
   }
@@ -1880,4 +1886,16 @@ class AiAnswerTooLong implements Exception {
 
   @override
   String toString() => 'The AI answer was cut off because it was too long.';
+}
+
+/// The course-specific parts of the practice exam: listening themes, reading
+/// theme, the grammar of the 10 questions and the writing subjects (English
+/// instructions for the AI, written like the default ones).
+class ExamProfile {
+  final String listening;
+  final String reading;
+  final String grammar;
+  final String writing;
+  final String grammarLabel; // shown on the intro screen
+  const ExamProfile({required this.listening, required this.reading, required this.grammar, required this.writing, required this.grammarLabel});
 }

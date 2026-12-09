@@ -3,6 +3,7 @@
 // From the teacher's "Agenda des examens" sheet. French as it is; English is
 // translated by the app.
 
+import '../services/deepseek_service.dart';
 import 'exam_kit.dart';
 
 class Ue5Date {
@@ -236,3 +237,28 @@ const ue5OralTopics = [
     'Vous engagez-vous pour la planète ou pour une cause sociale ?',
   ]),
 ];
+
+/// The practice exam with the UE 5 exam sheet's themes, grammar and writing subjects.
+const ue5ExamProfile = ExamProfile(
+  grammarLabel: 'Subjonctif, indicatif ou subjonctif, pronoms (COD/COI, y, en), conjonctions de temps',
+  listening: '''   - Choose randomly ONE theme seen in class: a Belgian or foreign fête or tradition (le carnaval de Binche, la Saint-Nicolas, Noël, l'Aïd, gifts around the world), OR people debriefing a film, a show or a book, OR a talk about TV, series and streaming habits.
+''',
+  reading: '''   - Generate a reading comprehension text (B1 level, ~120-180 words) in French on a theme seen in class: a fête or tradition, learning a language and fitting in in Belgium, a book or film review, or audiovisual habits.
+''',
+  grammar: '''   - Create exactly 10 multiple-choice questions testing ONLY the grammar of this course:
+     - 2 questions on the subjonctif présent after necessity, will or feeling (il faut que, je veux que, je suis content que…), with irregular verbs (être, avoir, aller, faire, pouvoir, savoir, venir, prendre)
+     - 2 questions on indicatif or subjonctif after an opinion (je pense que + indicative / je ne pense pas que + subjonctif, je suis sûr que, espérer que + indicative, croyez-vous que + subjonctif), or the infinitive when the subject is the same (je suis content de partir)
+     - 2 questions on COD / COI pronouns (le, la, les, lui, leur), including the place before an infinitive and the past participle agreement with avoir
+     - 2 questions on the pronouns y and en
+     - 2 questions on time conjunctions (avant que + subjonctif, après que / dès que / quand + indicative, avant de + infinitive, après + infinitif passé)
+   - Pronoun questions MUST give the noun in a first sentence so the gender, number and preposition are clear.
+     ✅ GOOD: "Tu parles souvent à tes voisins ? Oui, je ___ parle souvent." (correct option: leur)
+   - Do NOT test the comparatif, the superlatif, the conditionnel, the passive voice or the imperative on its own.
+''',
+  writing: '''   - Choose exactly ONE of these three prompts randomly (about 140 words):
+     - Option A (fete): "Présentez une fête ou une tradition de votre pays : quand, où, qui, pourquoi, le déroulement de la journée, ce qu'il faut faire pour bien la vivre et votre avis."
+     - Option B (conseils): "Un ami arrive bientôt à Liège et veut apprendre le français. Écrivez-lui un message avec vos conseils. Utilisez au moins deux fois le subjonctif."
+     - Option C (film): "Votre ami Luc veut vous voir bientôt et vous demande de lui conseiller un film, une série ou un livre. Répondez-lui : proposez une sortie et conseillez-lui une œuvre en expliquant pourquoi."
+   - Provide a "topic_id" (fete, conseils, or film), a "topic_title" (in French), and a detailed "prompt" instruction in French and the student's language.
+''',
+);
