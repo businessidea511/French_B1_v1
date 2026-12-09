@@ -5,6 +5,7 @@ import '../../data/exam_kit.dart';
 import '../../data/roleplay_scenarios.dart';
 import '../../data/ue5_exam.dart';
 import '../../data/ue5_lessons.dart';
+import '../../data/ue5_notes.dart';
 import '../../models/grammar_topic.dart';
 import '../../models/lesson_topic.dart';
 import '../../services/admin_auth.dart';
@@ -85,6 +86,8 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
       body: PageBody(
         children: [
           _countdown(),
+          SectionTitle('📌 ${tr(context, 'The essentials')}'),
+          for (final n in ue5Notes) _note(n),
           SectionTitle(tr(context, 'How the exam works')),
           _howItWorks(),
           SectionTitle(tr(context, 'What you must know')),
@@ -147,6 +150,84 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
         ],
       ),
     );
+  }
+
+  // ─── The essentials ───────────────────────────────────────────────────────
+  Widget _note(Ue5Note n) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: GlassCard(
+        radius: 20,
+        padding: const EdgeInsets.fromLTRB(14, 2, 14, 10),
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            childrenPadding: EdgeInsets.zero,
+            leading: Text(n.emoji, style: const TextStyle(fontSize: 24)),
+            title: Text(n.title,
+                textDirection: TextDirection.ltr,
+                style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary, fontSize: 15.5)),
+            children: [
+              for (final l in n.lines) _noteLine(l),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _noteLine(NoteLine l) {
+    Widget fr(String text, {Color? color, bool strike = false}) => Text(text,
+        textDirection: TextDirection.ltr,
+        style: TextStyle(
+            color: color ?? AppTheme.textPrimary,
+            fontWeight: FontWeight.w700,
+            height: 1.45,
+            decoration: strike ? TextDecoration.lineThrough : null));
+    Widget en(String text) => TranslatedText(text, style: TextStyle(color: AppTheme.textSecondary, height: 1.4));
+    Widget box(Color color, String icon, List<Widget> children) => Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.10),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: color.withValues(alpha: 0.35)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(icon, style: const TextStyle(fontSize: 16)),
+              const SizedBox(width: 8),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children)),
+            ],
+          ),
+        );
+    final Widget child = switch (l.kind) {
+      NoteKind.rule => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (l.en.isNotEmpty) en(l.en),
+            if (l.fr.isNotEmpty)
+              Container(
+                margin: EdgeInsets.only(top: l.en.isEmpty ? 0 : 4),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(color: AppTheme.primary.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(10)),
+                child: fr(l.fr),
+              ),
+          ],
+        ),
+      NoteKind.warn => box(AppTheme.warning, '⚠️', [en(l.en), if (l.fr.isNotEmpty) fr(l.fr)]),
+      NoteKind.mistake => box(AppTheme.error, '❌', [
+          fr(l.wrong, color: AppTheme.error, strike: true),
+          const SizedBox(height: 2),
+          fr('✅ ${l.fr}', color: AppTheme.success),
+          const SizedBox(height: 4),
+          en(l.en),
+        ]),
+      NoteKind.use => box(AppTheme.success, '✍️', [en(l.en), const SizedBox(height: 4), fr(l.fr)]),
+    };
+    return Padding(padding: const EdgeInsets.only(bottom: 10), child: child);
   }
 
   Widget _howItWorks() {

@@ -246,7 +246,13 @@ const ue5Grammar = <GrammarTopic>[
         ["J'ai peur que le ministre soit déçu.", "J'ai peur de ne pas savoir quoi répondre."],
         ["Il est nécessaire que tu lises chaque jour.", "Il est nécessaire de lire chaque jour (everybody)."]
       ]},
-      {"type": "tipbox", "title": "de or nothing?", "content": "With être + adjective, avoir peur, c'est + adjective: de + infinitif (je suis ravi de, j'ai peur de, c'est important de). With vouloir, aimer, préférer, espérer, il faut: no de (je voudrais rentrer, il faut partir).", "color": "purple"}
+      {"type": "tipbox", "title": "de or nothing?", "content": "With être + adjective, avoir peur, c'est + adjective: de + infinitif (je suis ravi de, j'ai peur de, c'est important de). With vouloir, aimer, préférer, espérer, il faut: no de (je voudrais rentrer, il faut partir).", "color": "purple"},
+      {"type": "section_title", "emoji": "💬", "title": "À mon avis, selon moi, pour moi"},
+      {"type": "text", "content": "These short opinion words are followed by a comma and a normal sentence in the indicative. There is no « que » after them, and they keep the indicative even in the negative."},
+      {"type": "french_tipbox", "title": "Donner son avis", "frenchText": "À mon avis, … / Selon moi, … / Pour moi, … / D'après moi, … / Personnellement, … → in my opinion\nJe suis d'accord. / Je partage cet avis. → I agree\nJe ne suis pas d'accord. / Je ne partage pas cet avis. → I disagree\nJe suis plutôt d'accord. / Je suis en partie d'accord. → I partly agree\nD'un côté…, de l'autre… → on the one hand…, on the other…\nEn conclusion, … → to conclude", "color": "blue"},
+      {"type": "mistake", "wrong": "À mon avis que c'est une bonne idée.", "right": "À mon avis, c'est une bonne idée.", "why": "No que after à mon avis."},
+      {"type": "mistake", "wrong": "Selon moi, ce ne soit pas une bonne idée.", "right": "Selon moi, ce n'est pas une bonne idée.", "why": "selon moi keeps the indicative, even in the negative. Only « je ne pense pas que » takes the subjonctif."},
+      {"type": "mistake", "wrong": "Je ne pense pas que c'est vrai.", "right": "Je ne pense pas que ce soit vrai.", "why": "Negative opinion verb → subjonctif."}
     ],
   ),
   GrammarTopic(
@@ -332,13 +338,24 @@ const ue5Grammar = <GrammarTopic>[
         {"question": "Ils ont attendu le groupe ___ il sorte.", "options": ["aussitôt qu'", "jusqu'à ce qu'"], "correct": 1, "explanation": "sorte is subjonctif → jusqu'à ce que."},
         {"question": "___ les musiciens sont arrivés, les fans ont applaudi.", "options": ["Quand", "Pendant"], "correct": 0, "explanation": "Pendant needs a noun; with a verb: quand / pendant que."},
         {"question": "Il faut savoir nager avant ___ plonger.", "options": ["de", "que"], "correct": 0, "explanation": "Same subject → avant de + infinitif."}
-      ]}
+      ]},
+      {"type": "section_title", "emoji": "🔗", "title": "Other little words before « que »"},
+      {"type": "text", "content": "The same idea: if the action is not real yet or may not happen (a goal, a condition, despite something), use the subjonctif. A real fact or a cause → indicative."},
+      {"type": "table", "headers": ["+ subjonctif", "+ indicatif"], "rows": [
+        ["pour que, afin que (goal)", "parce que, puisque, comme (cause)"],
+        ["à moins que, à condition que (condition)", "alors que, tandis que (contrast)"],
+        ["bien que (although), sans que, de peur que", "depuis que, pendant que, dès que, après que"]
+      ]},
+      {"type": "example", "french": "Je t'explique pour que tu comprennes. · Bien qu'il pleuve, on sort.", "translation": "I explain so that you understand. · Although it's raining, we go out."},
+      {"type": "example", "french": "Je reste parce que je suis fatigué.", "translation": "I'm staying because I'm tired."},
+      {"type": "mistake", "wrong": "bien que je suis loin", "right": "bien que je sois loin", "why": "bien que + subjonctif."},
+      {"type": "mistake", "wrong": "pour que tu comprends", "right": "pour que tu comprennes", "why": "pour que + subjonctif."}
     ],
   ),
   GrammarTopic(
     id: 'indefinis',
     title: 'Les indéfinis',
-    subtitle: 'Chaque, plusieurs, aucun, n\'importe…',
+    subtitle: 'Chaque, chacun, personne, tout, tous…',
     icon: '🔢',
     description: 'Indefinite adjectives and pronouns: imprecise quantity, totality or none',
     content: [
@@ -360,7 +377,44 @@ const ue5Grammar = <GrammarTopic>[
       {"type": "text", "content": "n'importe qui, quoi, où, quand, comment, quel(le)(s) + noun, lequel / laquelle. It can be negative: Tu fais vraiment n'importe quoi ! (never with pourquoi)"},
       {"type": "example", "french": "Ils regardent des vidéos n'importe où, n'importe quand et sur n'importe quel appareil.", "translation": "They watch videos anywhere, anytime, on any device."},
       {"type": "section_title", "emoji": "🎙️", "title": "Pronunciation of tout / tous"},
-      {"type": "text", "content": "tout = [tou], but [tout] before a vowel (tout‿être humain). toute(s) = [tout]. tous = [tou] before a noun (tous les vendredis) but [tous] when it is a pronoun (Tous veulent partir. Les grands artistes sont tous des provocateurs)."}
+      {"type": "text", "content": "tout = [tou], but [tout] before a vowel (tout‿être humain). toute(s) = [tout]. tous = [tou] before a noun (tous les vendredis) but [tous] when it is a pronoun (Tous veulent partir. Les grands artistes sont tous des provocateurs)."},
+      {"type": "section_title", "emoji": "🙅", "title": "Personne, rien, aucun : the negative ones"},
+      {"type": "table", "headers": ["Mot", "Sens", "Exemple"], "rows": [
+        ["personne", "nobody (opposite: quelqu'un)", "Je ne connais personne. · Personne n'est venu."],
+        ["rien", "nothing (opposite: quelque chose)", "Je n'ai rien compris. · Rien ne me plaît."],
+        ["aucun / aucune", "not one (+ a singular noun, or alone with en)", "Je n'ai aucune idée. · Aucun étudiant n'est venu. · Je n'en ai lu aucun."],
+        ["quelqu'un", "somebody", "Quelqu'un m'a appelé."],
+        ["quelque chose", "something", "Tu as compris quelque chose ?"]
+      ]},
+      {"type": "tipbox", "title": "They replace « pas »", "content": "personne, rien and aucun already make the sentence negative: ne… personne, ne… rien, ne… aucun. Never add pas. At the start of a sentence: Personne ne…, Rien ne…, Aucun… ne…", "color": "red"},
+      {"type": "tipbox", "title": "personne ≠ une personne", "content": "« une personne » is a noun (a person, feminine): Une personne est venue. « personne » alone means nobody: Personne n'est venu.", "color": "yellow"},
+      {"type": "section_title", "emoji": "🧮", "title": "Tout, toute, tous, toutes"},
+      {"type": "text", "content": "Choose it like an adjective: look at the noun after it. Masculine or feminine, singular or plural."},
+      {"type": "table", "headers": ["Le nom après", "Mot", "Exemples"], "rows": [
+        ["masculine singular", "tout", "tout le temps, tout le monde, tout le week-end"],
+        ["feminine singular", "toute", "toute la journée, toute la nuit, toute ma famille"],
+        ["masculine plural", "tous", "tous les jours, tous les ans, tous mes amis"],
+        ["feminine plural", "toutes", "toutes les semaines, toutes les fêtes, toutes mes copines"],
+        ["alone", "tout / tous / toutes", "Tout va bien. · Ils sont tous là. · Elles sont toutes venues."]
+      ]},
+      {"type": "tipbox", "title": "tout le monde", "content": "tout le monde = everybody: always singular, with a singular verb (Tout le monde est là). « tous les deux jours » = every other day (never « chaque deux jours »).", "color": "purple"},
+      {"type": "section_title", "emoji": "⚧", "title": "Masculine or feminine?"},
+      {"type": "text", "content": "chacun / aucun / certains / quelques-uns for a masculine noun; chacune / aucune / certaines / quelques-unes for a feminine noun. chaque, plusieurs, personne and rien never change."},
+      {"type": "example", "french": "Mes amis ? Chacun a son avis. · Ces actrices ? Chacune a son style.", "translation": "My friends? Each one has their opinion. · These actresses? Each one has her style."},
+      {"type": "mistake", "wrong": "Je ne connais pas personne.", "right": "Je ne connais personne.", "why": "personne replaces pas."},
+      {"type": "mistake", "wrong": "Je n'ai pas aucune idée.", "right": "Je n'ai aucune idée.", "why": "aucun replaces pas."},
+      {"type": "mistake", "wrong": "chaque jours", "right": "chaque jour", "why": "chaque + a singular noun."},
+      {"type": "mistake", "wrong": "Chaque des étudiants…", "right": "Chacun des étudiants…", "why": "Alone (before de): chacun / chacune."},
+      {"type": "mistake", "wrong": "Tous le monde est là.", "right": "Tout le monde est là.", "why": "le monde is masculine singular → tout."},
+      {"type": "mistake", "wrong": "tout la journée / tout les jours", "right": "toute la journée / tous les jours", "why": "Agree tout with the noun."},
+      {"type": "exercise", "title": "Vérifie-toi", "instruction": "Choose the right word.", "items": [
+        {"question": "___ soir, je regarde le journal télévisé.", "options": ["Chaque", "Chacun", "Tous"], "correct": 0, "explanation": "chaque + a singular noun."},
+        {"question": "Je ne connais ___ dans cette ville.", "options": ["pas personne", "personne", "aucun"], "correct": 1, "explanation": "ne… personne, without pas."},
+        {"question": "Elle a travaillé ___ la journée.", "options": ["tout", "toute", "tous"], "correct": 1, "explanation": "la journée is feminine singular → toute."},
+        {"question": "Ces chanteuses ? ___ a son style.", "options": ["Chacun", "Chacune", "Chaque"], "correct": 1, "explanation": "Alone, for a feminine noun → chacune."},
+        {"question": "Je regarde des séries ___ les jours.", "options": ["tout", "tous", "toutes"], "correct": 1, "explanation": "les jours is masculine plural → tous."},
+        {"question": "Je n'ai ___ compris.", "options": ["rien", "personne", "aucun"], "correct": 0, "explanation": "nothing → ne… rien."}
+      ]}
     ],
   ),
   GrammarTopic(

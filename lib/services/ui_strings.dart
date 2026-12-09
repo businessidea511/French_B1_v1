@@ -10,6 +10,7 @@ class UiStrings {
   /// English → [fr, ar, uk, it, ti, tr, id]
   static const Map<String, List<String>> table = {
     // UE 5 exam
+    'The essentials': ["L'essentiel", 'الأساسيات', 'Головне', "L'essenziale", 'እቲ ቀንዲ', 'Özün özü', 'Inti pentingnya'],
     'Private page': ['Page privée', 'صفحة خاصة', 'Приватна сторінка', 'Pagina privata', 'ብሕታዊ ገጽ', 'Özel sayfa', 'Halaman pribadi'],
     'Enter the admin password.': ["Entre le mot de passe administrateur.", 'أدخل كلمة سر المشرف.', 'Введи пароль адміністратора.', "Inserisci la password dell'amministratore.", 'ናይ ኣመሓዳሪ መሕለፊ ቃል ኣእቱ።', 'Yönetici şifresini gir.', 'Masukkan kata sandi admin.'],
     'Incorrect password': ['Mot de passe incorrect', 'كلمة السر خاطئة', 'Неправильний пароль', 'Password errata', 'ዘይቅኑዕ መሕለፊ ቃል', 'Şifre yanlış', 'Kata sandi salah'],

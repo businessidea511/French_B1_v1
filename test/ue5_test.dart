@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:french_course_b1/data/exam_kit.dart';
 import 'package:french_course_b1/data/grammar_tricks.dart';
 import 'package:french_course_b1/data/ue5_exam.dart';
+import 'package:french_course_b1/data/ue5_notes.dart';
 import 'package:french_course_b1/models/grammar_topic.dart';
 import 'package:french_course_b1/models/lesson_topic.dart';
 
@@ -58,5 +59,30 @@ void main() {
     expect(RegExp(r'questions on (Comparatif|Conditionnel|La voix passive)').hasMatch(g), isFalse);
     expect(ue5ExamProfile.grammarLabel.toLowerCase(), isNot(contains('comparatif')));
     expect(ue5ExamProfile.writing, contains('Liège'));
+  });
+
+  test('the essentials cover the exam grammar and the chapters, each line says something', () {
+    final titles = ue5Notes.map((n) => n.title).join(' | ');
+    for (final t in ['subjonctif : quand', 'petits mots + que', 'COD ou COI', 'Y et EN', 'conseils', 'fêtes', 'Vie culturelle']) {
+      expect(titles.toLowerCase(), contains(t.toLowerCase()));
+    }
+    for (final n in ue5Notes) {
+      expect(n.lines, isNotEmpty);
+      for (final l in n.lines) {
+        expect(l.en.isNotEmpty || l.fr.isNotEmpty, isTrue, reason: n.title);
+      }
+    }
+  });
+
+  test('the first card puts je pense que (indicatif) and je ne pense pas que (subjonctif) first', () {
+    final first = ue5Notes.first;
+    expect(first.title, 'Le subjonctif : quand ?');
+    final pair = first.lines.firstWhere((l) => l.kind == NoteKind.warn);
+    expect(pair.fr, "Je pense que c'est vrai. ↔ Je ne pense pas que ce soit vrai.");
+    final conj = ue5Notes.firstWhere((n) => n.title.contains('petits mots'));
+    final text = conj.lines.map((l) => l.fr).join(' ');
+    for (final w in ["avant que", "jusqu'à ce que", "en attendant que", "bien que", "à moins que", "depuis que", "après que", "parce que"]) {
+      expect(text, contains(w));
+    }
   });
 }
