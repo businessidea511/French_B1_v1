@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'translated_text.dart';
+import '../services/bidi.dart';
 import '../services/ui_strings.dart';
 
 /// Interactive exercise widget for lesson content (`"type": "exercise"`).
@@ -152,7 +153,7 @@ class _ExerciseBlockState extends State<ExerciseBlock> {
               Icon(Icons.edit_note_rounded, color: color, size: 26),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(widget.title,
+                child: Text(widget.title, textDirection: textDirFor(widget.title), textAlign: alignForPage(Directionality.of(context)),
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.textPrimary)),
               ),
               if (_gradable > 0)
@@ -198,7 +199,7 @@ class _ExerciseBlockState extends State<ExerciseBlock> {
           // French content always reads left-to-right, even in the Arabic UI.
           Directionality(
             textDirection: TextDirection.ltr,
-            child: Text('${index + 1}. ${item['question']}',
+            child: Text('${index + 1}. ${item['question']}', textDirection: textDirFor('${item['question']}'), textAlign: alignForPage(Directionality.of(context)),
                 style: TextStyle(fontSize: 16, color: AppTheme.textPrimary, height: 1.5)),
           ),
           const SizedBox(height: 10),
@@ -231,7 +232,7 @@ class _ExerciseBlockState extends State<ExerciseBlock> {
         children: [
           for (int o = 0; o < options.length; o++)
             ChoiceChip(
-              label: Text(options[o]),
+              label: Text(options[o], textDirection: textDirFor(options[o])),
               selected: chosen == o,
               showCheckmark: false,
               selectedColor: (o == correct ? AppTheme.success : AppTheme.error).withValues(alpha: 0.35),
@@ -325,7 +326,7 @@ class _ExerciseBlockState extends State<ExerciseBlock> {
       ),
       child: Directionality(
         textDirection: TextDirection.ltr,
-        child: Text(item['model_answer'].toString(),
+        child: Text(item['model_answer'].toString(), textDirection: textDirFor(item['model_answer'].toString()), textAlign: alignForPage(Directionality.of(context)),
             style: TextStyle(color: AppTheme.textPrimary, height: 1.5)),
       ),
     );

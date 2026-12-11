@@ -3,6 +3,7 @@ import '../services/tts_service.dart';
 import '../theme/app_theme.dart';
 import 'gender_text.dart';
 import 'translated_text.dart';
+import '../services/bidi.dart';
 import '../services/ui_strings.dart';
 
 /// Small speaker button that reads French text aloud.
@@ -86,7 +87,7 @@ class ExpressionCard extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text('« $expression »',
+                  child: Text('« $expression »', textDirection: TextDirection.ltr,
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppTheme.textPrimary)),
                 ),
               ],
@@ -141,7 +142,7 @@ class MistakeCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('❌  $wrong',
+                Text('❌  $wrong', textDirection: textDirFor(wrong), textAlign: alignForPage(Directionality.of(context)),
                     style: TextStyle(
                       color: AppTheme.error,
                       fontSize: 16,
@@ -152,7 +153,7 @@ class MistakeCard extends StatelessWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: Text('✅  $right',
+                      child: Text('✅  $right', textDirection: textDirFor(right), textAlign: alignForPage(Directionality.of(context)),
                           style: TextStyle(color: AppTheme.success, fontSize: 16, fontWeight: FontWeight.bold)),
                     ),
                   ],

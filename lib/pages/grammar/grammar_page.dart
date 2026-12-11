@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../services/bidi.dart';
 import '../../services/admin_auth.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:file_picker/file_picker.dart';
@@ -1065,6 +1066,8 @@ class _GrammarPageState extends State<GrammarPage> {
                 const Spacer(),
                 Text(
                   topic.title,
+                  textDirection: textDirFor(topic.title),
+                  textAlign: alignForPage(Directionality.of(context)),
                   style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontSize: 20),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,

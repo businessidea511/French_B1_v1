@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/language_provider.dart';
 import '../services/deepseek_service.dart';
+import '../services/bidi.dart';
 
 class TranslatedText extends StatefulWidget {
   final String text;
@@ -119,13 +120,16 @@ class _TranslatedTextState extends State<TranslatedText> {
   Widget build(BuildContext context) {
     // While the translation arrives, the original text shows faded (no
     // spinner on every line, and the page does not jump).
+    final shown = _isLoading ? widget.text : (_translatedText ?? widget.text);
+    // Each text picks its own direction; Arabic gets its French runs isolated.
     return AnimatedOpacity(
       opacity: _isLoading ? 0.45 : 1,
       duration: const Duration(milliseconds: 250),
       child: Text(
-        _isLoading ? widget.text : (_translatedText ?? widget.text),
+        isolateLatin(shown),
+        textDirection: textDirFor(shown),
         style: widget.style,
-        textAlign: widget.textAlign,
+        textAlign: widget.textAlign ?? alignForPage(Directionality.of(context)),
         maxLines: widget.maxLines,
         overflow: widget.overflow,
       ),

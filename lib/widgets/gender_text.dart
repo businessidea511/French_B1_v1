@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/verb_list.dart';
 import '../theme/app_theme.dart';
+import '../services/bidi.dart';
 import '../services/ui_strings.dart';
 
 /// One coloured piece of a French sentence: an article + its noun, 'm' or 'f'.
@@ -85,7 +86,9 @@ class GenderText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spans = GenderMarker.find(text);
-    if (spans.isEmpty) return Text(text, style: style, softWrap: softWrap);
+    final dir = textDirFor(text);
+    final align = alignForPage(Directionality.of(context));
+    if (spans.isEmpty) return Text(text, style: style, softWrap: softWrap, textDirection: dir, textAlign: align);
     final children = <InlineSpan>[];
     var at = 0;
     for (final s in spans) {
@@ -97,7 +100,7 @@ class GenderText extends StatelessWidget {
       at = s.end;
     }
     if (at < text.length) children.add(TextSpan(text: text.substring(at)));
-    return Text.rich(TextSpan(style: style, children: children), softWrap: softWrap);
+    return Text.rich(TextSpan(style: style, children: children), softWrap: softWrap, textDirection: dir, textAlign: align);
   }
 }
 
