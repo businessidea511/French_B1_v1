@@ -25,6 +25,19 @@ class Ue5Note {
 }
 
 const ue5Notes = [
+  Ue5Note('🧑‍🏫', 'Ce que le prof attend (tes 2 examens)', [
+    NoteLine('Almost no « conjugate this verb ». The teacher wants the grammar USED: in a sentence, an answer to a question, then a whole text.', "Complète avec depuis / pendant… · Réponds avec le mot imposé (dès que, avant de…) · Lis un texte belge et cite 3 choses · Écris pour un vrai lecteur"),
+    NoteLine.warn('In the writing task there is a list of grammar to use. Use EVERY item and make it easy to see. His red note: « Montre que tu as étudié le cours. »', "trois expressions de temps · plusieurs façons de donner un conseil · deux fois le subjonctif · deux expressions d'opinion"),
+    NoteLine.warn('Your lowest mark (70 %) was « transposition des éléments grammaticaux… et prise de risque »: put more of the class grammar in your text, even if you are not 100 % sure.'),
+    NoteLine.warn('Write TO the reader of the task. His note: « tu devais écrire au magazine ». A magazine → Chers lecteurs, / Bonjour à toute l\'équipe du magazine ! A friend → Salut Luc ! … À bientôt !'),
+    NoteLine('Time expressions you can show (at least 3 different ones):', "depuis + durée · pendant que · dès que · avant de + infinitif · après avoir + participe passé · en attendant que + subjonctif · au moment où"),
+    NoteLine.mistake('Depuis qu\'il cherchait un emploi, il a rencontré Julie.', "Pendant qu'il cherchait un emploi, il a rencontré Julie.", 'Your exam: one action happened WHILE another was going on → pendant que. depuis que = since a starting point.'),
+    NoteLine.mistake('J\'ai déménagé après avoir j\'ai visité la ville.', "J'ai déménagé après avoir visité la ville.", 'Your exam: après avoir + past participle, nothing in between.'),
+    NoteLine.mistake('en attendant que la bus arrive', 'en attendant que le bus arrive', 'Your exam: le bus is masculine.'),
+    NoteLine('Reading: his text came word for word from visitwallonia.be (« Le folklore, ça porte bonheur ! »), and the ecology pages from ecoconso.be. Read pages from these two sites for practice.', ''),
+    NoteLine.warn('The teacher spends time on the indéfinis (chaque, aucun, tous [tou] / [tous]): put two of them in your text, and expect a sentence to complete.', "Chaque année… · Je n'ai aucun doute que… · Tous mes amis… · Ils sont tous venus."),
+    NoteLine.use('Your scores so far: 18,5/20 (test of 14 Oct) and 33,13/40 (chapter 1). Writing: 82,5/100, « Ton texte est très bon : bravo ! »', ''),
+  ]),
   Ue5Note('⚖️', 'Le subjonctif : quand ?', [
     NoteLine('Rule in one line: if it is not a sure fact (a need, a wish, a feeling, a doubt), use the subjonctif. A sure fact → indicatif.', ''),
     NoteLine.warn('The pair to remember: « je pense que » = I am sure → INDICATIF. « je ne pense pas que » = I am not sure → SUBJONCTIF. Not sure = subjonctif.', "Je pense que c'est vrai. ↔ Je ne pense pas que ce soit vrai."),
@@ -116,7 +129,9 @@ const ue5Notes = [
     NoteLine('tous + masculine plural', "tous les jours, tous les ans, tous mes amis"),
     NoteLine('toutes + feminine plural', "toutes les semaines, toutes les fêtes, toutes mes copines"),
     NoteLine('Alone (pronoun): tout = everything; tous / toutes = all of them.', "Tout va bien. · J'ai tout compris. · Mes amis ? Ils sont tous là. · Mes sœurs ? Elles sont toutes venues."),
-    NoteLine('Say it right:', "tout = [tou] (tout‿ami = [tout]) · toute, toutes = [tout] · tous + noun = [tou] (tous les jours) · tous alone = [tous] (Ils sont tous là)"),
+    NoteLine('Say it right:', "tout = [tou] (tout‿ami = [tout]) · toute, toutes = [tout] · tous + noun = [tou] (tous les jours) · tous alone = [tous] (Ils sont tous là) · toutes‿au travail = [z] liaison"),
+    NoteLine('After tout / toute / tous / toutes comes le, la, les, un(e), a possessive or a demonstrative:', "tout le match · toute une journée · toutes leurs affaires · tous ces fichiers · On ne les a pas tous vus."),
+    NoteLine.warn('[tou] or [tous]? One question: is tous next to a noun? → silent s. Does it mean « all of them »? → say the s. Trap from the class sheet: « Pourquoi ne pas tous les augmenter ? » → [tous], because « les » is a pronoun before a verb here.', "Tous les employés [tou] · Le directeur les a tous [tous] prévenus · Ils sont tous [tous] mal connus"),
     NoteLine.warn('tout le monde = everybody: always singular (le monde), verb singular. And « tous les deux jours » = every other day (never « chaque deux jours »).'),
     NoteLine.mistake('Tous le monde est là.', 'Tout le monde est là.', 'le monde is masculine singular → tout.'),
     NoteLine.mistake('tout la journée', 'toute la journée', 'la journée is feminine → toute.'),
@@ -132,6 +147,7 @@ const ue5Notes = [
     NoteLine.mistake('Chaque des étudiants…', 'Chacun des étudiants…', 'Alone (before de) → chacun / chacune.'),
     NoteLine.mistake('Tout le monde sont là.', 'Tout le monde est là.', 'tout le monde → verb singular.'),
     NoteLine.mistake('quelque livres', 'quelques livres', 'quelques + plural.'),
+    NoteLine.mistake('Aucun émission ne m\'intéresse.', 'Aucune émission ne m\'intéresse.', 'Class exercise 8.8: une émission is feminine → aucune.'),
     NoteLine.use('In a text about TV and series habits:', "Je regarde le journal télévisé chaque soir. Je suis abonné à plusieurs plateformes. La plupart de mes amis regardent des séries en VO, mais chez moi, personne ne regarde la télé."),
   ]),
   Ue5Note('🗣️', 'Donner des conseils', [
@@ -202,12 +218,15 @@ const ue5Notes = [
     NoteLine.mistake('Je suis content que je vois ce film.', 'Je suis content de voir ce film.', 'Same person → de + infinitive.'),
     NoteLine.warn('Mise en relief: you do not have to write it, just understand it when you read or listen. Indefinites have their own card above.'),
   ]),
-  Ue5Note('🌍', 'Résumé : Écologie (sans les pages du cours)', [
-    NoteLine('Gérondif = en + nous form - ons + ant: two actions at the same time, or « how ».', "On protège la planète en triant ses déchets. · J'écoute des podcasts en marchant."),
-    NoteLine('Adverbs in -ment: from the feminine adjective.', 'lent → lentement · heureux → heureusement · vrai → vraiment'),
-    NoteLine('Common green gestures:', "trier ses déchets, recycler, éviter le plastique, prendre le vélo, économiser l'eau, consommer local, ne pas gaspiller"),
-    NoteLine.mistake('en faisons', 'en faisant', 'Drop -ons, add -ant.'),
-    NoteLine.use('If the subject is ecology, mix it with the subjonctif you know:', "Il faut que nous triions nos déchets. On peut protéger la planète en prenant le vélo."),
+  Ue5Note('🌍', 'Résumé : Je sauvegarde la Terre', [
+    NoteLine('Opinion box of the class: selon moi = pour moi = à mon avis; je pense / je trouve que + indicatif; je ne pense pas que, je doute que, c\'est bien / mal que + subjonctif.', "Je ne pense pas que l'écologie soit un problème de riches."),
+    NoteLine('Gérondif = en + participe présent (nous form - ons + ant). Same subject. Time, way, cause, condition.', "Je respecte la nature en consommant des produits de saison. · J'éteins la lumière en sortant."),
+    NoteLine('Participe présent alone (mostly written) = qui + verb, or a cause. Never changes. avoir → ayant, être → étant, savoir → sachant.', "Les personnes disposant de peu de ressources… · Étant très âgée, elle a besoin d'aide."),
+    NoteLine('Words of the class:', "éviter le gaspillage, trier ses déchets, réduire son empreinte écologique, le covoiturage, les énergies renouvelables, le développement durable, acheter en vrac, la seconde main, les circuits courts"),
+    NoteLine.warn('tout en + gérondif = two things at the same time, even if they seem opposite.', "J'ai accepté tout en sachant que ça serait difficile."),
+    NoteLine.mistake('en faisons / en avant', 'en faisant / en ayant', 'Drop -ons, add -ant; avoir → ayant.'),
+    NoteLine.mistake('la sobriété énergique', 'la sobriété énergétique', 'Words that look alike (class exercise 2.3): énergétique, renouvelables, biodiversité, urbanisme.'),
+    NoteLine.use('Close with the proverb of the class:', "C'est impossible de devenir 100 % vert tout de suite. Il faut que chacun fasse un petit geste à la fois : petit à petit, l'oiseau fait son nid !"),
   ]),
   Ue5Note('✍️', 'Écrire le texte (140 mots)', [
     NoteLine('Plan: greeting or introduction → three short paragraphs with connectors → your opinion → end.', "D'abord… Ensuite… De plus… Enfin… À mon avis…"),

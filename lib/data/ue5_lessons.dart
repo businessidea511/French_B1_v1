@@ -178,6 +178,54 @@ const ue5Lessons = <LessonTopic>[
       ]}
     ],
   ),
+  LessonTopic(
+    id: 'ue5_terre',
+    title: 'Je sauvegarde la Terre, notre maison commune',
+    subtitle: 'UE 5 · Ecology and green gestures',
+    icon: '🌍',
+    description: 'From the class pages « Sauver l\'environnement »: give your opinion on ecology, talk about your green gestures with the gérondif, the ecology words, and the writing tasks of the chapter.',
+    content: [
+      {"type": "section_title", "emoji": "🎯", "title": "What the class asks in this chapter"},
+      {"type": "text", "content": "Say if you agree or not with a sentence about ecology and explain why; talk about your small green gestures of every day; use the gérondif (and the participe présent); write an explanatory text for a greener way of life (at least 120 words, with an introduction, structure words and the gérondif); prepare a video capsule « Les bons gestes éco-conso »; write a letter to the Earth in 2080."},
+      {"type": "tipbox", "title": "Grammar of this chapter", "content": "Opinion (indicatif or subjonctif), the gérondif and the participe présent. In the capsule the teacher also asks for the subjonctif when you can.", "color": "blue"},
+      {"type": "french_tipbox", "title": "Expressions with « terre »", "frenchText": "avoir les pieds sur terre → to be realistic\nêtre terre à terre → to be very practical, down-to-earth\nremuer ciel et terre → to do everything possible", "color": "purple"},
+
+      {"type": "section_title", "emoji": "💬", "title": "Pour introduire mon opinion"},
+      {"type": "french_tipbox", "title": "The box of the class", "frenchText": "selon moi = pour moi = à mon avis\nje pense que + indicatif\nje trouve que + indicatif\nje ne pense pas que + subjonctif\nje doute que + subjonctif\nc'est bien / mal que + subjonctif", "color": "blue"},
+      {"type": "text", "content": "In class: D'accord ou pas d'accord ? Explique. Read each sentence, say if you agree, then give a reason and an example."},
+      {"type": "french_tipbox", "title": "D'accord ou pas d'accord ?", "frenchText": "Je suis triste que la Terre ne soit pas en bonne santé. → I'm sad the Earth is not healthy.\nJe m'en fiche que la Terre ne soit pas en bonne santé. → I don't care.\nL'écologie est un sujet qui m'intéresse / qui m'attriste. → interests me / makes me sad\nL'écologie, ça m'ennuie. → bores me\nL'écologie est un problème de riches. → a rich people's problem\nOn parle trop d'écologie aujourd'hui. → we talk too much about it\nManger local et de saison, c'est bon pour la planète. → eating local and seasonal food\nOn culpabilise trop le citoyen alors que ce sont les politiciens qui doivent agir ! → citizens are blamed too much\nLes énergies vertes ne pourront jamais satisfaire tous nos besoins. → green energy will never be enough\nJe suis opposé à la sortie du nucléaire. → against leaving nuclear power\nC'est impossible de devenir 100 % vert tout de suite. Il faut que chacun fasse un petit geste à la fois. → one small gesture at a time\nPetit à petit, l'oiseau fait son nid. → little by little (proverb)", "color": "green"},
+      {"type": "example", "french": "Je ne suis pas d'accord : je ne pense pas que l'écologie soit un problème de riches. En mangeant moins de viande, on économise de l'argent.", "translation": "I disagree: I don't think ecology is a rich people's problem. By eating less meat, you save money."},
+      {"type": "example", "french": "À mon avis, c'est bien que chacun fasse un petit geste. Petit à petit, l'oiseau fait son nid !", "translation": "In my opinion, it's good that everyone makes a small gesture. Little by little…"},
+
+      {"type": "section_title", "emoji": "🗣️", "title": "Les mots pour parler de l'écologie"},
+      {"type": "french_tipbox", "title": "From the class box", "frenchText": "contribuer à la sauvegarde de l'environnement, préserver la nature → protect the environment\nêtre pour le développement durable → sustainable development\néviter le gaspillage → avoid waste\nen utilisant des ampoules longue durée / économiques → long-life bulbs\nen ne laissant pas mon ordinateur en veille → not on standby\nen économisant le papier → saving paper\nen triant mes déchets pour le recyclage → sorting my waste\nen prenant une douche au lieu d'un bain → a shower instead of a bath\nfaire des économies d'énergie en me déplaçant à vélo ou à pied → save energy\npratiquer le covoiturage → car-sharing\nprivilégier les produits verts / bio, du commerce équitable, de saison, cultivés dans ma région → fair trade, seasonal, local\ndiminuer ma consommation de viande pour réduire mon empreinte écologique → ecological footprint\nLes gestes écologiques sont trop contraignants / ne sont pas suffisants. → too restrictive / not enough\nJe n'ai pas le réflexe de trier, de recycler. → it's not a habit\nLa pollution a été atténuée grâce au recyclage, à l'isolation des bâtiments. → reduced thanks to\nles véhicules hybrides → hybrid cars\nJ'ai été interpellé(e), marqué(e), choqué(e) par les catastrophes climatiques. → struck, shocked\nêtre pour / opposé(e) à la sortie du nucléaire → leaving nuclear power\ndes équipements moins énergivores → that use less energy\nles énergies renouvelables : éolienne, solaire, hydraulique → wind, solar, hydro", "color": "blue"},
+      {"type": "french_tipbox", "title": "Words that look alike (exercise 2.3)", "frenchText": "la sauvegarde (not la garantie) de l'environnement\nla sobriété énergétique (not énergique)\nles énergies renouvelables (not transformables)\nla biodiversité (not la biologie)\nla prévention (not la défense) des nuisances sonores\nl'urbanisme (not l'installation)\nla rénovation (not le renouvellement) urbaine", "color": "red"},
+
+      {"type": "section_title", "emoji": "♻️", "title": "Les petits gestes verts"},
+      {"type": "french_tipbox", "title": "Moins de déchets (10 gestes efficaces et faciles)", "frenchText": "limiter les emballages → less packaging\nproduire du compost → make compost\nutiliser un Stop Pub → no advertising mail\nréparer ou donner ses appareils → repair or give away\nacheter en vrac → buy loose (no packaging)\npréférer les écorecharges → refills\nimprimer moins → print less\ndonner ses anciens vêtements → give old clothes\npréférer les cabas ou les sacs réutilisables → reusable bags\nstop au gaspillage alimentaire : acheter la juste quantité → no food waste", "color": "green"},
+      {"type": "french_tipbox", "title": "Économiser l'énergie (écoconso)", "frenchText": "couper le chauffage la nuit et quand on s'absente → turn off the heating\nutiliser un pommeau de douche économique → water-saving shower head\néviter le sèche-linge → avoid the dryer\ncouper les appareils en veille → switch off standby\nbaisser le chauffage de 1 °C\nentretenir la chaudière → service the boiler\nprendre une douche de 5 minutes plutôt qu'un bain\nétanchéifier une porte → seal a door\nmettre un couvercle sur la casserole → put a lid on", "color": "yellow"},
+      {"type": "french_tipbox", "title": "L'eau, et hors de chez soi", "frenchText": "couper l'eau en se savonnant → turn the water off while soaping\nutiliser un verre d'eau pour se rincer la bouche\nrécupérer l'eau de pluie pour arroser les plantes → collect rainwater\nrefuser les sacs en plastique jetables → disposable bags\nprendre une gourde → a water bottle\namener son contenant, son récipient → bring your own container\nemmener de vrais couverts en pique-nique\nutiliser un mug au travail\nrefuser la paille → the straw\nne rien jeter dans la nature ou en ville\nramasser quelques déchets → pick up litter", "color": "blue"},
+      {"type": "french_tipbox", "title": "Manger sain et durable, s'habiller autrement", "frenchText": "manger moins de viande\nacheter moins d'alcool, de snacks et de sodas\néviter le gaspillage alimentaire\ncuisiner davantage de plats maison → home-made\nfaire un potager → a vegetable garden\npréférer les circuits courts → short supply chains\nchoisir des produits locaux et de saison\nacheter en vrac (ou moins emballé)\nprêter attention aux labels\nprivilégier la seconde main → second-hand\npréférer les petites entreprises\nvérifier la transparence de la marque\nattention au greenwashing !\nacheter moins mais mieux → buy less but better", "color": "purple"},
+      {"type": "tipbox", "title": "Two remarks of the teacher", "content": "« Amen out barket » is Réunion Creole: in standard French say « Amène ton contenant » or « Amène ton récipient ». And say « Ne jetez rien dans la nature ou en ville » (not « Ne jetez rien nature ou ville »).", "color": "yellow"},
+
+      {"type": "section_title", "emoji": "✍️", "title": "The writing tasks of the chapter"},
+      {"type": "text", "content": "1.5: Write an explanatory text for a greener way of life. Give an introduction, use words that structure your text (d'abord, ensuite, de plus, enfin) and the gérondif. At least 120 words."},
+      {"type": "text", "content": "Capsule « Les bons gestes éco-conso » (for an environmental association, ASBL): talk about good gestures, use the gérondif (and the subjonctif if you can), use the vocabulary and justify yourself. Subjects: reduce your household waste, reduce your electricity, save water, travel without polluting, find good information on global warming, eat well while respecting the planet, reduce plastic, dress ethically within your budget."},
+      {"type": "example", "french": "Pour réduire ses déchets ménagers, il faut adopter plusieurs gestes. D'abord, c'est très important que chacun réduise sa consommation d'emballages en plastique en essayant d'utiliser des emballages en carton ou des contenants réutilisables. Ensuite, …", "translation": "The teacher's model start of a capsule."},
+      {"type": "french_tipbox", "title": "Lettre à la Terre (en 2080)", "frenchText": "Ma chère Terre,\nJe suis ravi(e) de / que…\nJe sais que vous avez eu beaucoup de problèmes à cause des humains, mais j'espère que…\nJe voudrais…\nEnsuite, je dois vous dire que je suis très heureux (-euse) de / que…\nDe plus, je dois vous dire aussi que…\nJe pense que votre plus grand problème, c'est…\net je suis très triste que…\nBref, il est possible que… mais j'espère que…\nBien à vous,", "color": "green"},
+      {"type": "tipbox", "title": "Watch the moods in the letter", "content": "je suis ravi que, je suis heureux que, je suis triste que, il est possible que + subjonctif. j'espère que, je pense que, je sais que + indicatif. Same person: je suis ravi de vous écrire.", "color": "red"},
+
+      {"type": "exercise", "title": "Vérifie-toi", "instruction": "From exercises 2.2 and 2.3 of the class (the teacher's answers).", "items": [
+        {"question": "À la maison, on utilise des ___, ça n'éclaire pas très bien, mais tant pis !", "options": ["ampoules économiques", "éoliennes", "déchets"], "correct": 0, "explanation": "des ampoules économiques / longue durée"},
+        {"question": "J'ai horreur de jeter des choses qui peuvent encore servir : j'évite ___.", "options": ["le gaspillage", "le covoiturage", "le tri"], "correct": 0, "explanation": "éviter le gaspillage"},
+        {"question": "Il ne prend plus sa voiture. Quelquefois, il pratique le ___ avec ses voisins.", "options": ["recyclage", "covoiturage", "compost"], "correct": 1, "explanation": "le covoiturage = car-sharing"},
+        {"question": "Pour réduire mon ___, je procède au tri des déchets.", "options": ["empreinte écologique", "chauffage", "budget"], "correct": 0, "explanation": "réduire son empreinte écologique"},
+        {"question": "Le plan Climat promeut la sobriété ___.", "options": ["énergique", "énergétique"], "correct": 1, "explanation": "énergétique = about energy; énergique = full of energy."},
+        {"question": "Il cherche à développer les énergies ___.", "options": ["transformables", "renouvelables"], "correct": 1, "explanation": "les énergies renouvelables"},
+        {"question": "Des actions concrètes en matière de ___ de l'environnement.", "options": ["garantie", "sauvegarde"], "correct": 1, "explanation": "la sauvegarde de l'environnement"}
+      ]}
+    ],
+  ),
 ];
 
 const ue5Grammar = <GrammarTopic>[
@@ -349,7 +397,17 @@ const ue5Grammar = <GrammarTopic>[
       {"type": "example", "french": "Je t'explique pour que tu comprennes. · Bien qu'il pleuve, on sort.", "translation": "I explain so that you understand. · Although it's raining, we go out."},
       {"type": "example", "french": "Je reste parce que je suis fatigué.", "translation": "I'm staying because I'm tired."},
       {"type": "mistake", "wrong": "bien que je suis loin", "right": "bien que je sois loin", "why": "bien que + subjonctif."},
-      {"type": "mistake", "wrong": "pour que tu comprends", "right": "pour que tu comprennes", "why": "pour que + subjonctif."}
+      {"type": "mistake", "wrong": "pour que tu comprends", "right": "pour que tu comprennes", "why": "pour que + subjonctif."},
+      {"type": "section_title", "emoji": "⏱️", "title": "Depuis, depuis que, pendant, pendant que"},
+      {"type": "table", "headers": ["Mot", "Sens", "Exemple"], "rows": [
+        ["depuis + durée / date", "since, and it is still true", "Il habite à Bruxelles depuis six mois."],
+        ["depuis que + verbe", "since an event (start point)", "Depuis qu'il habite à Liège, il parle mieux français."],
+        ["pendant + durée", "a closed period, finished", "Avant, il a habité à Namur pendant trois ans."],
+        ["pendant que + verbe", "while (two actions at the same time)", "Pendant qu'il cherchait un emploi, il a rencontré Julie."]
+      ]},
+      {"type": "tipbox", "title": "The quick test", "content": "A duration or a date after it → depuis / pendant. A subject and a verb after it → depuis que / pendant que. « While it was happening » → pendant que; « since that moment » → depuis que.", "color": "purple"},
+      {"type": "mistake", "wrong": "Depuis qu'il cherchait un nouvel emploi, il a rencontré Julie.", "right": "Pendant qu'il cherchait un nouvel emploi, il a rencontré Julie.", "why": "Something happened while another action was going on → pendant que."},
+      {"type": "mistake", "wrong": "J'ai déménagé après avoir j'ai visité la ville.", "right": "J'ai déménagé après avoir visité la ville.", "why": "après avoir + past participle directly, no subject and no second verb."}
     ],
   ),
   GrammarTopic(
@@ -414,6 +472,49 @@ const ue5Grammar = <GrammarTopic>[
         {"question": "Ces chanteuses ? ___ a son style.", "options": ["Chacun", "Chacune", "Chaque"], "correct": 1, "explanation": "Alone, for a feminine noun → chacune."},
         {"question": "Je regarde des séries ___ les jours.", "options": ["tout", "tous", "toutes"], "correct": 1, "explanation": "les jours is masculine plural → tous."},
         {"question": "Je n'ai ___ compris.", "options": ["rien", "personne", "aucun"], "correct": 0, "explanation": "nothing → ne… rien."}
+      ]},
+      {"type": "section_title", "emoji": "🔊", "title": "Tous : [tou] or [tous] ? (class exercise 8.12)"},
+      {"type": "text", "content": "Ask one question: is « tous » next to a noun (les employés, les candidats)? Then it is an adjective and the s is silent [tou]. Does it stand for people already named (all of them)? Then it is a pronoun and you say the s [tous]."},
+      {"type": "table", "headers": ["Phrase", "s ?", "Pourquoi"], "rows": [
+        ["Tous les employés sont présents aujourd'hui.", "silent [tou]", "tous + les employés (a noun)"],
+        ["Le directeur les a tous prévenus.", "said [tous]", "tous = all of them (pronoun)"],
+        ["Il a rencontré tous les candidats.", "silent [tou]", "tous + les candidats (a noun)"],
+        ["Les grands artistes sont tous des provocateurs.", "said [tous]", "tous = all of them, after the verb"],
+        ["Ces penseurs sont tous mal connus.", "said [tous]", "tous = all of them, after the verb"],
+        ["Pourquoi ne pas tous les augmenter ?", "said [tous]", "Trap: « les » is a pronoun here (augmenter les employés), not before a noun. tous = all of them."]
+      ]},
+      {"type": "tipbox", "title": "From the fiche outil", "content": "toutes = [tout], but before a vowel you can make the liaison with a z sound: Elles seront toutes‿au travail. Tout / toute / tous / toutes are followed by an article, a possessive or a demonstrative: tout le match, toute une journée, toutes leurs affaires, tous ces fichiers. And tous / toutes can come after a COD pronoun: On ne les a pas tous vus [tous].", "color": "purple"},
+      {"type": "tipbox", "title": "The trap of sentence f", "content": "« tous les » is not always « tous + noun ». In « tous les augmenter », « les » is an object pronoun before a verb: tous is a pronoun → [tous].", "color": "red"},
+      {"type": "exercise", "title": "Exercise 8.8 of the class", "instruction": "Complete with chaque, certains, plusieurs, quelques, tous, aucun, différentes… (the teacher's sheet; check your own answers on the paper).", "items": [
+        {"question": "___ soir, je regarde un épisode de ma série préférée.", "options": ["Chaque", "Tous", "Chacun"], "correct": 0, "explanation": "chaque + a singular noun (soir)."},
+        {"question": "Cet auteur a écrit ___ romans policiers, mais il a surtout écrit des romans d'amour.", "options": ["quelques", "chaque", "aucun"], "correct": 0, "explanation": "a few (plural): quelques (or plusieurs)."},
+        {"question": "___ élèves de la classe préfèrent lire des bandes dessinées. Aucun n'aime les romans !", "options": ["Tous les", "Toutes les", "Chaque"], "correct": 0, "explanation": "les élèves, masculine plural → tous les."},
+        {"question": "Je regarde la télévision presque ___ les jours.", "options": ["tout", "tous", "toutes"], "correct": 1, "explanation": "les jours, masculine plural → tous."},
+        {"question": "___ émission ne m'intéresse ce soir.", "options": ["Aucun", "Aucune", "Chaque"], "correct": 1, "explanation": "une émission is feminine → aucune (with ne, no pas)."},
+        {"question": "Elle propose ___ catégories de films et de séries. On trouve facilement ce qu'on veut.", "options": ["différentes", "différents", "chaque"], "correct": 0, "explanation": "une catégorie is feminine → différentes (or plusieurs, diverses)."},
+        {"question": "___ lecteur a ses goûts en matière de littérature.", "options": ["Chaque", "Chacun", "Tous"], "correct": 0, "explanation": "With a noun (lecteur) → chaque. Alone it would be chacun."},
+        {"question": "Je ne connais ___ livre meilleur que celui-ci !", "options": ["aucun", "aucune", "pas aucun"], "correct": 0, "explanation": "un livre, masculine → aucun; ne… aucun, no pas."},
+        {"question": "___ les membres de ma famille regardent des programmes différents.", "options": ["Tous", "Tout", "Chaque"], "correct": 0, "explanation": "les membres, masculine plural → tous."},
+        {"question": "___ semaine, une nouvelle série apparaît sur les plateformes de streaming.", "options": ["Chaque", "Toute", "Tous"], "correct": 0, "explanation": "chaque semaine (= toutes les semaines)."}
+      ]},
+      {"type": "exercise", "title": "Exercise 8.11 of the class", "instruction": "Complete with tout, toute, tous or toutes.", "items": [
+        {"question": "C'était mon anniversaire et, comme ___ les ans, je suis allée à la campagne.", "options": ["tout", "tous", "toutes"], "correct": 1, "explanation": "les ans, masculine plural → tous."},
+        {"question": "… avec ___ mes copines…", "options": ["tous", "toutes", "toute"], "correct": 1, "explanation": "mes copines, feminine plural → toutes."},
+        {"question": "… et ___ ma famille…", "options": ["tout", "toute", "toutes"], "correct": 1, "explanation": "ma famille, feminine singular → toute."},
+        {"question": "… pour passer ___ le week-end.", "options": ["tout", "tous", "toute"], "correct": 0, "explanation": "le week-end, masculine singular → tout."},
+        {"question": "Nous avons fait des jeux de société ___ la nuit.", "options": ["tout", "toute", "toutes"], "correct": 1, "explanation": "la nuit, feminine singular → toute."},
+        {"question": "Ma mère a préparé le petit-déjeuner pour ___ le monde.", "options": ["tout", "tous", "toute"], "correct": 0, "explanation": "tout le monde, always."},
+        {"question": "… avec ___ les produits qu'elle avait achetés au marché.", "options": ["tout", "tous", "toutes"], "correct": 1, "explanation": "les produits, masculine plural → tous."},
+        {"question": "Elle y connaît ___ les commerçants !", "options": ["tous", "toutes", "tout"], "correct": 0, "explanation": "les commerçants, masculine plural → tous."},
+        {"question": "Une fois que ___ la maison était rangée, nous sommes partis.", "options": ["tout", "toute", "toutes"], "correct": 1, "explanation": "la maison, feminine singular → toute."}
+      ]},
+      {"type": "exercise", "title": "Exercise 8.12: prononçons !", "instruction": "Is the s of « tous » said or not?", "items": [
+        {"question": "Tous les employés sont présents aujourd'hui.", "options": ["se prononce", "ne se prononce pas"], "correct": 1, "explanation": "tous + a noun → [tou]."},
+        {"question": "Le directeur les a tous prévenus de l'heure de la réunion.", "options": ["se prononce", "ne se prononce pas"], "correct": 0, "explanation": "pronoun (all of them) → [tous]."},
+        {"question": "Il a rencontré tous les candidats.", "options": ["se prononce", "ne se prononce pas"], "correct": 1, "explanation": "tous + a noun → [tou]."},
+        {"question": "Selon lui, les grands artistes sont tous des provocateurs.", "options": ["se prononce", "ne se prononce pas"], "correct": 0, "explanation": "pronoun → [tous]."},
+        {"question": "Ces penseurs sont pour le moment tous mal connus du grand public.", "options": ["se prononce", "ne se prononce pas"], "correct": 0, "explanation": "pronoun → [tous]."},
+        {"question": "Pourquoi ne pas tous les augmenter ?", "options": ["se prononce", "ne se prononce pas"], "correct": 0, "explanation": "Trap: les is a pronoun before the verb, so tous = all of them → [tous]."}
       ]}
     ],
   ),
@@ -440,22 +541,44 @@ const ue5Grammar = <GrammarTopic>[
   ),
   GrammarTopic(
     id: 'gerondif',
-    title: 'Le gérondif',
-    subtitle: 'En marchant, en triant…',
+    title: 'Le gérondif et le participe présent',
+    subtitle: 'En triant, en sortant… · étant, ayant',
     icon: '🚶',
-    description: 'en + participe présent: two actions at the same time, the way or the condition',
+    description: 'From the class page: the participe présent (provenant, étant) and the gérondif (en + participe présent): time, way, cause, condition',
     content: [
-      {"type": "section_title", "emoji": "🏗️", "title": "Formation"},
-      {"type": "text", "content": "Take the nous form of the present, drop -ons and add -ant, then put en before it: nous trions → en triant, nous prenons → en prenant, nous finissons → en finissant."},
-      {"type": "tipbox", "title": "Three irregular verbs", "content": "être → en étant, avoir → en ayant, savoir → en sachant. Reflexive verbs keep their pronoun: en me levant, en nous déplaçant.", "color": "red"},
-      {"type": "section_title", "emoji": "🎯", "title": "Uses"},
-      {"type": "table", "headers": ["Sens", "Exemple"], "rows": [
-        ["two actions at the same time (same subject)", "J'écoute des podcasts en marchant."],
-        ["the way (comment ?)", "On peut protéger la planète en triant ses déchets."],
-        ["the condition (si…)", "En prenant le vélo, tu pollueras moins. (= Si tu prends le vélo…)"],
-        ["the cause", "En voyant ce documentaire, j'ai pris conscience du problème."]
+      {"type": "section_title", "emoji": "🏗️", "title": "Le participe présent : formation"},
+      {"type": "text", "content": "Take the nous form of the present, drop -ons and add -ant: provenir → nous provenons → provenant; faire → nous faisons → faisant; trier → nous trions → triant."},
+      {"type": "tipbox", "title": "Attention !", "content": "Three irregular ones: avoir → ayant, être → étant, savoir → sachant.", "color": "red"},
+      {"type": "section_title", "emoji": "🧩", "title": "Le participe présent : emplois"},
+      {"type": "text", "content": "It never changes (invariable). It is used mostly in writing."},
+      {"type": "table", "headers": ["Emploi", "Exemple"], "rows": [
+        ["it replaces qui + verb", "Nous aidons les personnes disposant de peu de ressources. (= qui disposent)"],
+        ["it replaces qui + verb", "J'ai acheté un meuble venant du marché de la seconde main. (= qui venait)"],
+        ["cause", "Madame Lemoine étant très âgée, elle a besoin d'une aide à domicile. (= parce qu'elle est très âgée)"],
+        ["time", "Se promenant dans la rue, la jeune femme a été témoin de l'accident. (= pendant qu'elle se promenait)"]
       ]},
-      {"type": "tipbox", "title": "Same subject only", "content": "The gérondif and the main verb always have the same subject: En sortant, j'ai éteint la lumière (I went out and I switched off). Ecology chapter: en consommant local, en réduisant ses déchets, en économisant l'eau, en utilisant les transports en commun.", "color": "green"}
+      {"type": "tipbox", "title": "Another subject is possible", "content": "With the participe présent, the subject can be different from the main verb's: Les dons étant insuffisants, l'association fait de la publicité.", "color": "blue"},
+      {"type": "section_title", "emoji": "🚶", "title": "Le gérondif : en + participe présent"},
+      {"type": "table", "headers": ["Valeur", "Exemple"], "rows": [
+        ["two actions at the same time", "Il travaille en chantant. · Il éteint la lumière en sortant de la pièce."],
+        ["the way or the means", "Je respecte la nature en consommant des fruits et des légumes de saison. · L'association Cap48 s'est fait connaître en passant à la télévision."],
+        ["the cause", "Le médecin a pu sauver l'enfant en intervenant rapidement. (= parce qu'il est intervenu rapidement)"],
+        ["the condition", "En étant plus écoresponsable, on sauverait plus de vies ! (= si on était plus écoresponsable)"]
+      ]},
+      {"type": "tipbox", "title": "Attention ! Same subject", "content": "The gérondif is only possible when the two actions have the same subject: J'éteins la lumière en sortant (I switch off, I go out).", "color": "red"},
+      {"type": "tipbox", "title": "tout en…", "content": "For two actions at the same time, you often add « tout » before the gérondif: Participez ! Vous nous aiderez tout en vous faisant plaisir ! · J'ai accepté tout en sachant que ça serait difficile.", "color": "purple"},
+      {"type": "example", "french": "Je me douche en écoutant la radio. · Mes amis et moi regardons toujours le foot en mangeant une pizza.", "translation": "Things you often do at the same time (exercise 1.2 of the class)."},
+      {"type": "mistake", "wrong": "en faisons", "right": "en faisant", "why": "Drop -ons, add -ant."},
+      {"type": "mistake", "wrong": "en avant / en êtant", "right": "en ayant / en étant", "why": "avoir → ayant, être → étant."},
+      {"type": "mistake", "wrong": "En sortant, la lumière s'est éteinte.", "right": "En sortant, j'ai éteint la lumière.", "why": "The gérondif needs the same subject as the main verb."},
+      {"type": "exercise", "title": "Vérifie-toi", "instruction": "From the class interview (1.1): put the verb in the gérondif or the participe présent.", "items": [
+        {"question": "(réfléchir) ___ à ce sujet, je me dis que nous n'y faisons pas assez attention.", "options": ["En réfléchissant", "En réfléchir", "En réfléchissons"], "correct": 0, "explanation": "nous réfléchissons → réfléchissant."},
+        {"question": "(savoir) ___ que le futur de la Terre intéresse tout le monde, on doit s'adresser à tous les âges.", "options": ["En savant", "En sachant", "En savoir"], "correct": 1, "explanation": "savoir → sachant."},
+        {"question": "Et (avoir) ___ un discours positif, on sera mieux reçus.", "options": ["en ayant", "en avant", "en avons"], "correct": 0, "explanation": "avoir → ayant."},
+        {"question": "Justement (être) ___ jeunes, ils sont ouverts aux changements.", "options": ["en étant", "en êtant", "en sont"], "correct": 0, "explanation": "être → étant."},
+        {"question": "(commencer) ___ à l'école, nous pouvons favoriser la conscience écologique des jeunes.", "options": ["En commençant", "En commencant", "En commencer"], "correct": 0, "explanation": "nous commençons → commençant (keep the ç)."},
+        {"question": "Nous aidons les personnes ___ de peu de ressources.", "options": ["disposant", "disposantes", "en disposant"], "correct": 0, "explanation": "Participe présent = qui disposent; it never changes."}
+      ]}
     ],
   ),
 ];

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:french_course_b1/data/ue5_exam.dart';
 import 'package:french_course_b1/data/ue5_notes.dart';
 import 'package:french_course_b1/pages/exam/ue5_exam_page.dart';
 import 'package:french_course_b1/services/admin_auth.dart';
@@ -44,12 +45,23 @@ void main() {
     }
 
     // Open the first card: the subjonctif rules with a ⚠️, a mistake and a ✍️ essay tip.
-    await tester.tap(find.text(ue5Notes.first.title).first);
+    await tester.tap(find.text('Le subjonctif : quand ?').first);
     await tester.pumpAndSettle();
     expect(find.text('⚠️'), findsWidgets);
     expect(find.text('❌'), findsWidgets);
     expect(find.text('✍️'), findsWidgets);
     expect(find.text("✅ J'espère qu'on passera un bon moment."), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the Earth model text shows without corrections or an original', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final earth = ue5Essays.firstWhere((e) => e.subjectId == 'ue5_mode_vie');
+    await tester.pumpWidget(_app(Ue5EssayPage(essay: earth)));
+    await tester.pump();
+    expect(find.textContaining('Petit à petit'), findsOneWidget);
+    expect(find.textContaining('What was corrected'), findsNothing);
+    expect(find.text('My original text'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }

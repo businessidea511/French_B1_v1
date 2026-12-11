@@ -38,6 +38,7 @@ class UiStrings {
     '{n} words': ['{n} mots', '{n} كلمة', 'Слів: {n}', '{n} parole', '{n} ቃላት', '{n} kelime', '{n} kata'],
     'What was corrected': ['Ce qui a été corrigé', 'ما تمّ تصحيحه', 'Що виправлено', 'Cosa è stato corretto', 'እንታይ ተኣሪሙ', 'Neler düzeltildi', 'Apa yang dikoreksi'],
     'Write it again, timed, with a correction': ['Le réécrire, chronométré, avec correction', 'أعد كتابته بوقت محدّد مع تصحيح', 'Написати ще раз на час, з перевіркою', 'Riscrivilo, a tempo, con correzione', 'ብግዜ ደጊምካ ጽሓፎ፡ ምስ እርማት', 'Süreli olarak yeniden yaz, düzeltmeyle', 'Tulis lagi dengan waktu, lalu dikoreksi'],
+    'Model text to learn': ['Texte modèle à apprendre', 'نص نموذجي للحفظ', 'Зразковий текст для вивчення', 'Testo modello da imparare', 'ሞዴል ጽሑፍ ንምሕፋዝ', 'Ezberlenecek örnek metin', 'Teks contoh untuk dihafal'],
     'My original text': ['Mon texte original', 'نصّي الأصلي', 'Мій оригінальний текст', 'Il mio testo originale', 'መበገሲ ጽሑፈይ', 'Orijinal metnim', 'Teks asliku'],
     // Homework help
     'Homework help': ['Aide aux devoirs', 'مساعدة في الواجبات', 'Допомога з домашнім завданням', 'Aiuto compiti', 'ሓገዝ ዕዮ ገዛ', 'Ödev yardımı', 'Bantuan PR'],

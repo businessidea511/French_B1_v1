@@ -9,7 +9,7 @@ import 'package:french_course_b1/models/lesson_topic.dart';
 void main() {
   test('the two UE 5 chapters are lessons and the new grammar is in the grammar list', () {
     final lessons = lessonTopics.map((l) => l.id).toSet();
-    expect(lessons, containsAll(['ue5_fetes', 'ue5_culture']));
+    expect(lessons, containsAll(['ue5_fetes', 'ue5_culture', 'ue5_terre']));
     final grammar = grammarTopics.map((g) => g.id).toSet();
     for (final id in ['conseils', 'opinion_mode', 'pronoms_y_en', 'accord_pp', 'conjonctions_temps', 'indefinis', 'mise_en_relief', 'gerondif']) {
       expect(grammar, contains(id));
@@ -35,7 +35,8 @@ void main() {
   test('each corrected essay has a subject to practise and explained corrections', () {
     for (final e in ue5Essays) {
       expect(ue5Subjects.any((s) => s.id == e.subjectId), isTrue, reason: e.title);
-      expect(e.fixes, isNotEmpty);
+      // A model text (no original of Ahmad's) has no corrections.
+      if (e.original.isNotEmpty) expect(e.fixes, isNotEmpty);
       expect(e.corrected, isNot(e.original));
       for (final f in e.fixes) {
         expect(f.why, isNotEmpty);
@@ -51,7 +52,7 @@ void main() {
 
   test('the UE 5 practice exam asks only the grammar of the exam sheet', () {
     final g = ue5ExamProfile.grammar;
-    for (final topic in ['subjonctif', 'COD / COI', 'y and en', 'time conjunctions']) {
+    for (final topic in ['subjonctif', 'COD / COI', 'y and en', 'depuis / depuis que']) {
       expect(g, contains(topic));
     }
     // Comparatif, superlatif, conditionnel and passive were the previous course: only named as things NOT to test.
@@ -74,9 +75,8 @@ void main() {
     }
   });
 
-  test('the first card puts je pense que (indicatif) and je ne pense pas que (subjonctif) first', () {
-    final first = ue5Notes.first;
-    expect(first.title, 'Le subjonctif : quand ?');
+  test('the subjonctif card puts je pense que (indicatif) and je ne pense pas que (subjonctif) first', () {
+    final first = ue5Notes.firstWhere((n) => n.title == 'Le subjonctif : quand ?');
     final pair = first.lines.firstWhere((l) => l.kind == NoteKind.warn);
     expect(pair.fr, "Je pense que c'est vrai. ↔ Je ne pense pas que ce soit vrai.");
     final conj = ue5Notes.firstWhere((n) => n.title.contains('petits mots'));
@@ -84,5 +84,17 @@ void main() {
     for (final w in ["avant que", "jusqu'à ce que", "en attendant que", "bien que", "à moins que", "depuis que", "après que", "parce que"]) {
       expect(text, contains(w));
     }
+  });
+
+  test('the ecology chapter comes from the class pages, and the teacher card opens the notes', () {
+    expect(ue5Chapters.every((c) => c.lessonId != null), isTrue);
+    expect(ue5Notes.first.title, contains('prof attend'));
+    expect(ue5Notes.any((n) => n.title.contains('sans les pages')), isFalse);
+    expect(ue5Subjects.map((s) => s.id), containsAll(['ue5_mode_vie', 'ue5_capsule', 'ue5_lettre_terre', 'ue5_magazine']));
+    final ger = grammarTopics.firstWhere((t) => t.id == 'gerondif');
+    expect(ger.content.toString(), contains('ayant'));
+    final indef = grammarTopics.firstWhere((t) => t.id == 'indefinis').content.toString();
+    expect(indef, allOf(contains('Exercise 8.8'), contains('Exercise 8.11'), contains('tous les augmenter')));
+    expect(ue5ExamProfile.grammar, contains('indéfinis'));
   });
 }

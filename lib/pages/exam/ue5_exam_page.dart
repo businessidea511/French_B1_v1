@@ -420,7 +420,7 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
                         textDirection: TextDirection.ltr,
                         style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary, fontSize: 15)),
                     const SizedBox(height: 2),
-                    Text(tr(context, '{n} corrections', {'n': e.fixes.length}),
+                    Text(e.original.isEmpty ? tr(context, 'Model text to learn') : tr(context, '{n} corrections', {'n': e.fixes.length}),
                         style: TextStyle(color: AppTheme.textTertiary, fontSize: 13)),
                   ],
                 ),
@@ -602,7 +602,7 @@ class _Ue5EssayPageState extends State<Ue5EssayPage> {
               ],
             ),
           ),
-          SectionTitle('🔧 ${tr(context, 'What was corrected')}'),
+          if (e.fixes.isNotEmpty) SectionTitle('🔧 ${tr(context, 'What was corrected')}'),
           for (final f in e.fixes)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
@@ -636,12 +636,12 @@ class _Ue5EssayPageState extends State<Ue5EssayPage> {
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => WritingEditorPage(subject: subject))),
             ),
           const SizedBox(height: 12),
-          TextButton.icon(
+          if (e.original.isNotEmpty) TextButton.icon(
             onPressed: () => setState(() => _showOriginal = !_showOriginal),
             icon: Icon(_showOriginal ? Icons.expand_less_rounded : Icons.expand_more_rounded),
             label: Text(tr(context, 'My original text')),
           ),
-          if (_showOriginal)
+          if (_showOriginal && e.original.isNotEmpty)
             GlassCard(
               radius: 18,
               padding: const EdgeInsets.all(14),

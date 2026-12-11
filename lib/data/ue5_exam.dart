@@ -48,12 +48,13 @@ const ue5Chapters = [
     'Talk about your TV and streaming habits and the future of TV',
   ], ['opinion_mode', 'subjonctif', 'indefinis', 'mise_en_relief'], 'ue5_culture'),
   Ue5Chapter('🌍', 'Je sauvegarde la Terre, notre maison commune', [
-    'Give your opinion on ecology',
-    'Present green habits and give your opinion on them',
-    'Tell how you became aware of ecology, or a change in your life',
-    'Talk about projects for nature, an action plan for a greener city or neighbourhood',
-    'Tell a demonstration or an action for the climate',
-  ], ['gerondif', 'adverbes_ment', 'passe_compose', 'imparfait', 'plus_que_parfait'], null),
+    'Say if you agree or not with a sentence about ecology, and explain why (selon moi, je ne pense pas que…)',
+    'Talk about your small green gestures of every day (waste, energy, water, food, clothes)',
+    'Use the gérondif (en triant, en sortant…) and understand the participe présent (étant, ayant)',
+    'Write an explanatory text for a greener way of life: introduction, structure words, gérondif (120 words)',
+    'Present a capsule « Les bons gestes éco-conso » and justify your advice',
+    'Write a letter to the Earth in 2080 (je suis ravi que, j\'espère que, je suis triste que…)',
+  ], ['opinion_mode', 'gerondif', 'subjonctif', 'conseils'], 'ue5_terre'),
 ];
 
 /// Writing subjects like the exam's (about 140 words, on a theme seen in class).
@@ -85,12 +86,18 @@ const ue5Subjects = [
   ExamSubject('ue5_ecrans', '📺', 'Mes habitudes audiovisuelles',
       "Décrivez vos habitudes : télévision, plateformes, séries, vidéos… Pensez-vous que la télévision va disparaître ? Utilisez des indéfinis (chaque, plusieurs, aucun…).",
       ExamFocus.any, minWords: 120, maxWords: 160),
-  ExamSubject('ue5_gestes', '🌍', 'Mes gestes pour la planète',
-      "Quels gestes écologiques faites-vous au quotidien ? Lesquels sont les plus utiles selon vous ? Racontez aussi comment vous avez pris conscience de l'écologie.",
+  ExamSubject('ue5_mode_vie', '🌍', 'Un mode de vie plus écologique',
+      "Écrivez un texte explicatif pour un mode de vie plus écologique. Donnez une introduction à votre texte, utilisez des mots qui le structurent (d'abord, ensuite, de plus, enfin) et le gérondif.",
       ExamFocus.any, minWords: 120, maxWords: 160),
-  ExamSubject('ue5_ville', '🌳', 'Une ville plus verte',
-      "Présentez un plan d'action pour rendre votre quartier ou votre ville plus vert(e) : ce qu'il faut faire, qui doit agir et pourquoi.",
+  ExamSubject('ue5_capsule', '♻️', 'Les bons gestes éco-conso',
+      "Vous travaillez pour une association qui défend l'environnement. Écrivez le texte d'une capsule « Les bons gestes éco-conso » sur un de ces sujets : réduire ses déchets, économiser l'électricité ou l'eau, se déplacer sans polluer, bien manger en respectant la planète, s'habiller de façon éthique. Utilisez le gérondif, le subjonctif et justifiez vos conseils.",
       ExamFocus.subjonctif, minWords: 120, maxWords: 160),
+  ExamSubject('ue5_lettre_terre', '💌', 'Lettre à la Terre',
+      "Vous écrivez une lettre à notre planète Terre en 2080. Dites-lui ce qui vous rend heureux et ce qui vous rend triste, ce que vous espérez et ce que vous voudriez. Commencez par « Ma chère Terre, » et terminez par « Bien à vous, ».",
+      ExamFocus.subjonctif, minWords: 120, maxWords: 160),
+  ExamSubject('ue5_magazine', '📰', 'Un texte pour un magazine liégeois',
+      "Un magazine local liégeois prépare un numéro sur les fêtes et les traditions. Écrivez votre texte pour le magazine : décrivez une tradition ou une fête, dites comment ça se passe, donnez des conseils pour y participer et votre avis. Utilisez au moins trois expressions de temps différentes, plusieurs façons de donner un conseil, deux fois le subjonctif et deux expressions d'opinion.",
+      ExamFocus.subjonctif, minWords: 120, maxWords: 150),
 ];
 
 class Ue5Fix {
@@ -124,7 +131,7 @@ Ahmad""",
       """Salut,
 J'espère que tu vas bien ! Je suis vraiment content que tu veuilles apprendre le français. Voilà mes conseils, écoute-les bien.
 D'abord, il faut que tu écoutes la radio ou des podcasts en français, même si tu ne comprends pas tout au début. Ensuite, il faut que tu pratiques la langue chaque jour. Puis, il est nécessaire que tu parles avec des gens sans avoir peur. Il est aussi important que tu lises des livres et des journaux au moins trois fois par semaine. Je te conseille aussi de regarder des séries belges avec des sous-titres en français, et tu pourrais t'inscrire dans une ASBL pour rencontrer des Belges.
-De plus, n'aie pas peur de faire des erreurs : c'est normal ! Enfin, il faut que tu sois patient et que tu apprennes le français petit à petit.
+De plus, n'aie pas peur de faire des erreurs : c'est normal ! Enfin, il faut que tu sois patient et que tu apprennes le français petit à petit. À mon avis, c'est la meilleure façon d'apprendre une langue.
 Prends soin de toi et écris-moi !
 Ton ami,
 Ahmad""",
@@ -135,6 +142,7 @@ Ahmad""",
         Ue5Fix('Aussi, il est important…', 'Il est aussi important…', 'At the start of a sentence « aussi » means « so, therefore ». Put it after the verb.'),
         Ue5Fix('Ensuite (a second time)', 'De plus', 'Do not repeat the same connector: d\'abord, ensuite, puis, de plus, enfin.'),
         Ue5Fix('il faut que tu n\'aies pas peur', 'n\'aie pas peur / il ne faut pas que tu aies peur', 'The negation goes on « il faut », or use the imperative: n\'aie pas peur !'),
+        Ue5Fix('(no opinion)', "À mon avis, c'est la meilleure façon d'apprendre une langue.", 'Added: the teacher\'s checklist asks for expressions of opinion. À mon avis + a comma + indicative.'),
         Ue5Fix('(only « il faut que »)', 'Je te conseille de… / tu pourrais…', 'The teacher wants several ways to give advice: add je te conseille de, tu devrais, tu pourrais, the imperative.'),
       ],
       'Very good use of the subjonctif. For the exam, aim at 140 words: one more advice with « je te conseille de » or « tu devrais » is enough.'),
@@ -149,7 +157,7 @@ Et si tu préfère un livre, je te conseille « Nous serons heureux » de Luc Ba
       """Salut Luc,
 Ça va bien, et toi ?
 Oui, je veux qu'on se voie bientôt ! Ce week-end, c'est parfait pour moi, il faut juste qu'on trouve une heure. Pour sortir, je te propose d'aller au resto ici, à Liège : la nourriture y est très bonne. Après, on pourrait faire une balade dans la ville.
-En attendant, je te conseille « Le Transporteur », un très bon film d'action avec Jason Statham. Ce serait une bonne idée de le regarder parce que l'histoire est passionnante et qu'il y a beaucoup de rebondissements. Je ne pense pas que tu sois déçu !
+En attendant, je te conseille « Le Transporteur », un très bon film d'action avec Jason Statham. Ce serait une bonne idée de le regarder parce que l'histoire est passionnante et qu'il y a beaucoup de rebondissements. Je ne pense pas que tu sois déçu ! Tous mes amis l'ont adoré.
 Et si tu préfères un livre, je te conseille « Nous serons heureux » de Luc Baba. C'est un roman touchant et je suis sûr qu'il va te plaire.
 J'espère qu'on passera un bon moment ensemble.
 À bientôt !
@@ -161,6 +169,7 @@ Ahmad""",
         Ue5Fix('si tu préfère', 'si tu préfères', 'Present tense with tu always ends in -s.'),
         Ue5Fix("J'espère qu'on passe", "J'espère qu'on passera", 'espérer que → indicative, here the future (never the subjonctif).'),
         Ue5Fix('la nourriture est très bonne là-bas', 'la nourriture y est très bonne', 'Use the pronoun y for the place: the chapter grammar.'),
+        Ue5Fix('(no indéfini)', "Tous mes amis l'ont adoré.", 'Added: the teacher works a lot on the indéfinis. Tous + mes amis (masculine plural); here the s of tous is silent [tou].'),
         Ue5Fix('« The Transporter »', '« Le Transporteur »', 'Give the French title of the film when there is one.'),
       ],
       'Add chapter vocabulary (rebondissements, intrigue bien menée, touchant) and a negative opinion with the subjonctif: « Je ne pense pas que tu sois déçu ! »'),
@@ -170,11 +179,13 @@ D'abord, on porte des vêtement propres et nouveaux. Ensuite, on va à la mosqu�
 À l'Aïd, il est important qu'on apporte des cadeaux et qu'on donne de l'argent pour les enfants, et bien que l'on soit patient et gentil avec tout le monde.
 À mon avis, il est important de partager ce moment avec les autres. Bien que je sois loin de ma famille et de mon pays, je ne regrette rien.
 Merci de m'avoir écouté parler de ma tradition.""",
-      """Je voudrais vous présenter une tradition de mon pays : l'Aïd al-Fitr. C'est une fête très importante pour moi et pour tous les musulmans. Elle a lieu à la fin du Ramadan, après un mois de jeûne.
+      """Chers lecteurs,
+Je voudrais vous présenter une tradition de mon pays : l'Aïd al-Fitr. C'est une fête très importante pour moi et pour tous les musulmans. Elle a lieu à la fin du Ramadan, après un mois de jeûne.
 D'abord, on met des vêtements propres et neufs. Ensuite, on va à la mosquée pour faire la prière de l'Aïd. Après avoir prié, on mange des plats traditionnels comme le kebbé, le taboulé et des grillades. Puis, on mange des desserts comme le maamoul et le baklava. On rend aussi visite à sa famille.
 Pendant l'Aïd, il est important qu'on offre des cadeaux, qu'on donne de l'argent aux enfants et qu'on soit gentil avec tout le monde. Si vous y participez un jour, il faut absolument que vous goûtiez le maamoul !
-À mon avis, il est important de partager ce moment avec les autres. Bien que je sois loin de ma famille et de mon pays, je ne regrette rien.""",
+Je trouve que c'est la plus belle fête de l'année. À mon avis, il est important de partager ce moment avec les autres. Bien que je sois loin de ma famille et de mon pays, je ne regrette rien.""",
       [
+        Ue5Fix('(no reader, one opinion)', "Chers lecteurs, … Je trouve que c'est la plus belle fête de l'année.", 'Added: on the chapter exam the teacher wrote « tu devais écrire au magazine » and asked for two expressions of opinion. Greet the readers; je trouve que + indicative.'),
         Ue5Fix('pout', 'pour', 'Spelling.'),
         Ue5Fix('des vêtement … nouveaux', 'des vêtements … neufs', 'Plural -s; new clothes (just bought) = des vêtements neufs.'),
         Ue5Fix('la maamoul', 'le maamoul', 'Le maamoul is masculine.'),
@@ -184,6 +195,14 @@ Pendant l'Aïd, il est important qu'on offre des cadeaux, qu'on donne de l'argen
         Ue5Fix('(no date, no « il faut que vous »)', 'Elle a lieu à la fin du Ramadan… Si vous y participez, il faut que vous…', 'The teacher\'s plan: when / where / who / why, the steps with time words (après avoir prié), « il faut que vous… », then your opinion.'),
       ],
       'This is also your oral subject: learn the plan (présentation, déroulement, « si vous y participez, il faut que vous… », mon avis), say it without reading, and end with « Merci de m\'avoir écouté ! ».'),
+  Ue5Essay('🌍', 'Un mode de vie plus écologique (texte modèle)', 'ue5_mode_vie',
+      '',
+      """Comment vivre de façon plus écologique ?
+Aujourd'hui, tout le monde parle de l'écologie. Je ne pense pas que ce soit un problème de riches : chacun peut faire quelque chose. Voici mes conseils.
+D'abord, il faut que nous réduisions nos déchets en achetant en vrac et en refusant les sacs en plastique. Ensuite, on peut économiser l'énergie en coupant le chauffage la nuit et en prenant une douche au lieu d'un bain. De plus, il est important que chacun mange local et de saison : c'est bon pour la planète et pour notre budget. Enfin, je vous conseille de vous déplacer à vélo ou à pied dès que c'est possible.
+À mon avis, c'est impossible de devenir 100 % vert tout de suite. Bien que ce soit difficile, il faut que chacun fasse un petit geste chaque jour. Petit à petit, l'oiseau fait son nid !""",
+      [],
+      'A model for the ecology subject (class task 1.5), built from the class pages and your own joker sentences (Je ne pense pas que…, Bien que…). Learn the plan: a question as the title, an introduction with an opinion, four gestures with the gérondif (en achetant, en refusant, en coupant, en prenant), and the class proverb at the end. Checklist: 5 subjonctifs, 2 opinions, 4 gérondifs, indéfinis (tout le monde, chacun, chaque jour), time words (d\'abord, ensuite, dès que).'),
 ];
 
 class Ue5OralTopic {
@@ -229,36 +248,40 @@ const ue5OralTopics = [
     'Regardez-vous les séries en VO ou en version doublée ?',
     'Pensez-vous que la télévision va disparaître ?',
   ]),
-  Ue5OralTopic('🌍', "L'écologie et les gestes bons pour la planète", [
-    'Quels gestes écologiques faites-vous au quotidien ?',
-    'Quel geste est le plus utile, selon vous ?',
-    'Comment avez-vous pris conscience de l\'écologie ?',
-    'Que faudrait-il faire pour rendre votre ville plus verte ?',
-    'Vous engagez-vous pour la planète ou pour une cause sociale ?',
+  Ue5OralTopic('🌍', 'Vous et l\'écologie', [
+    'Avez-vous une conscience écologique ? Depuis quand ?',
+    'Avez-vous diminué votre consommation d\'énergie ? Comment ?',
+    'Avez-vous changé votre manière de vous alimenter ?',
+    'Avez-vous noté des améliorations sur le plan écologique dans votre ville ? Lesquelles ?',
+    'Êtes-vous pour ou contre la sortie du nucléaire ?',
+    'Pensez-vous qu\'il y a des combats plus urgents que la défense de l\'environnement ?',
+    'D\'accord ou pas d\'accord : « L\'écologie est un problème de riches. »',
   ]),
 ];
 
 /// The practice exam with the UE 5 exam sheet's themes, grammar and writing subjects.
 const ue5ExamProfile = ExamProfile(
-  grammarLabel: 'Subjonctif, indicatif ou subjonctif, pronoms (COD/COI, y, en), conjonctions de temps',
-  listening: '''   - Choose randomly ONE theme seen in class: a Belgian or foreign fête or tradition (le carnaval de Binche, la Saint-Nicolas, Noël, l'Aïd, gifts around the world), OR people debriefing a film, a show or a book, OR a talk about TV, series and streaming habits.
+  grammarLabel: 'Subjonctif, indicatif ou subjonctif, pronoms (COD/COI, y, en), conjonctions de temps, indéfinis',
+  listening: '''   - Choose randomly ONE theme seen in class: a Belgian or foreign fête or tradition (le carnaval de Binche, la Saint-Nicolas, Noël, l'Aïd, gifts around the world), OR people debriefing a film, a show or a book, OR a talk about TV, series and streaming habits, OR people giving their opinion on ecology and their green gestures (waste, energy, water, local food, second-hand clothes).
 ''',
-  reading: '''   - Generate a reading comprehension text (B1 level, ~120-180 words) in French on a theme seen in class: a fête or tradition, learning a language and fitting in in Belgium, a book or film review, or audiovisual habits.
+  reading: '''   - Generate a reading comprehension text (B1 level, ~120-180 words) in French on a theme seen in class: a fête or tradition, learning a language and fitting in in Belgium, a book or film review, audiovisual habits, or green gestures. Write it like an authentic Belgian text (a tourism site such as VisitWallonia about folklore, or an écoconso advice page), and ask questions like the teacher: « Cite 3… » and one vrai / faux.
 ''',
-  grammar: '''   - Create exactly 10 multiple-choice questions testing ONLY the grammar of this course:
+  grammar: '''   - Create exactly 10 multiple-choice questions testing ONLY the grammar of this course. Like the teacher, test grammar USED in a sentence about the themes of the class (a fête, a film, ecology), never a bare conjugation table:
      - 2 questions on the subjonctif présent after necessity, will or feeling (il faut que, je veux que, je suis content que…), with irregular verbs (être, avoir, aller, faire, pouvoir, savoir, venir, prendre)
-     - 2 questions on indicatif or subjonctif after an opinion (je pense que + indicative / je ne pense pas que + subjonctif, je suis sûr que, espérer que + indicative, croyez-vous que + subjonctif), or the infinitive when the subject is the same (je suis content de partir)
+     - 1 question on indicatif or subjonctif after an opinion (je pense que + indicative / je ne pense pas que + subjonctif, je suis sûr que, espérer que + indicative, croyez-vous que + subjonctif), or the infinitive when the subject is the same (je suis content de partir)
      - 2 questions on COD / COI pronouns (le, la, les, lui, leur), including the place before an infinitive and the past participle agreement with avoir
-     - 2 questions on the pronouns y and en
-     - 2 questions on time conjunctions (avant que + subjonctif, après que / dès que / quand + indicative, avant de + infinitive, après + infinitif passé)
+     - 1 question on the pronouns y and en
+     - 2 questions on the indéfinis in a sentence: chaque / chacun(e), aucun(e) with ne and no pas, tout / toute / tous / toutes chosen by the noun, quelques / plusieurs
+     - 2 questions on time words (depuis / depuis que / pendant / pendant que, avant que + subjonctif, dès que + indicative, avant de + infinitive, après avoir + past participle)
    - Pronoun questions MUST give the noun in a first sentence so the gender, number and preposition are clear.
      ✅ GOOD: "Tu parles souvent à tes voisins ? Oui, je ___ parle souvent." (correct option: leur)
    - Do NOT test the comparatif, the superlatif, the conditionnel, the passive voice or the imperative on its own.
 ''',
-  writing: '''   - Choose exactly ONE of these three prompts randomly (about 140 words):
-     - Option A (fete): "Présentez une fête ou une tradition de votre pays : quand, où, qui, pourquoi, le déroulement de la journée, ce qu'il faut faire pour bien la vivre et votre avis."
+  writing: '''   - Choose exactly ONE of these four prompts randomly (about 140 words). Like the teacher, end the prompt with a short checklist of the grammar to use (for example: deux fois le subjonctif, deux expressions d'opinion, trois expressions de temps):
+     - Option A (fete): "Un magazine liégeois prépare un numéro sur les fêtes. Présentez-lui une fête ou une tradition de votre pays : quand, où, qui, pourquoi, le déroulement de la journée, ce qu'il faut faire pour bien la vivre et votre avis."
      - Option B (conseils): "Un ami arrive bientôt à Liège et veut apprendre le français. Écrivez-lui un message avec vos conseils. Utilisez au moins deux fois le subjonctif."
+     - Option D (ecologie): "Écrivez un texte explicatif pour un mode de vie plus écologique. Donnez une introduction, utilisez des mots qui structurent votre texte et le gérondif."
      - Option C (film): "Votre ami Luc veut vous voir bientôt et vous demande de lui conseiller un film, une série ou un livre. Répondez-lui : proposez une sortie et conseillez-lui une œuvre en expliquant pourquoi."
-   - Provide a "topic_id" (fete, conseils, or film), a "topic_title" (in French), and a detailed "prompt" instruction in French and the student's language.
+   - Provide a "topic_id" (fete, conseils, film or ecologie), a "topic_title" (in French), and a detailed "prompt" instruction in French and the student's language.
 ''',
 );
