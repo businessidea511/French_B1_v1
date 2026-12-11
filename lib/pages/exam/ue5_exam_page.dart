@@ -19,6 +19,7 @@ import '../examen/examen_one_page.dart';
 import '../grammar/grammar_page.dart';
 import '../lessons/dynamic_lesson_page.dart';
 import '../roleplay/roleplay_page.dart';
+import 'ue5_prep_pages.dart';
 import 'writing_practice_page.dart';
 
 /// Everything for the UE 5 exam in one place: the dates, what each chapter
@@ -86,27 +87,66 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
       body: PageBody(
         children: [
           _countdown(),
-          SectionTitle('📌 ${tr(context, 'The essentials')}'),
+          _step(1, '🗺️ خطة الدراسة بالترتيب'),
+          const Ue5StudyPlan(),
+          _step(2, '🎯 التركات (subjonctif، الكلمات الصغيرة، indéfinis، الضمائر)'),
+          _bigButton('🎯', 'افتح التركات', 'المعنى بالعربي، أمتى، وبأي جملة', () => _open(const Ue5TricksPage())),
+          _step(3, '🔤 الأفعال الأساسية'),
+          _bigButton('🔤', 'افتح الأفعال', 'présent · subjonctif · passé composé', () => _open(const Ue5VerbsPage())),
+          _step(4, '📌 أهم شي (ملخّصات)'),
           for (final n in ue5Notes) _note(n),
-          SectionTitle(tr(context, 'How the exam works')),
-          _howItWorks(),
-          SectionTitle(tr(context, 'What you must know')),
-          for (final (i, c) in ue5Chapters.indexed) Entrance(index: i, child: _chapter(c)),
-          SectionTitle('✍️ ${tr(context, 'Writing: about 140 words')}'),
+          _step(5, '✍️ مواضيعي (كلهم بمحل واحد)'),
           _writingTips(),
-          for (final s in ue5Subjects) _subjectCard(s),
-          SectionTitle('📝 ${tr(context, 'My essays, corrected')}'),
           for (final e in ue5Essays) _essayCard(e),
-          SectionTitle('🎤 ${tr(context, 'Oral exam')}'),
+          const SizedBox(height: 6),
+          SectionTitle(tr(context, 'Writing: about 140 words')),
+          for (final s in ue5Subjects) _subjectCard(s),
+          _step(6, '🎤 الشفهي'),
           _oralPlan(),
           const SizedBox(height: 12),
           for (final t in ue5OralTopics) _oralTopic(t),
-          SectionTitle('🎧 ${tr(context, 'Reading and listening')}'),
+          _step(7, '🎧 القراءة والسمع'),
+          _bigButton('🎧', 'تمارين قراءة وسماع', '٣ نصوص للقراءة و٤ للسماع، مع أسئلة متل الامتحان', () => _open(const Ue5PracticeListPage())),
+          const SizedBox(height: 10),
           _comprehension(),
+          _step(8, '📝 الامتحان الأخير'),
+          _bigButton('📝', 'ابدأ الامتحان الأخير', 'شوف قدّيش صار مستواك', () => _open(const Ue5MockExamPage())),
+          _step(9, '📚 للمراجعة: الفصول والدروس المفصّلة'),
+          _howItWorks(),
+          for (final (i, c) in ue5Chapters.indexed) Entrance(index: i, child: _chapter(c)),
         ],
       ),
     );
   }
+
+  Widget _step(int n, String title) => Padding(
+        padding: const EdgeInsets.only(top: 22, bottom: 10),
+        child: Row(children: [
+          Container(
+            width: 30,
+            height: 30,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: AppTheme.primary),
+            child: Text('$n', style: const TextStyle(color: AppTheme.onColor, fontWeight: FontWeight.w900)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(child: arText(title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: AppTheme.textPrimary))),
+        ]),
+      );
+
+  Widget _bigButton(String emoji, String title, String sub, VoidCallback onTap) => GlassCard(
+        radius: 20,
+        padding: EdgeInsets.zero,
+        glow: AppTheme.primary,
+        child: ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+          leading: Text(emoji, style: const TextStyle(fontSize: 30)),
+          title: arText(title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: AppTheme.textPrimary)),
+          subtitle: arText(sub, style: TextStyle(color: AppTheme.textSecondary, fontSize: 13.5)),
+          trailing: Icon(Icons.chevron_right_rounded, color: AppTheme.primary),
+          onTap: onTap,
+        ),
+      );
 
   // ─── Dates ────────────────────────────────────────────────────────────────
   Widget _countdown() {

@@ -1,0 +1,604 @@
+// UE 5 exam prep, for Ahmad: the tricks (subjonctif or indicatif, the little
+// words before que, the indéfinis) with their exact Arabic meaning, the key
+// verbs with the forms he needs, a study plan in order, and a final mock
+// exam in the teacher's style. Arabic and French as they are (no machine
+// translation): this is his private page.
+
+enum PrepKind { subj, ind, inf, info }
+
+/// One word or phrase: French, its Arabic meaning, an example and its Arabic.
+class PrepWord {
+  final String fr;
+  final String ar;
+  final String ex;
+  final String exAr;
+  const PrepWord(this.fr, this.ar, [this.ex = '', this.exAr = '']);
+}
+
+class PrepBlock {
+  final PrepKind kind;
+  final String title; // Arabic
+  final List<PrepWord> words;
+  const PrepBlock(this.kind, this.title, this.words);
+}
+
+class PrepMistake {
+  final String wrong;
+  final String right;
+  final String why; // Arabic
+  const PrepMistake(this.wrong, this.right, this.why);
+}
+
+class PrepGroup {
+  final String emoji;
+  final String title; // Arabic
+  final String intro; // Arabic
+  final List<String> tricks; // Arabic, French inside
+  final List<PrepBlock> blocks;
+  final List<PrepMistake> mistakes;
+  const PrepGroup(this.emoji, this.title, this.intro, this.tricks, this.blocks, [this.mistakes = const []]);
+}
+
+const ue5Tricks = <PrepGroup>[
+  PrepGroup('⚖️', 'subjonctif ولا indicatif؟ القاعدة الذهبية',
+      'كل شي بيبلّش بـ que: اسأل حالك، الشي اللي بعد que هو حقيقة أكيدة، ولا شعور أو رغبة أو لازم أو شك؟',
+      [
+        'حقيقة، شي أكيد، شي بتعرفو أو بتظنّو ← indicatif (الفعل العادي: est, a, va).',
+        'شعور، رغبة، "لازم"، شك، شي لسا ما صار ← subjonctif (soit, ait, aille, fasse).',
+        'نفس الشخص بالجملتين ← بلا que، بنحط infinitif: Je veux partir (أنا بدي فلّ) ≠ Je veux que tu partes (بدي إنت تفل).',
+        'مع الشعور ونفس الشخص ← de + infinitif: Je suis content de te voir.',
+        'السؤال اللي بيكشف: إذا بتقدر تقول بالعربي "بعرف/متأكد/بظن إنو" ← indicatif. إذا بتقول "بدي/لازم/خايف/مبسوط/ما بظن إنو" ← subjonctif.',
+        'الفخ الأكبر: j\'espère que (بتمنى إنو) ← indicatif، مش subjonctif!',
+      ],
+      [
+        PrepBlock(PrepKind.subj, 'لازم / ضروري ← subjonctif', [
+          PrepWord('il faut que', 'لازم إنو', 'Il faut que tu sois patient.', 'لازم تكون صبور.'),
+          PrepWord('il ne faut pas que', 'ما لازم إنو', 'Il ne faut pas que tu aies peur.', 'ما لازم تخاف.'),
+          PrepWord('il est nécessaire que', 'ضروري إنو', 'Il est nécessaire que tu pratiques.', 'ضروري تتمرّن.'),
+          PrepWord("c'est important que / il est important que", 'مهم إنو', "C'est important que chacun fasse un geste.", 'مهم إنو كل واحد يعمل حركة.'),
+          PrepWord('il vaut mieux que', 'الأحسن إنو', 'Il vaut mieux que tu viennes tôt.', 'الأحسن تجي بكّير.'),
+        ]),
+        PrepBlock(PrepKind.subj, 'بدي / بتمنى (رغبة) ← subjonctif', [
+          PrepWord('je veux que', 'بدي إنو', 'Je veux que tu viennes.', 'بدي تجي.'),
+          PrepWord('je voudrais que', 'بحب لو / بدي إنو (بلطف)', 'Je voudrais que tu lises ce livre.', 'بحب لو تقرا هالكتاب.'),
+          PrepWord('je souhaite que', 'بتمنى إنو', 'Je souhaite que tu réussisses.', 'بتمنالك تنجح.'),
+          PrepWord('je préfère que', 'بفضّل إنو', 'Je préfère qu\'on aille au cinéma.', 'بفضّل نروح عالسينما.'),
+          PrepWord('je propose que', 'بقترح إنو', 'Je propose qu\'on se voie samedi.', 'بقترح نشوف بعض السبت.'),
+        ]),
+        PrepBlock(PrepKind.subj, 'شعور ← subjonctif', [
+          PrepWord('je suis content(e) / heureux(-se) que', 'مبسوط إنو', 'Je suis content que tu veuilles apprendre le français.', 'مبسوط إنك بدك تتعلّم فرنسي.'),
+          PrepWord('je suis ravi(e) que', 'كتير مبسوط إنو', 'Je suis ravi que tu sois là.', 'كتير مبسوط إنك هون.'),
+          PrepWord('je suis triste que', 'زعلان إنو', 'Je suis triste que la Terre ne soit pas en bonne santé.', 'زعلان إنو الأرض مش بخير.'),
+          PrepWord("j'ai peur que", 'خايف إنو', "J'ai peur qu'il soit en retard.", 'خايف يتأخّر.'),
+          PrepWord('je suis étonné(e) / surpris(e) que', 'متفاجئ إنو', 'Je suis étonné que tu ne connaisses pas ce film.', 'متفاجئ إنك ما بتعرف هالفيلم.'),
+          PrepWord("c'est dommage que", 'حرام / مع الأسف إنو', "C'est dommage que tu partes.", 'حرام إنك رايح.'),
+          PrepWord("c'est bien / c'est mal que", 'منيح / مش منيح إنو', "C'est bien que chacun fasse un effort.", 'منيح إنو كل واحد يعمل جهد.'),
+        ]),
+        PrepBlock(PrepKind.subj, 'شك / ممكن / ما بظن ← subjonctif', [
+          PrepWord('je ne pense pas que', 'ما بظن إنو', 'Je ne pense pas que ce soit vrai.', 'ما بظن إنو هالشي صحيح.'),
+          PrepWord('je ne crois pas que', 'ما بعتقد إنو', 'Je ne crois pas qu\'il vienne.', 'ما بعتقد إنو جاي.'),
+          PrepWord('je ne trouve pas que', 'ما بشوف إنو', 'Je ne trouve pas que ce film soit ennuyeux.', 'ما بشوف إنو الفيلم مملّ.'),
+          PrepWord('je doute que', 'بشك إنو', 'Je doute qu\'il ait raison.', 'بشك إنو معو حق.'),
+          PrepWord('il est possible que / il se peut que', 'ممكن إنو', 'Il est possible qu\'il pleuve.', 'ممكن تشتي.'),
+          PrepWord('il est impossible que', 'مستحيل إنو', 'Il est impossible qu\'on soit 100 % vert.', 'مستحيل نكون أخضر ١٠٠٪.'),
+          PrepWord('penses-tu que… ? / crois-tu que… ?', 'بتظن إنو…؟ (سؤال بالقلب)', 'Penses-tu que la télé disparaisse ?', 'بتظن إنو التلفزيون رح يختفي؟'),
+        ]),
+        PrepBlock(PrepKind.ind, 'أكيد / بظن / بعرف ← indicatif', [
+          PrepWord('je pense que', 'بظن إنو', "Je pense que c'est vrai.", 'بظن إنو صحيح.'),
+          PrepWord('je crois que', 'بعتقد إنو', 'Je crois qu\'il viendra.', 'بعتقد إنو رح يجي.'),
+          PrepWord('je trouve que', 'بشوف / بلاقي إنو (رأي)', 'Je trouve que ce livre est passionnant.', 'بشوف إنو هالكتاب بيشدّ.'),
+          PrepWord('je suis sûr(e) que / je suis certain(e) que', 'متأكد إنو', 'Je suis sûr qu\'il va te plaire.', 'متأكد إنو رح يعجبك.'),
+          PrepWord('je sais que', 'بعرف إنو', 'Je sais que tu es occupé.', 'بعرف إنك مشغول.'),
+          PrepWord("j'espère que", 'بتمنى / بأمل إنو ⚠️', "J'espère qu'on passera un bon moment.", 'بتمنى نقضّي وقت حلو.'),
+          PrepWord('il est évident / clair / certain que', 'واضح / أكيد إنو', 'Il est évident que la planète va mal.', 'واضح إنو الكوكب مش منيح.'),
+          PrepWord('il me semble que / il paraît que', 'بيبيّنلي / بيقولوا إنو', 'Il paraît que ce film est génial.', 'بيقولوا إنو الفيلم رائع.'),
+          PrepWord('je suis d\'accord que', 'موافق إنو', '', ''),
+        ]),
+        PrepBlock(PrepKind.info, 'الرأي بلا que ← جملة عادية (indicatif)', [
+          PrepWord('à mon avis,', 'برأيي', "À mon avis, c'est une bonne idée.", 'برأيي هيدي فكرة منيحة.'),
+          PrepWord('selon moi, / pour moi, / d\'après moi,', 'حسب رأيي / بالنسبة إلي', 'Selon moi, ce n\'est pas un problème de riches.', 'حسب رأيي، هيدا مش مشكلة الأغنياء.'),
+          PrepWord('personnellement,', 'شخصياً', 'Personnellement, je préfère les livres.', 'شخصياً، بفضّل الكتب.'),
+          PrepWord('je suis d\'accord / je ne suis pas d\'accord', 'موافق / مش موافق', '', ''),
+          PrepWord("d'un côté…, de l'autre…", 'من جهة…، ومن جهة تانية…', '', ''),
+        ]),
+      ],
+      [
+        PrepMistake('Je pense que ce soit vrai.', "Je pense que c'est vrai.", 'je pense que = رأي عادي ← indicatif.'),
+        PrepMistake('Je ne pense pas que c\'est vrai.', 'Je ne pense pas que ce soit vrai.', 'النفي بيعمل شك ← subjonctif.'),
+        PrepMistake("J'espère que tu viennes.", "J'espère que tu viendras.", 'espérer دايماً indicatif (عادةً مستقبل).'),
+        PrepMistake('À mon avis que c\'est bien.', "À mon avis, c'est bien.", 'بعد à mon avis ما في que، في فاصلة.'),
+        PrepMistake('Selon moi, ce ne soit pas grave.', "Selon moi, ce n'est pas grave.", 'selon moi بيضل indicatif حتى بالنفي.'),
+        PrepMistake('Je suis content que je vois ce film.', 'Je suis content de voir ce film.', 'نفس الشخص ← de + infinitif.'),
+        PrepMistake('Je veux que je parte.', 'Je veux partir.', 'نفس الشخص ← infinitif.'),
+      ]),
+  PrepGroup('🔗', 'الكلمات الصغيرة قبل que (الزمن والهدف والسبب)',
+      'نفس الفكرة: إذا الشي اللي بعد que لسا ما صار، أو هدف، أو شرط، أو "مع إنو" ← subjonctif. إذا صار فعلاً أو سبب حقيقي ← indicatif.',
+      [
+        'قبل / لحد / ريثما = الشي لسا ما صار ← subjonctif: avant que, jusqu\'à ce que, en attendant que.',
+        'بعد / أول ما / لما / من وقت / وقت ما = الشي صار أو عم يصير ← indicatif: après que, dès que, quand, depuis que, pendant que.',
+        'مشان / بشرط / إلا إذا / مع إنو / من دون ما ← subjonctif: pour que, à condition que, à moins que, bien que, sans que.',
+        'لأنو / بما إنو / بينما ← indicatif: parce que, puisque, alors que, tandis que.',
+        'نفس الشخص؟ بدّل que بـ de + infinitif: avant de partir, pour apprendre, sans parler. وبعد: après avoir + participe (après avoir mangé, après être arrivé).',
+        'بعد الكلمة اسم ولا فعل؟ اسم أو مدّة ← بلا que: depuis deux ans, pendant trois mois, avant le dîner. فاعل وفعل ← مع que: depuis que je suis ici, pendant que je cuisine.',
+      ],
+      [
+        PrepBlock(PrepKind.subj, '+ subjonctif', [
+          PrepWord('avant que', 'قبل ما', 'Termine ça avant que tu partes.', 'خلّص هيدا قبل ما تفل.'),
+          PrepWord("jusqu'à ce que", 'لحد ما', "J'attends jusqu'à ce qu'il revienne.", 'بستنى لحد ما يرجع.'),
+          PrepWord('en attendant que', 'ريثما / لحتى (وأنا ناطر)', 'Je mange une pomme en attendant que le bus arrive.', 'باكل تفاحة ريثما يجي الباص.'),
+          PrepWord('pour que / afin que', 'مشان / كرمال (هدف)', "Je t'explique pour que tu comprennes.", 'عم اشرحلك مشان تفهم.'),
+          PrepWord('bien que', 'مع إنو', 'Bien que je sois loin, je ne regrette rien.', 'مع إني بعيد، ما ندمان على شي.'),
+          PrepWord('à condition que', 'بشرط إنو', 'Je viens à condition que tu sois là.', 'بجي بشرط تكون هون.'),
+          PrepWord('à moins que', 'إلا إذا', 'On sort, à moins qu\'il pleuve.', 'منطلع، إلا إذا شتّت.'),
+          PrepWord('sans que', 'من دون ما', 'Il part sans que je le sache.', 'بيفل من دون ما اعرف.'),
+          PrepWord('de peur que', 'خوفاً من إنو', '', ''),
+        ]),
+        PrepBlock(PrepKind.ind, '+ indicatif', [
+          PrepWord('après que', 'بعد ما', 'On part après qu\'il a parlé.', 'منفل بعد ما حكى.'),
+          PrepWord('dès que / aussitôt que', 'أول ما', 'Je me douche dès que je rentre.', 'بتحمّم أول ما ارجع.'),
+          PrepWord('quand / lorsque', 'لمّا', 'Quand je suis fatigué, je lis.', 'لما كون تعبان بقرا.'),
+          PrepWord('pendant que', 'وقت ما / بينما (بنفس الوقت)', 'Pendant qu\'il cherchait un emploi, il a rencontré Julie.', 'وقت ما كان عم يدوّر على شغل، تعرّف على جولي.'),
+          PrepWord('depuis que', 'من وقت ما', 'Depuis que je suis en Belgique, je parle mieux.', 'من وقت ما صرت ببلجيكا عم احكي أحسن.'),
+          PrepWord('au moment où', 'باللحظة اللي', '', ''),
+          PrepWord('parce que', 'لأنو', 'Je reste parce que je suis fatigué.', 'بضل لأني تعبان.'),
+          PrepWord('puisque / comme', 'بما إنو', 'Puisque tu es là, on commence.', 'بما إنك هون، منبلّش.'),
+          PrepWord('alors que / tandis que', 'بينما (مقارنة)', 'Il aime lire alors que moi, je préfère les films.', 'هو بيحب القراية بينما أنا بفضّل الأفلام.'),
+        ]),
+        PrepBlock(PrepKind.inf, 'نفس الشخص ← de + infinitif / بلا que', [
+          PrepWord('avant de + infinitif', 'قبل ما (نفس الشخص)', 'Je regarde la télé avant de dormir.', 'بتفرّج عالتلفزيون قبل ما نام.'),
+          PrepWord('après avoir / être + participe', 'بعد ما (نفس الشخص)', "J'ai déménagé après avoir visité la ville.", 'نقلت بعد ما زرت المدينة.'),
+          PrepWord('pour + infinitif', 'مشان', 'Je lis pour apprendre.', 'بقرا مشان اتعلّم.'),
+          PrepWord('sans + infinitif', 'من دون ما', 'Parle sans avoir peur.', 'احكي من دون ما تخاف.'),
+          PrepWord('en + participe présent (gérondif)', 'وأنا عم… / عن طريق', "J'éteins la lumière en sortant.", 'بطفي الضو وأنا طالع.'),
+        ]),
+        PrepBlock(PrepKind.info, 'مع اسم أو مدّة ← بلا que', [
+          PrepWord('depuis + مدّة / تاريخ', 'صارلي… (وبعدو مستمر)', "J'habite à Liège depuis deux ans.", 'صرلي سنتين ساكن بلييج.'),
+          PrepWord('pendant + مدّة', 'لمدّة (وخلص)', "J'ai habité à Namur pendant trois ans.", 'سكنت بنامور تلت سنين.'),
+          PrepWord('il y a + مدّة', 'من… (بالماضي)', 'Je suis arrivé il y a deux ans.', 'وصلت من سنتين.'),
+          PrepWord('avant / après + اسم', 'قبل / بعد', 'avant le dîner, après le cours', 'قبل العشا، بعد الدرس'),
+          PrepWord('dans + مدّة', 'بعد… (بالمستقبل)', 'Je pars dans deux jours.', 'بفل بعد يومين.'),
+        ]),
+      ],
+      [
+        PrepMistake("Depuis qu'il cherchait un emploi, il a rencontré Julie.", "Pendant qu'il cherchait un emploi, il a rencontré Julie.", 'صار شي وقت ما كان التاني عم يصير ← pendant que. (غلطتك بالامتحان)'),
+        PrepMistake("après avoir j'ai visité", 'après avoir visité', 'بعد après avoir بيجي الـ participe دغري. (غلطتك بالامتحان)'),
+        PrepMistake('avant que tu pars', 'avant que tu partes', 'avant que ← subjonctif.'),
+        PrepMistake('bien que je suis loin', 'bien que je sois loin', 'bien que ← subjonctif.'),
+        PrepMistake('après qu\'il soit parti', "après qu'il est parti", 'après que ← indicatif (بالامتحان).'),
+        PrepMistake('avant que je parte (أنا وأنا)', 'avant de partir', 'نفس الشخص ← avant de + infinitif.'),
+      ]),
+  PrepGroup('🔢', 'الـ indéfinis: كل، ولا واحد، كم، بعض…',
+      'هالكلمات بتحكي عن كمية مش محددة، أو الكل، أو ولا شي. بالتمرين اللي بيعطيك فيه كلمات وبيقلك "حطها بمكانها"، اتبع الخطوات بالترتيب.',
+      [
+        '١. في اسم بعد الفراغ؟ ← كلمة مع اسم: chaque, tout le/toute la/tous les/toutes les, aucun(e), quelques, plusieurs, certain(e)s, différent(e)s.',
+        '٢. ما في اسم، الكلمة لحالها؟ ← ضمير: chacun(e), tout, tous, toutes, aucun(e), quelques-un(e)s, plusieurs, certain(e)s, la plupart, personne, rien, quelqu\'un, quelque chose.',
+        '٣. الاسم مفرد؟ ← chaque, tout/toute, aucun(e). جمع؟ ← tous/toutes les, quelques, plusieurs, certain(e)s.',
+        '٤. مذكر ولا مؤنث؟ ← aucun/aucune، chacun/chacune، tout/toute، tous/toutes، certains/certaines. (chaque و plusieurs ما بيتغيروا)',
+        '٥. الجملة نفي (ولا…)؟ ← aucun, personne, rien مع ne، وبلا pas أبداً.',
+        'اللفظ: tous جنب اسم ← "تو" (tous les jours). tous لحالها = كلّهم ← "توس" (Ils sont tous là).',
+      ],
+      [
+        PrepBlock(PrepKind.info, 'مع اسم (adjectif)', [
+          PrepWord('chaque + اسم مفرد', 'كل (واحد واحد)', 'Chaque jour, je lis un peu.', 'كل يوم بقرا شوي.'),
+          PrepWord('tout le / toute la + مفرد', 'كل الـ… (كامل)', 'toute la journée, tout le week-end', 'كل النهار، كل الويكند'),
+          PrepWord('tous les / toutes les + جمع', 'كل الـ… (جمع)', 'tous les jours, toutes les semaines', 'كل يوم (كل الأيام)، كل جمعة'),
+          PrepWord('aucun / aucune + مفرد (+ ne)', 'ولا… (ولا واحد)', "Je n'ai aucune idée.", 'ما عندي ولا فكرة.'),
+          PrepWord('quelques + جمع', 'كم / شويّة', "J'ai lu quelques livres.", 'قريت كم كتاب.'),
+          PrepWord('plusieurs + جمع', 'كذا / عدّة', 'Je suis abonné à plusieurs plateformes.', 'مشترك بكذا منصة.'),
+          PrepWord('certains / certaines + جمع', 'بعض', 'Certaines personnes sont sympathiques.', 'بعض الناس لطاف.'),
+          PrepWord('le / la / les même(s)', 'نفس الـ', "J'ai le même pull.", 'عندي نفس الكنزة.'),
+          PrepWord('un(e) autre / d\'autres', 'واحد تاني / غيرهن', 'Je veux une autre part.', 'بدي قطعة تانية.'),
+          PrepWord('différent(e)s / divers(es) + جمع', 'مختلفة / متنوّعة', 'différentes catégories de films', 'أنواع أفلام مختلفة'),
+          PrepWord("n'importe quel(le)(s) + اسم", 'أي… (ما بتفرق)', "n'importe quel film", 'أي فيلم'),
+        ]),
+        PrepBlock(PrepKind.info, 'لحالها (pronom)', [
+          PrepWord('chacun / chacune', 'كل واحد / كل وحدة', 'Chacun a son avis.', 'كل واحد إلو رأيه.'),
+          PrepWord('tout', 'كل شي', 'Tout va bien.', 'كل شي منيح.'),
+          PrepWord('tous [توس] / toutes', 'كلّهم / كلّهن', 'Ils sont tous venus.', 'كلّهم إجو.'),
+          PrepWord('tout le monde (+ فعل مفرد)', 'كل الناس / الكل', 'Tout le monde est là.', 'الكل هون.'),
+          PrepWord('aucun / aucune (ne… / n\'en… aucun)', 'ولا واحد', "Des œufs ? Il n'y en a aucun.", 'بيض؟ ما في ولا وحدة.'),
+          PrepWord('personne (ne…)', 'ولا حدا', "Je ne connais personne. Personne n'est venu.", 'ما بعرف حدا. ما إجا حدا.'),
+          PrepWord('rien (ne…)', 'ولا شي', "Je n'ai rien compris.", 'ما فهمت شي.'),
+          PrepWord("quelqu'un", 'حدا / شخص', "Quelqu'un m'a appelé.", 'حدا دقّلي.'),
+          PrepWord('quelque chose', 'شي', 'Tu as compris quelque chose ?', 'فهمت شي؟'),
+          PrepWord('quelques-uns / quelques-unes', 'كم واحد / كم وحدة', 'Seuls quelques-uns sont absents.', 'بس كم واحد غايبين.'),
+          PrepWord('plusieurs / certains', 'كذا واحد / بعضهم', 'Certains se sont ennuyés.', 'بعضهم ملّوا.'),
+          PrepWord('la plupart (+ فعل جمع)', 'أغلبهم / معظمهم', 'La plupart vont au bureau en métro.', 'أغلبهم بيروحوا عالشغل بالمترو.'),
+          PrepWord("n'importe qui / quoi / où / quand / comment", 'أي حدا / أي شي / وين ما كان / أي وقت / كيف ما كان', "Tu fais n'importe quoi !", 'عم تعمل أي شي! (بلا تفكير)'),
+        ]),
+      ],
+      [
+        PrepMistake('chaque jours', 'chaque jour', 'chaque + مفرد.'),
+        PrepMistake('Chaque a son avis.', 'Chacun a son avis.', 'لحالها بلا اسم ← chacun.'),
+        PrepMistake('Je ne connais pas personne.', 'Je ne connais personne.', 'personne بتاخد محل pas.'),
+        PrepMistake("Je n'ai pas aucune idée.", "Je n'ai aucune idée.", 'aucun بتاخد محل pas.'),
+        PrepMistake('Aucun émission', 'Aucune émission', 'émission مؤنث. (غلطة بتمرين الصف 8.8)'),
+        PrepMistake('Tous le monde', 'Tout le monde', 'le monde مذكر مفرد ← tout.'),
+        PrepMistake('tout la journée / tout les jours', 'toute la journée / tous les jours', 'tout بيمشي مع الاسم.'),
+        PrepMistake('chaque deux jours', 'tous les deux jours', 'كل يومين = tous les deux jours.'),
+        PrepMistake('Tout le monde sont là.', 'Tout le monde est là.', 'tout le monde ← فعل مفرد.'),
+      ]),
+  PrepGroup('🎯', 'الضمائر: COD / COI (le, la, les, lui, leur) و y / en',
+      'الضمير بيمنع التكرار: بدل ما تقول "شفت أخي، حكيت أخي"، بتقول "شفته، حكيتله". السؤال الوحيد: الفعل بياخد à ولا لأ؟',
+      [
+        'COD = المفعول المباشر، بلا حرف (الهاء بالعربي: شفتُه، بحبّها). اسأل: qui ? أو quoi ? ← le / la / l\' / les.',
+        'COI = مع à + شخص (اللام بالعربي: حكيتلّه، بعتلها). اسأل: à qui ? ← lui (له أو لها) / leur (إلهن).',
+        'lui = له أو لها (مذكر ومؤنث نفس الشي!). leur = إلهن، وما بياخد s أبداً قبل الفعل.',
+        'لا تخلط: les = هن (COD، شفتهن). leur = إلهن (COI، حكيتلهن). leur livre = كتابهن (هون مش ضمير).',
+        'me / te / nous / vous نفسهن COD و COI: Il me voit (بيشوفني) — Il me parle (بيحكيلي).',
+        'المكان: الضمير قبل الفعل: Je le vois. بالنفي: Je ne le vois pas. بالـ passé composé قبل avoir: Je l\'ai vu. مع فعلين قبل الـ infinitif: Je vais le voir.',
+        'بالأمر الإيجابي الضمير بعد الفعل، و me ← moi: Regarde-le ! Donne-moi ça ! Parle-lui ! بس بالنفي بيرجع قبل: Ne le regarde pas !',
+        'passé composé مع COD قبل avoir ← الـ participe بيمشي معه: La pizza ? Je l\'ai mangée. Les films ? Je les ai vus. (مع lui / leur ما في اتفاق: Je lui ai parlé.)',
+        'y = لهونيك أو لهالشي (à + مكان أو شي): Je vais à Liège ← J\'y vais. Je pense à l\'examen ← J\'y pense.',
+        'en = منّه أو منهن (de + شي، أو كمية): Je bois du café ← J\'en bois. J\'ai deux frères ← J\'en ai deux. Je parle de mon voyage ← J\'en parle.',
+        'مع شخص بعد à أو de (penser à, parler de) ← moi / toi / lui / elle / eux: Je pense à ma mère ← Je pense à elle.',
+        'ترتيب ضميرين: me/te/nous/vous ← le/la/les ← lui/leur ← y ← en. Il me le donne. Je le lui donne. Il y en a.',
+      ],
+      [
+        PrepBlock(PrepKind.info, 'COD (بلا حرف): مين؟ شو؟', [
+          PrepWord('me (m\')', 'ني (إلي)', 'Il me regarde.', 'عم يتطلّع فيّي.'),
+          PrepWord('te (t\')', 'ك (إلك)', 'Je t\'aime.', 'بحبّك.'),
+          PrepWord('le (l\')', 'ـه (هو، مذكر)', 'Ce film ? Je le regarde.', 'هالفيلم؟ عم اتفرّج عليه.'),
+          PrepWord('la (l\')', 'ـها (هي، مؤنث)', 'Ma sœur ? Je la vois demain.', 'أختي؟ بشوفها بكرا.'),
+          PrepWord('nous / vous', 'نا / كن', 'Il nous invite.', 'عازمنا.'),
+          PrepWord('les', 'ـهن (جمع)', 'Mes amis ? Je les appelle.', 'رفقاتي؟ بدقّلهن.'),
+        ]),
+        PrepBlock(PrepKind.info, 'COI (مع à + شخص): لمين؟', [
+          PrepWord('me / te', 'لي / لك', 'Tu me téléphones ?', 'بتدقّلي؟'),
+          PrepWord('lui', 'له أو لها', 'Je parle à Luc / à Julie ← Je lui parle.', 'بحكيلّه / بحكيلها.'),
+          PrepWord('nous / vous', 'لنا / لكن', 'Il nous écrit.', 'بيكتبلنا.'),
+          PrepWord('leur', 'إلهن', 'Je donne un cadeau à mes parents ← Je leur donne un cadeau.', 'بعطيهن هدية.'),
+        ]),
+        PrepBlock(PrepKind.info, 'أفعال مع à + شخص ← lui / leur', [
+          PrepWord('parler à, téléphoner à, répondre à', 'يحكي لـ، يدق لـ، يرد على', 'Je lui réponds.', 'برد عليه.'),
+          PrepWord('donner à, offrir à, envoyer à, écrire à', 'يعطي، يهدي، يبعت، يكتب لـ', 'Je leur envoie un message.', 'ببعتلهن رسالة.'),
+          PrepWord('dire à, demander à, conseiller à, expliquer à', 'يقول، يسأل، ينصح، يشرح لـ', 'Je te conseille de lire.', 'بنصحك تقرا.'),
+          PrepWord('plaire à, ressembler à, sourire à', 'يعجب، يشبه، يبتسم لـ', 'Ce film lui plaît.', 'الفيلم عاجبه.'),
+        ]),
+        PrepBlock(PrepKind.info, 'أفعال بلا حرف ← le / la / les (فخاخ!)', [
+          PrepWord('aider qqn', 'يساعد (بلا à!)', 'J\'aide ma mère ← Je l\'aide.', 'بساعدها.'),
+          PrepWord('écouter / regarder qqn', 'يسمع / يتطلّع على', 'Je l\'écoute.', 'عم اسمعه.'),
+          PrepWord('attendre / chercher qqn', 'يستنى / يدوّر على', 'Je les attends.', 'عم استناهن.'),
+          PrepWord('appeler / inviter / remercier qqn', 'يدق لـ / يعزم / يشكر', 'Je l\'appelle ce soir.', 'بدقّله الليلة.'),
+        ]),
+        PrepBlock(PrepKind.info, 'moi, toi… (الضمائر المنفصلة): أنا، إنت، هو…', [
+          PrepWord('moi, toi, lui, elle, nous, vous, eux, elles', 'أنا، إنت، هو، هي، نحنا، إنتو، هن (مذكر)، هن (مؤنث)', '', ''),
+          PrepWord('للتأكيد', 'أنا (من جهتي)', 'Moi, je préfère les livres.', 'أنا، بفضّل الكتب.'),
+          PrepWord('بعد حرف جر (avec, pour, chez, sans, à côté de)', 'معي، إلك، عندو…', 'Tu viens avec moi ? Je vais chez eux.', 'جاي معي؟ رايح لعندهن.'),
+          PrepWord('بعد c\'est', 'هو أنا / هو هو', 'C\'est moi ! C\'est lui qui a gagné.', 'أنا! هو اللي ربح.'),
+          PrepWord('بالجواب القصير', 'وأنا كمان / أنا لأ', 'Moi aussi. Moi non plus. Et toi ?', 'وأنا كمان. وأنا كمان لأ. وإنت؟'),
+          PrepWord('بالمقارنة', 'أكتر مني', 'Il est plus grand que moi.', 'هو أطول مني.'),
+          PrepWord('penser à / parler de + شخص', 'بفكّر فيه، بحكي عنه', 'Je pense à toi. On parle de lui.', 'عم فكّر فيك. عم نحكي عنه.'),
+          PrepWord('بالأمر', 'ني / لي', 'Aide-moi ! Dis-moi la vérité !', 'ساعدني! قلّي الحقيقة!'),
+        ]),
+        PrepBlock(PrepKind.info, 'y و en', [
+          PrepWord('y = à + مكان أو شي', 'لهونيك / فيه', 'Tu vas à Liège ? Oui, j\'y vais. Tu penses à l\'examen ? Oui, j\'y pense.', 'رايح عليها؟ إيه، رايح. بتفكّر فيه؟ إيه.'),
+          PrepWord('en = de + شي / كمية', 'منّه / عنه', 'Tu veux du thé ? Oui, j\'en veux. Tu as des frères ? J\'en ai deux.', 'بدّك منّه؟ إيه. عندك إخوة؟ عندي تنين.'),
+          PrepWord('il y en a / il n\'y en a pas', 'في منّه / ما في', 'Des œufs ? Il n\'y en a plus.', 'بيض؟ ما ضل.'),
+        ]),
+      ],
+      [
+        PrepMistake('Je lui aime.', 'Je l\'aime.', 'aimer qqn بلا à ← COD.'),
+        PrepMistake('Je lui aide.', 'Je l\'aide.', 'aider qqn بلا à ← COD.'),
+        PrepMistake('Je le téléphone.', 'Je lui téléphone.', 'téléphoner à ← COI.'),
+        PrepMistake('Je leurs parle.', 'Je leur parle.', 'leur الضمير ما بياخد s.'),
+        PrepMistake('Je les parle.', 'Je leur parle.', 'parler à ← leur، مش les.'),
+        PrepMistake('Je vais le lui voir.', 'Je vais le voir.', 'voir بياخد COD بس.'),
+        PrepMistake('J\'ai le vu.', 'Je l\'ai vu.', 'الضمير قبل avoir.'),
+        PrepMistake('La lettre ? Je l\'ai écrit.', 'La lettre ? Je l\'ai écrite.', 'COD مؤنث قبل avoir ← الـ participe بيتغيّر.'),
+        PrepMistake('Donne-me le livre !', 'Donne-moi le livre !', 'بالأمر me ← moi.'),
+        PrepMistake('Je pense à lui (للمكان)', 'J\'y pense.', 'à + شي أو مكان ← y؛ à + شخص ← à lui / à elle.'),
+        PrepMistake('Moi je suis d\'accord, et toi aussi ? — Moi aussi pas.', 'Moi non plus.', 'نفي + نفي ← moi non plus.'),
+        PrepMistake('Il est plus grand que je.', 'Il est plus grand que moi.', 'بعد que بالمقارنة ← moi.'),
+      ]),
+];
+
+/// A key verb: présent, passé composé, subjonctif, with its Arabic meaning.
+class KeyVerb {
+  final String inf;
+  final String ar;
+  final List<String> present; // je, tu, il, nous, vous, ils
+  final String pc; // passé composé, je form
+  final List<String> subj; // que je, que tu, qu'il, que nous, que vous, qu'ils
+  final String ex; // an example using the subjonctif
+  const KeyVerb(this.inf, this.ar, this.present, this.pc, this.subj, this.ex);
+}
+
+const ue5VerbTricks = <String>[
+  'الـ subjonctif العادي: خود فعل ils بالحاضر، شيل -ent، وزيد: e, es, e, ions, iez, ent. مثلاً ils parlent ← que je parle، ils finissent ← que je finisse.',
+  'nous و vous بالـ subjonctif متل الـ imparfait: que nous parlions, que vous parliez.',
+  'الـ passé composé = avoir أو être (بالحاضر) + participe: j\'ai mangé, je suis allé.',
+  'مع être (وبيمشي الـ participe مع الفاعل، elle est allée): aller, venir, partir, arriver, entrer, sortir, rester, tomber, naître, mourir, monter, descendre, retourner، وكل الأفعال اللي فيها se (je me suis levé).',
+  'الـ participe: -er ← é (parlé)، -ir ← i (fini)، والشاذّين: été, eu, fait, pu, voulu, dû, su, venu, pris, mis, dit, vu, lu, écrit.',
+];
+
+const ue5Verbs = <KeyVerb>[
+  KeyVerb('être', 'يكون', ['je suis', 'tu es', 'il est', 'nous sommes', 'vous êtes', 'ils sont'], "j'ai été",
+      ['que je sois', 'que tu sois', "qu'il soit", 'que nous soyons', 'que vous soyez', "qu'ils soient"], 'Il faut que tu sois patient.'),
+  KeyVerb('avoir', 'يكون عندو', ["j'ai", 'tu as', 'il a', 'nous avons', 'vous avez', 'ils ont'], "j'ai eu",
+      ["que j'aie", 'que tu aies', "qu'il ait", 'que nous ayons', 'que vous ayez', "qu'ils aient"], "Il ne faut pas que tu aies peur."),
+  KeyVerb('aller', 'يروح', ['je vais', 'tu vas', 'il va', 'nous allons', 'vous allez', 'ils vont'], 'je suis allé(e)',
+      ["que j'aille", 'que tu ailles', "qu'il aille", 'que nous allions', 'que vous alliez', "qu'ils aillent"], "Je propose qu'on aille au cinéma."),
+  KeyVerb('faire', 'يعمل', ['je fais', 'tu fais', 'il fait', 'nous faisons', 'vous faites', 'ils font'], "j'ai fait",
+      ['que je fasse', 'que tu fasses', "qu'il fasse", 'que nous fassions', 'que vous fassiez', "qu'ils fassent"], "Il faut que chacun fasse un petit geste."),
+  KeyVerb('pouvoir', 'يقدر', ['je peux', 'tu peux', 'il peut', 'nous pouvons', 'vous pouvez', 'ils peuvent'], "j'ai pu",
+      ['que je puisse', 'que tu puisses', "qu'il puisse", 'que nous puissions', 'que vous puissiez', "qu'ils puissent"], "Je suis content que tu puisses venir."),
+  KeyVerb('vouloir', 'بدّو / يريد', ['je veux', 'tu veux', 'il veut', 'nous voulons', 'vous voulez', 'ils veulent'], "j'ai voulu",
+      ['que je veuille', 'que tu veuilles', "qu'il veuille", 'que nous voulions', 'que vous vouliez', "qu'ils veuillent"], "Je suis content que tu veuilles apprendre le français."),
+  KeyVerb('devoir', 'لازم / مجبور', ['je dois', 'tu dois', 'il doit', 'nous devons', 'vous devez', 'ils doivent'], "j'ai dû",
+      ['que je doive', 'que tu doives', "qu'il doive", 'que nous devions', 'que vous deviez', "qu'ils doivent"], "Je suis triste que tu doives partir."),
+  KeyVerb('savoir', 'يعرف', ['je sais', 'tu sais', 'il sait', 'nous savons', 'vous savez', 'ils savent'], "j'ai su",
+      ['que je sache', 'que tu saches', "qu'il sache", 'que nous sachions', 'que vous sachiez', "qu'ils sachent"], "Il faut que tu saches nager."),
+  KeyVerb('venir', 'يجي', ['je viens', 'tu viens', 'il vient', 'nous venons', 'vous venez', 'ils viennent'], 'je suis venu(e)',
+      ['que je vienne', 'que tu viennes', "qu'il vienne", 'que nous venions', 'que vous veniez', "qu'ils viennent"], "Je veux que tu viennes à ma fête."),
+  KeyVerb('prendre', 'ياخد', ['je prends', 'tu prends', 'il prend', 'nous prenons', 'vous prenez', 'ils prennent'], "j'ai pris",
+      ['que je prenne', 'que tu prennes', "qu'il prenne", 'que nous prenions', 'que vous preniez', "qu'ils prennent"], "Il faut que tu prennes le temps."),
+  KeyVerb('mettre', 'يحط / يلبس', ['je mets', 'tu mets', 'il met', 'nous mettons', 'vous mettez', 'ils mettent'], "j'ai mis",
+      ['que je mette', 'que tu mettes', "qu'il mette", 'que nous mettions', 'que vous mettiez', "qu'ils mettent"], "Il faut que vous mettiez des vêtements neufs."),
+  KeyVerb('dire', 'يقول', ['je dis', 'tu dis', 'il dit', 'nous disons', 'vous dites', 'ils disent'], "j'ai dit",
+      ['que je dise', 'que tu dises', "qu'il dise", 'que nous disions', 'que vous disiez', "qu'ils disent"], "Je doute qu'il dise la vérité."),
+  KeyVerb('voir', 'يشوف', ['je vois', 'tu vois', 'il voit', 'nous voyons', 'vous voyez', 'ils voient'], "j'ai vu",
+      ['que je voie', 'que tu voies', "qu'il voie", 'que nous voyions', 'que vous voyiez', "qu'ils voient"], "Je veux qu'on se voie bientôt."),
+  KeyVerb('lire', 'يقرا', ['je lis', 'tu lis', 'il lit', 'nous lisons', 'vous lisez', 'ils lisent'], "j'ai lu",
+      ['que je lise', 'que tu lises', "qu'il lise", 'que nous lisions', 'que vous lisiez', "qu'ils lisent"], "Il est important que tu lises des livres."),
+  KeyVerb('écrire', 'يكتب', ["j'écris", 'tu écris', 'il écrit', 'nous écrivons', 'vous écrivez', 'ils écrivent'], "j'ai écrit",
+      ["que j'écrive", 'que tu écrives', "qu'il écrive", 'que nous écrivions', 'que vous écriviez', "qu'ils écrivent"], "Je voudrais que tu m'écrives."),
+  KeyVerb('parler (‑er)', 'يحكي (متل كل أفعال ‑er)', ['je parle', 'tu parles', 'il parle', 'nous parlons', 'vous parlez', 'ils parlent'], "j'ai parlé",
+      ['que je parle', 'que tu parles', "qu'il parle", 'que nous parlions', 'que vous parliez', "qu'ils parlent"], "Il faut que tu parles avec des gens."),
+  KeyVerb('finir (‑ir)', 'يخلّص (متل choisir, réussir)', ['je finis', 'tu finis', 'il finit', 'nous finissons', 'vous finissez', 'ils finissent'], "j'ai fini",
+      ['que je finisse', 'que tu finisses', "qu'il finisse", 'que nous finissions', 'que vous finissiez', "qu'ils finissent"], "Je veux que tu finisses avant ce soir."),
+  KeyVerb('partir', 'يفل / يسافر (متل sortir, dormir)', ['je pars', 'tu pars', 'il part', 'nous partons', 'vous partez', 'ils partent'], 'je suis parti(e)',
+      ['que je parte', 'que tu partes', "qu'il parte", 'que nous partions', 'que vous partiez', "qu'ils partent"], "Termine ça avant que tu partes."),
+];
+
+/// The study plan, in order (from 11/12 to the writing exam on 06/01).
+class StudyStep {
+  final String when;
+  final String emoji;
+  final String title; // Arabic
+  final List<String> todo; // Arabic
+  const StudyStep(this.when, this.emoji, this.title, this.todo);
+}
+
+const ue5StudyPlan = <StudyStep>[
+  StudyStep('11 → 15/12', '🎯', 'التركات والأفعال', [
+    'كل يوم مجموعة تركات وحدة (٤ مجموعات)، واقرا الأغلاط ❌ ← ✅ بصوت عالي.',
+    'كل يوم ٤-٥ أفعال: الحاضر + الـ subjonctif + الـ passé composé. اكتبهن مرة على ورقة.',
+    'قبل النوم: ١٠ دقايق "أهم شي" (الخطوة ٤).',
+  ]),
+  StudyStep('16/12', '📖', 'امتحان القراءة', [
+    'اقرا الأسئلة قبل النص.',
+    '"Cite 3…" ← انسخ الكلمات من النص متل ما هيي.',
+    'vrai / faux ← دوّر على الجملة بالنص.',
+  ]),
+  StudyStep('18/12', '🎧', 'امتحان السمع', [
+    'قبله بيوم: اسمع podcast فرنسي سهل ١٥ دقيقة.',
+    'اكتب كلمات مفتاحية بس، مش جمل كاملة.',
+  ]),
+  StudyStep('19 → 31/12', '✍️', 'المواضيع الأربعة', [
+    'كل ٣ أيام موضوع: العيد ← النصايح ← لوك ← الأرض.',
+    'احفظ الخطة والجمل الجوكر، مش كل كلمة.',
+    'اكتبه من جديد بالمؤقّت (زر "اكتبه من جديد") وشوف التصحيح.',
+    'تأكد من قائمة الأستاذ: ٢ subjonctif، ٢ رأي، ٣ كلمات زمن، indéfini، نصيحة.',
+  ]),
+  StudyStep('1 → 4/1', '🎤', 'الشفهي', [
+    'كل يوم احكي موضوع بصوت عالي دقيقتين بلا ما تقرا.',
+    'جرّب الممتحن الذكي بمواضيع الشفهي تحت.',
+  ]),
+  StudyStep('5/1', '📝', 'الامتحان الأخير', [
+    'اعمل الامتحان الأخير تحت وشوف علامتك.',
+    'راجع بسرعة دروس الجرامر المفصّلة مرة وحدة، بس اللي غلطت فيه.',
+    'نام بكّير.',
+  ]),
+  StudyStep('6/1', '🏁', 'يوم الامتحان', [
+    'الكتابة ١٣:١٥: اكتب للقارئ (Chers lecteurs / Salut Luc)، وحوالي ١٤٠ كلمة.',
+    'آخر ٥ دقايق: accents، -s تبع tu، قائمة الأستاذ.',
+    'الشفهي الساعة ١٧:٠٠: نقّي موضوع من مواضيعك.',
+  ]),
+];
+
+/// The final mock exam, in the teacher's style: grammar used in sentences,
+/// a short Belgian text, then the writing task.
+class MockQ {
+  final String q;
+  final List<String> options;
+  final int correct;
+  final String why; // Arabic
+  const MockQ(this.q, this.options, this.correct, this.why);
+}
+
+class MockPart {
+  final String title; // French, like the exam sheet
+  final String arHint; // Arabic
+  final String text; // a reading text, or ''
+  final List<MockQ> qs;
+  const MockPart(this.title, this.arHint, this.qs, [this.text = '']);
+}
+
+const _dp = ['depuis', 'depuis que', 'pendant', 'pendant que', 'il y a'];
+
+const ue5MockExam = <MockPart>[
+  MockPart('1) Complète avec « depuis », « depuis que », « pendant », « pendant que » ou « il y a ».', 'مدّة ← بلا que. فاعل وفعل ← مع que.', [
+    MockQ("J'habite à Liège ___ deux ans.", _dp, 0, 'بعدو ساكن ← depuis + مدّة.'),
+    MockQ('Je suis arrivé en Belgique ___ deux ans.', _dp, 4, 'شي صار بالماضي ← il y a.'),
+    MockQ("___ je suis en Belgique, je parle mieux français.", _dp, 1, 'فاعل وفعل، من وقت ما ← depuis que.'),
+    MockQ("Avant, j'ai travaillé à Namur ___ six mois.", _dp, 2, 'مدّة وخلصت ← pendant.'),
+    MockQ('___ je cuisinais, mon frère regardait la télé.', _dp, 3, 'بنفس الوقت ← pendant que.'),
+  ]),
+  MockPart('2) Indicatif, subjonctif ou infinitif ?', 'حقيقة/رأي ← indicatif. لازم/بدي/شعور/شك ← subjonctif. نفس الشخص ← infinitif.', [
+    MockQ('Je pense que ce film ___ intéressant.', ['est', 'soit'], 0, 'je pense que ← indicatif.'),
+    MockQ('Je ne pense pas que ce film ___ intéressant.', ['est', 'soit'], 1, 'النفي ← subjonctif.'),
+    MockQ('Il faut que tu ___ patient.', ['es', 'sois', 'être'], 1, 'il faut que ← subjonctif.'),
+    MockQ("J'espère que tu ___ bientôt.", ['viendras', 'viennes'], 0, 'espérer ← indicatif (الفخ!).'),
+    MockQ('Je suis content que tu ___ là.', ['es', 'sois'], 1, 'شعور ← subjonctif.'),
+    MockQ("Je suis sûr qu'il ___ raison.", ['a', 'ait'], 0, 'متأكد ← indicatif.'),
+    MockQ("C'est important que nous ___ nos déchets.", ['trions', 'triions'], 1, 'subjonctif، nous ← -ions: triions.'),
+    MockQ('Je veux ___ en Belgique.', ['rester', 'que je reste'], 0, 'نفس الشخص ← infinitif.'),
+    MockQ("À mon avis, l'écologie ___ un sujet important.", ['est', 'soit'], 0, 'à mon avis ← indicatif.'),
+    MockQ("Je doute qu'il ___ la vérité.", ['dit', 'dise'], 1, 'شك ← subjonctif.'),
+  ]),
+  MockPart('3) Les petits mots : choisis la bonne forme.', 'قبل/لحد/ريثما/مع إنو/مشان ← subjonctif. بعد/أول ما/لأنو ← indicatif.', [
+    MockQ('Termine ça avant que tu ___.', ['pars', 'partes'], 1, 'avant que ← subjonctif.'),
+    MockQ('Dès que je ___ chez moi, je me douche.', ['rentre', 'rentrer'], 0, 'dès que ← indicatif.'),
+    MockQ("J'ai déménagé après avoir ___ la ville.", ['visité', 'visiter', "j'ai visité"], 0, 'après avoir + participe.'),
+    MockQ('Je regarde la télé avant de ___.', ['dormir', 'dors', 'dorme'], 0, 'avant de + infinitif.'),
+    MockQ("J'attends en attendant que mon ami ___.", ['vient', 'vienne'], 1, 'en attendant que ← subjonctif.'),
+    MockQ("Bien qu'il ___ froid, on sort.", ['fait', 'fasse'], 1, 'bien que ← subjonctif.'),
+    MockQ('On sort parce que nous ___ libres.', ['sommes', 'soyons'], 0, 'parce que ← indicatif.'),
+    MockQ("Je t'explique pour que tu ___.", ['comprends', 'comprennes'], 1, 'pour que ← subjonctif.'),
+  ]),
+  MockPart('4) Les indéfinis : place le bon mot.', 'اسم بعدها؟ مفرد ولا جمع؟ مذكر ولا مؤنث؟ نفي؟', [
+    MockQ('___ jour, je fais mes devoirs.', ['Chaque', 'Chacun', 'Tous'], 0, 'مع اسم مفرد ← chaque.'),
+    MockQ('Mes amis ? ___ a son avis.', ['Chaque', 'Chacun', 'Tous'], 1, 'لحالها ← chacun.'),
+    MockQ("Je n'ai ___ idée.", ['aucun', 'aucune', 'pas aucune'], 1, 'idée مؤنث، وبلا pas.'),
+    MockQ("Il y a quelqu'un ? Non, il n'y a ___.", ['personne', 'rien', 'aucun'], 0, 'ولا حدا ← personne.'),
+    MockQ("J'ai travaillé ___ la journée.", ['tout', 'toute', 'tous'], 1, 'la journée مؤنث مفرد ← toute.'),
+    MockQ('Je regarde le journal ___ les soirs.', ['tout', 'tous', 'toutes'], 1, 'les soirs مذكر جمع ← tous.'),
+    MockQ('___ de mes amis regardent des séries en VO.', ['La plupart', 'Chaque', 'Aucun'], 0, 'أغلب + فعل جمع ← la plupart.'),
+    MockQ("J'ai lu ___ livres de cet auteur : trois ou quatre.", ['quelques', 'chaque', 'aucun'], 0, 'كم كتاب ← quelques + جمع.'),
+    MockQ('« Ils sont tous là. » Le s de « tous »…', ['se prononce', 'ne se prononce pas'], 0, 'tous لحالها = كلّهم ← "توس".'),
+  ]),
+  MockPart('5) Les pronoms : remplace par le bon pronom.', 'بلا à ← le/la/les. à + شخص ← lui/leur. à + مكان ← y. de/كمية ← en. بعد حرف جر ← moi/toi/lui/elle/eux.', [
+    MockQ('Je regarde ce film. → Je ___ regarde.', ['le', 'lui', 'en'], 0, 'regarder qqch بلا à ← le.'),
+    MockQ('Je téléphone à ma mère. → Je ___ téléphone.', ['la', 'lui', 'leur'], 1, 'téléphoner à + شخص مفرد ← lui.'),
+    MockQ("J'aide mes voisins. → Je ___ aide.", ['leur', 'les', 'lui'], 1, 'aider qqn بلا à ← les.'),
+    MockQ('Je parle à mes parents. → Je ___ parle.', ['les', 'leur', 'leurs'], 1, 'parler à + جمع ← leur (بلا s).'),
+    MockQ('Je vais à Namur demain. → J\'___ vais demain.', ['y', 'en', 'le'], 0, 'à + مكان ← y.'),
+    MockQ('Tu manges des légumes ? → Oui, j\'___ mange.', ['y', 'en', 'les'], 1, 'des + شي ← en.'),
+    MockQ('Je vais au cinéma avec Karim et Marco. → avec ___', ['leur', 'eux', 'les'], 1, 'بعد حرف جر، جمع مذكر ← eux.'),
+    MockQ('— Je n\'aime pas le froid. — ___ non plus.', ['Moi', 'Je', 'Me'], 0, 'الجواب القصير ← moi.'),
+    MockQ('Ta lettre ? Je l\'ai ___ hier.', ['écrit', 'écrite', 'écrits'], 1, 'la lettre (COD مؤنث) قبل avoir ← écrite.'),
+    MockQ('Donne ___ ton numéro !', ['me', 'moi', 'je'], 1, 'بالأمر الإيجابي ← moi.'),
+    MockQ('Ce livre ? Je vais ___ lire ce week-end.', ['le', 'lui', 'en'], 0, 'مع فعلين، قبل الـ infinitif ← le lire.'),
+    MockQ('Tu as vu Julie ? Non, je ne ___ ai pas vue.', ['la', "l'", 'lui'], 1, "la قبل حرف علّة ← l'."),
+  ]),
+  MockPart('6) Les verbes dans la phrase.', 'شوف شو قبل الفعل: il faut que / je veux que ← subjonctif. hier ← passé composé.', [
+    MockQ('Il faut que tu ___ tes devoirs.', ['fais', 'fasses', 'faire'], 1, 'faire ← que tu fasses.'),
+    MockQ('Je veux que vous ___ à ma fête.', ['venez', 'veniez', 'venir'], 1, 'venir ← que vous veniez.'),
+    MockQ('Hier, je ___ au marché de Noël.', ['suis allé', 'ai allé', 'allais aller'], 0, 'aller مع être.'),
+    MockQ("Il est nécessaire qu'on ___ le temps d'apprendre.", ['prend', 'prenne'], 1, "prendre ← qu'on prenne."),
+    MockQ('Ce week-end, nous ___ un film belge.', ['avons vu', 'sommes vus', 'avons voir'], 0, 'voir ← avoir + vu.'),
+    MockQ('Je suis content que tu ___ lire en français.', ['peux', 'puisses'], 1, 'pouvoir ← que tu puisses.'),
+  ]),
+  MockPart('7) Lis ce texte et réponds aux questions.', 'اقرا الأسئلة قبل، ودوّر على الجواب بالنص.', [
+    MockQ('Quand fête-t-on Saint-Nicolas ?', ['le 6 décembre', 'le 25 décembre', 'le 31 décembre'], 0, 'Chaque année, le 6 décembre…'),
+    MockQ("Que laissent les enfants pour l'âne ?", ['une carotte', 'un verre de lait', 'des spéculoos'], 0, "une carotte pour l'âne"),
+    MockQ('Qu\'est-ce que les enfants ne trouvent PAS le matin ?', ['des mandarines', 'des jouets', 'des légumes'], 2, 'des jouets, des mandarines, du chocolat et des spéculoos'),
+    MockQ('Vrai ou faux : la fête est célébrée dans toute la France.', ['Vrai', 'Faux'], 1, 'surtout… dans le nord-est de la France'),
+    MockQ('« Saint-Nicolas passe dans toutes les maisons » : « toutes » est…', ['un adjectif (avec le nom maisons)', 'un pronom (seul)'], 0, 'مع اسم مؤنث جمع ← toutes les + اسم.'),
+  ], '''La Saint-Nicolas, la fête préférée des enfants belges
+
+Chaque année, le 6 décembre, les enfants de Belgique fêtent Saint-Nicolas. La veille au soir, ils déposent leurs chaussures près de la cheminée ou de la porte. Ils laissent aussi une carotte pour l'âne et un verre de lait pour le saint. Pendant la nuit, Saint-Nicolas passe dans toutes les maisons. Le matin, les enfants sages trouvent des jouets, des mandarines, du chocolat et des spéculoos. Dans les écoles et les magasins, on peut rencontrer Saint-Nicolas avec sa grande barbe blanche, son long manteau rouge et sa mitre. Attention : cette fête n'existe pas partout ! Elle est surtout célébrée en Belgique, aux Pays-Bas et dans le nord-est de la France.'''),
+];
+
+/// Reading and listening practice on the class themes (Wallonia, fêtes,
+/// ecology, culture), at the level of the exam: normal, not hard.
+class PracticeText {
+  final String emoji;
+  final String title;
+  final bool listening; // true: hear it first, the text shows after
+  final String text;
+  final List<MockQ> qs;
+  const PracticeText(this.emoji, this.title, this.listening, this.text, this.qs);
+}
+
+const _vf = ['Vrai', 'Faux'];
+
+const ue5Practice = <PracticeText>[
+  // ─── Reading ───
+  PracticeText('🎭', 'Le Carnaval de Binche', false,
+      '''Chaque année, au mois de février ou de mars, la petite ville de Binche, dans le Hainaut, fête son célèbre carnaval. Depuis 2003, il fait partie du patrimoine culturel immatériel de l'UNESCO.
+
+Le personnage principal est le Gille. Le mardi gras, environ mille Gilles dansent dans les rues, au son des tambours. Ils portent un costume en tissu décoré de lions, des sabots en bois et, le matin, un masque de cire. L'après-midi, ils mettent un grand chapeau de plumes d'autruche qui peut peser trois kilos !
+
+Les Gilles lancent des oranges au public. Attention : il ne faut pas les renvoyer, c'est un cadeau qui porte bonheur. Pour devenir Gille, il faut être un homme et habiter à Binche ou y être lié par sa famille. La préparation dure plusieurs mois : les sociétés de Gilles se réunissent dès le mois de janvier.
+
+Pendant ces trois jours de fête, toute la ville s'arrête. Les habitants disent souvent : « Binche sans carnaval, c'est comme un corps sans âme. »''', [
+    MockQ('Où se trouve Binche ?', ['dans le Hainaut', 'à Liège', 'à Bruxelles'], 0, 'la petite ville de Binche, dans le Hainaut'),
+    MockQ('Depuis quand le carnaval est-il au patrimoine de l\'UNESCO ?', ['1993', '2003', '2013'], 1, 'Depuis 2003'),
+    MockQ('Que portent les Gilles le matin ?', ['un chapeau de plumes', 'un masque de cire', 'un manteau rouge'], 1, 'le matin, un masque de cire'),
+    MockQ('Vrai ou faux : on peut renvoyer les oranges aux Gilles.', _vf, 1, 'il ne faut pas les renvoyer'),
+    MockQ('Qui peut devenir Gille ?', ['tout le monde', 'un homme lié à Binche', 'seulement les enfants'], 1, 'il faut être un homme et habiter à Binche'),
+    MockQ('Vrai ou faux : la préparation commence en janvier.', _vf, 0, 'dès le mois de janvier'),
+    MockQ('« Il ne faut pas les renvoyer » : « les » remplace…', ['les Gilles', 'les oranges', 'les tambours'], 1, 'COD: les oranges.'),
+  ]),
+  PracticeText('🌲', 'Un week-end dans les Ardennes', false,
+      '''Vous cherchez une idée pour un week-end au calme ? Partez dans les Ardennes belges ! À une heure de Liège, cette région offre des forêts immenses, des rivières et de jolis villages en pierre.
+
+À Durbuy, souvent appelée « la plus petite ville du monde », vous pourrez vous promener dans les ruelles et visiter le parc des topiaires, avec ses arbres en forme d'animaux. Si vous aimez le sport, louez un kayak sur l'Ourthe ou faites une randonnée à vélo : il y a des parcours pour tous les niveaux.
+
+Le soir, goûtez les produits du terroir : le jambon d'Ardenne, les fromages locaux et, bien sûr, une bière d'abbaye. Pour dormir, choisissez un gîte ou un camping : c'est moins cher qu'un hôtel et plus proche de la nature.
+
+Notre conseil : venez au printemps ou en automne. En été, il y a beaucoup de touristes, et les prix augmentent. Et n'oubliez pas de respecter la nature : ne laissez aucun déchet dans la forêt !''', [
+    MockQ('Combien de temps faut-il pour aller de Liège aux Ardennes ?', ['une heure', 'trois heures', 'une journée'], 0, 'À une heure de Liège'),
+    MockQ('Comment appelle-t-on Durbuy ?', ['la ville des fleurs', 'la plus petite ville du monde', 'la capitale du vélo'], 1, '« la plus petite ville du monde »'),
+    MockQ('Cite une activité sportive proposée.', ['le kayak', 'le ski', 'la natation à la mer'], 0, 'louez un kayak sur l\'Ourthe'),
+    MockQ('Pourquoi choisir un gîte ou un camping ?', ['c\'est plus luxueux', 'c\'est moins cher et proche de la nature', 'il n\'y a pas d\'hôtel'], 1, 'moins cher qu\'un hôtel et plus proche de la nature'),
+    MockQ('Vrai ou faux : l\'été est la meilleure saison selon le texte.', _vf, 1, 'venez au printemps ou en automne'),
+    MockQ('« ne laissez aucun déchet » veut dire…', ['laissez quelques déchets', 'ne laissez pas un seul déchet', 'laissez tous les déchets'], 1, 'aucun = ولا واحد.'),
+  ]),
+  PracticeText('♻️', 'Le Repair Café de mon quartier', false,
+      '''Depuis deux ans, je suis bénévole au Repair Café de mon quartier, à Liège. Le principe est simple : une fois par mois, le samedi, les habitants viennent avec un objet cassé — un grille-pain, une lampe, un vélo, un pantalon — et des bénévoles les aident à le réparer. C'est gratuit, mais on peut laisser une petite contribution.
+
+Au début, je suis venu pour réparer ma radio. J'ai trouvé l'ambiance tellement sympa que je suis resté ! Aujourd'hui, je m'occupe de l'accueil : je note les objets et j'explique le fonctionnement aux nouveaux.
+
+Pourquoi c'est important ? En Belgique, chaque habitant produit environ 400 kilos de déchets par an. Beaucoup d'objets finissent à la poubelle alors qu'ils pourraient encore fonctionner. En les réparant, on économise de l'argent et on protège la planète.
+
+Mais le plus beau, c'est la rencontre. Des personnes de tous les âges et de toutes les origines discutent autour d'un café. Bien qu'on ne réussisse pas toujours à réparer, personne ne repart déçu.''', [
+    MockQ('Quand le Repair Café est-il ouvert ?', ['tous les jours', 'un samedi par mois', 'le dimanche'], 1, 'une fois par mois, le samedi'),
+    MockQ('Vrai ou faux : la réparation coûte 10 euros.', _vf, 1, 'C\'est gratuit'),
+    MockQ('Pourquoi l\'auteur est-il venu la première fois ?', ['pour réparer sa radio', 'pour boire un café', 'pour travailler'], 0, 'pour réparer ma radio'),
+    MockQ('Que fait-il aujourd\'hui ?', ['il répare les vélos', 'il s\'occupe de l\'accueil', 'il vend des objets'], 1, 'je m\'occupe de l\'accueil'),
+    MockQ('Combien de déchets produit un Belge par an ?', ['40 kilos', '400 kilos', '4 000 kilos'], 1, 'environ 400 kilos'),
+    MockQ('Cite deux avantages de la réparation.', ['économiser de l\'argent et protéger la planète', 'gagner de l\'argent et voyager', 'acheter du neuf'], 0, 'on économise de l\'argent et on protège la planète'),
+    MockQ('« Bien qu\'on ne réussisse pas toujours » : pourquoi « réussisse » ?', ['bien que + subjonctif', 'c\'est un passé', 'c\'est un futur'], 0, 'bien que ← subjonctif.'),
+  ]),
+  // ─── Listening ───
+  PracticeText('🎄', 'Le Village de Noël de Liège', true,
+      '''Bonjour à tous et bienvenue dans notre émission « Sortir en Wallonie ». Aujourd'hui, nous parlons du Village de Noël de Liège, le plus ancien et le plus grand marché de Noël de Belgique. Il existe depuis 1986. Cette année, il est ouvert du 21 novembre au 30 décembre, tous les jours de onze heures à vingt-deux heures. Vous y trouverez environ deux cents chalets, sur la place Saint-Lambert et la place du Marché. Qu'est-ce qu'on peut y manger ? Le fameux péket, une boisson typique de Liège, mais aussi des gaufres, des marrons chauds et du vin chaud. Pour les enfants, il y a une grande roue et une patinoire. Notre conseil : venez en semaine, car le samedi, il y a énormément de monde. Et pour l'environnement, prenez le bus ou le train : il est très difficile de se garer au centre-ville !''', [
+    MockQ('De quoi parle l\'émission ?', ['d\'un festival de musique', 'du Village de Noël de Liège', 'du carnaval'], 1, 'le Village de Noël de Liège'),
+    MockQ('Depuis quand existe-t-il ?', ['1966', '1986', '2006'], 1, 'depuis 1986'),
+    MockQ('Jusqu\'à quand est-il ouvert ?', ['le 25 décembre', 'le 30 décembre', 'le 6 janvier'], 1, 'du 21 novembre au 30 décembre'),
+    MockQ('Combien de chalets y a-t-il ?', ['environ 20', 'environ 200', 'environ 2 000'], 1, 'environ deux cents chalets'),
+    MockQ('Qu\'est-ce que le péket ?', ['un gâteau', 'une boisson typique', 'un chalet'], 1, 'une boisson typique de Liège'),
+    MockQ('Vrai ou faux : le journaliste conseille de venir le samedi.', _vf, 1, 'venez en semaine'),
+    MockQ('Pourquoi prendre le bus ou le train ?', ['c\'est gratuit', 'il est difficile de se garer', 'il n\'y a pas de route'], 1, 'il est très difficile de se garer'),
+  ]),
+  PracticeText('🛒', 'Interview : ma vie zéro déchet', true,
+      '''— Sarah, vous vivez « zéro déchet » depuis trois ans. Comment avez-vous commencé ?
+— Tout a commencé quand j'ai vu un documentaire sur le plastique dans les océans. J'ai été choquée. Le lendemain, j'ai décidé de changer mes habitudes, petit à petit.
+— Quels sont vos premiers gestes ?
+— D'abord, j'ai arrêté les sacs en plastique : je prends toujours mon sac en tissu. Ensuite, j'achète en vrac, avec mes bocaux en verre. Et je fais moi-même mon savon et ma lessive.
+— Ce n'est pas trop cher ?
+— Au contraire ! J'économise environ cinquante euros par mois, parce que j'achète seulement ce dont j'ai besoin.
+— Et votre famille ?
+— Mon mari était un peu sceptique au début, mais maintenant, il trie mieux que moi ! Mes enfants adorent aller au marché le samedi.
+— Un conseil pour nos auditeurs ?
+— Il ne faut pas tout changer en même temps. Commencez par un seul geste, par exemple une gourde au lieu des bouteilles en plastique.''', [
+    MockQ('Depuis combien de temps Sarah vit-elle zéro déchet ?', ['un an', 'trois ans', 'dix ans'], 1, 'depuis trois ans'),
+    MockQ('Qu\'est-ce qui l\'a fait changer ?', ['un livre', 'un documentaire', 'un ami'], 1, 'un documentaire sur le plastique'),
+    MockQ('Cite un de ses premiers gestes.', ['acheter en vrac', 'acheter une voiture électrique', 'manger au restaurant'], 0, 'j\'achète en vrac'),
+    MockQ('Combien économise-t-elle par mois ?', ['15 euros', '50 euros', '500 euros'], 1, 'environ cinquante euros'),
+    MockQ('Vrai ou faux : son mari a tout de suite aimé l\'idée.', _vf, 1, 'il était un peu sceptique au début'),
+    MockQ('Quel est son conseil ?', ['tout changer en même temps', 'commencer par un seul geste', 'ne rien changer'], 1, 'Commencez par un seul geste'),
+  ]),
+  PracticeText('🎬', 'Message : une sortie au cinéma', true,
+      '''Salut Karim, c'est Julie ! J'espère que tu vas bien. Je t'appelle parce qu'on organise une sortie au cinéma vendredi soir avec Marco et Lina. On voudrait voir le nouveau film des frères Dardenne, tu sais, les réalisateurs belges qui ont gagné deux Palmes d'or à Cannes. L'histoire se passe à Seraing, près de Liège : c'est l'histoire d'une jeune mère qui cherche du travail. Il paraît qu'il est très émouvant. La séance commence à vingt heures quinze, au cinéma Sauvenière. Je propose qu'on se retrouve à dix-neuf heures trente devant le cinéma, comme ça on a le temps de prendre un verre. Les places coûtent neuf euros, mais avec ta carte d'étudiant, c'est seulement six euros. Est-ce que tu peux me répondre avant jeudi pour que je réserve les places ? Bisous, à bientôt !''', [
+    MockQ('Pourquoi Julie appelle-t-elle Karim ?', ['pour un anniversaire', 'pour une sortie au cinéma', 'pour un examen'], 1, 'une sortie au cinéma vendredi soir'),
+    MockQ('Qui sont les frères Dardenne ?', ['des acteurs français', 'des réalisateurs belges', 'des musiciens'], 1, 'les réalisateurs belges'),
+    MockQ('Où se passe l\'histoire du film ?', ['à Bruxelles', 'à Seraing', 'à Paris'], 1, 'à Seraing, près de Liège'),
+    MockQ('À quelle heure commence la séance ?', ['19 h 30', '20 h 15', '21 h'], 1, 'vingt heures quinze'),
+    MockQ('Combien paie Karim avec sa carte d\'étudiant ?', ['6 euros', '9 euros', 'rien'], 0, 'seulement six euros'),
+    MockQ('Avant quand doit-il répondre ?', ['mercredi', 'jeudi', 'vendredi'], 1, 'avant jeudi'),
+    MockQ('« pour que je réserve » : « réserve » est au…', ['subjonctif', 'futur', 'passé composé'], 0, 'pour que ← subjonctif.'),
+  ]),
+  PracticeText('🌙', 'Reportage : les fêtes de fin d\'année des Liégeois', true,
+      '''Nous sommes dans le centre de Liège et nous avons demandé aux passants comment ils fêtent la fin de l'année. Monique, soixante-dix ans : « Pour moi, Noël, c'est la famille. Mes quatre enfants et mes petits-enfants viennent chez moi. Je prépare une dinde, et à minuit, on ouvre les cadeaux. » Yassine, vingt-cinq ans : « Dans ma famille, on fête surtout l'Aïd, mais j'aime beaucoup l'ambiance de Noël en ville. Le 31 décembre, je sors avec mes amis pour voir le feu d'artifice. » Enfin, Paul, quarante ans : « Moi, je n'aime pas trop les fêtes : il y a trop de monde dans les magasins et tout le monde achète trop. Cette année, je pars en Espagne au soleil ! » Et vous, comment allez-vous fêter la fin de l'année ?''', [
+    MockQ('Où se passe le reportage ?', ['à Namur', 'dans le centre de Liège', 'en Espagne'], 1, 'dans le centre de Liège'),
+    MockQ('Combien d\'enfants a Monique ?', ['deux', 'trois', 'quatre'], 2, 'Mes quatre enfants'),
+    MockQ('Quand la famille de Monique ouvre-t-elle les cadeaux ?', ['le matin', 'à minuit', 'le 6 décembre'], 1, 'à minuit'),
+    MockQ('Que fait Yassine le 31 décembre ?', ['il reste chez lui', 'il voit le feu d\'artifice avec ses amis', 'il travaille'], 1, 'je sors avec mes amis pour voir le feu d\'artifice'),
+    MockQ('Vrai ou faux : Paul adore les fêtes.', _vf, 1, 'je n\'aime pas trop les fêtes'),
+    MockQ('Où va Paul cette année ?', ['en France', 'en Espagne', 'au Maroc'], 1, 'je pars en Espagne'),
+  ]),
+];

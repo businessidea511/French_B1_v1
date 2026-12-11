@@ -33,13 +33,15 @@ void main() {
       'admin_token_expiry': DateTime.now().add(const Duration(hours: 1)).millisecondsSinceEpoch,
     });
     await AdminAuth.restore();
-    tester.view.physicalSize = const Size(900, 6000);
+    tester.view.physicalSize = const Size(900, 14000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(_app(const Ue5ExamPage()));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('📌 The essentials'), findsOneWidget);
+    expect(find.textContaining('خطة الدراسة'), findsOneWidget);
+    expect(find.text('📌 أهم شي (ملخّصات)'), findsOneWidget);
+    expect(find.textContaining('الامتحان الأخير'), findsWidgets);
     for (final n in ue5Notes) {
       expect(find.text(n.title), findsWidgets); // « Donner des conseils » is also a grammar link below
     }
