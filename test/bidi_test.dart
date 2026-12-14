@@ -9,7 +9,7 @@ void main() {
     const ar = 'بعد je pense que نستعمل indicatif، أما بعد « je ne pense pas que » نستعمل subjonctif.';
     expect(
       isolateLatin(ar),
-      'بعد ${lri}je pense que$pdi نستعمل ${lri}indicatif$pdi، أما بعد $lri« je ne pense pas que »$pdi نستعمل ${lri}subjonctif.$pdi',
+      'بعد ${lri}je pense que$pdi نستعمل ${lri}indicatif$pdi، أما بعد $lri« je ne pense pas que »$pdi نستعمل ${lri}subjonctif$pdi.',
     );
   });
 
@@ -37,5 +37,19 @@ void main() {
     expect(textDirFor('General or specific?'), TextDirection.ltr);
     expect(textDirFor('بعد je pense que نستعمل indicatif'), TextDirection.rtl);
     expect(textDirFor('3 / 5 ✅'), isNull);
+  });
+
+  test('a bracket opened in Arabic is not pulled into the French', () {
+    expect(isolateLatin('(تطابق — COD)'), '(تطابق — \u2066COD\u2069)');
+    expect(isolateLatin('إلى من؟ (à + شخص)'), 'إلى من؟ (\u2066à\u2069 + شخص)');
+  });
+
+  test('a lone word leaves the full stop to the Arabic; a sentence keeps it', () {
+    expect(isolateLatin('استعمل COI.'), 'استعمل \u2066COI\u2069.');
+    expect(isolateLatin('مثال: Je pars demain.'), 'مثال: \u2066Je pars demain.\u2069');
+  });
+
+  test('arrows between Arabic words point the Arabic way', () {
+    expect(isolateLatin('أرى ماري → أراها'), 'أرى ماري ← أراها');
   });
 }

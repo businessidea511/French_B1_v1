@@ -601,27 +601,23 @@ class FrenchTipBox extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           // ── Body: French text ─────────────────────────────────
-          // Wrap in horizontal scroll so conjugation tables don't clip
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minWidth: MediaQuery.of(context).size.width - 100,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: frenchText.split('\n').map((line) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 4),
-                    child: Wrap(
-                      spacing: 4,
-                      runSpacing: 2,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: _parseLineToWidgets(line),
-                    ),
-                  );
-                }).toList(),
-              ),
+          // Always left to right: a line is « French = meaning », in the
+          // order it was written, also in the Arabic app. Long lines wrap.
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: frenchText.split('\n').map((line) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Wrap(
+                    spacing: 4,
+                    runSpacing: 2,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: _parseLineToWidgets(line),
+                  ),
+                );
+              }).toList(),
             ),
           ),
         ],

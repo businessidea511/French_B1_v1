@@ -23,11 +23,65 @@ String isolateLatin(String text) {
   if (!hasRtl(text) || text.contains('\u2066')) return text;
   // Each French sentence is its own piece (split after « . » or « ) »), so
   // several of them follow the Arabic reading order when the line wraps.
-  return text.replaceAllMapped(_latinRun, (m) {
-    final pieces = m[0]!.replaceAllMapped(_sentenceGap, (g) => '\u2069${g[0]}\u2066');
-    return '\u2066$pieces\u2069';
-  });
+  final out = StringBuffer();
+  var at = 0;
+  for (final m in _latinRun.allMatches(text)) {
+    final run = m[0]!;
+    var from = 0, to = run.length;
+    // A bracket or quote whose partner is in the Arabic belongs to the Arabic:
+    // « (مثلاً à) » must not pull the closing bracket into the French.
+    while (to > from) {
+      final core = run.substring(from, to);
+      final last = core[core.length - 1];
+      final first = core[0];
+      if (_unmatched(core, last, closing: true)) {
+        to--;
+      } else if (_unmatched(core, first, closing: false)) {
+        from++;
+      } else if (_endMark.hasMatch(last) && !_isSentence(core)) {
+        to--; // the full stop of the Arabic sentence, after a lone word
+      } else if (last == ' ') {
+        to--;
+      } else if (first == ' ') {
+        from++;
+      } else {
+        break;
+      }
+    }
+    if (to <= from) continue;
+    out.write(_rtlArrows(text.substring(at, m.start + from)));
+    // Each French sentence is its own piece (split after « . » or « ) »), so
+    // several of them follow the Arabic reading order when the line wraps.
+    final pieces = run.substring(from, to).replaceAllMapped(_sentenceGap, (g) => '\u2069${g[0]}\u2066');
+    out.write('\u2066$pieces\u2069');
+    at = m.start + to;
+  }
+  out.write(_rtlArrows(text.substring(at)));
+  return out.toString();
 }
+
+/// An arrow between Arabic words has to point the way Arabic is read.
+String _rtlArrows(String arabic) => arabic.replaceAll('→', '←');
+
+const _pairs = {'(': ')', '«': '»', '“': '”'};
+
+bool _unmatched(String core, String c, {required bool closing}) {
+  int count(String x) => x.allMatches(core).length;
+  if (c == '"') return count('"').isOdd;
+  for (final e in _pairs.entries) {
+    if (closing && c == e.value) return count(e.value) > count(e.key);
+    if (!closing && c == e.key) return count(e.key) > count(e.value);
+  }
+  return false;
+}
+
+/// A French sentence keeps its own full stop: capital first letter and a space.
+bool _isSentence(String core) {
+  final t = core.replaceFirst(RegExp(r'^[«“"(\s]+'), '');
+  return t.contains(' ') && t[0] == t[0].toUpperCase();
+}
+
+final _endMark = RegExp(r'[.!?…]');
 
 /// The direction a text should be drawn in, from its own letters: right to
 /// left with Arabic, left to right with only Latin letters (so a French
