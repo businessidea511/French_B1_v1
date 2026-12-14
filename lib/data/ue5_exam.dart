@@ -157,8 +157,8 @@ Et si tu préfère un livre, je te conseille « Nous serons heureux » de Luc Ba
       """Salut Luc,
 Ça va bien, et toi ?
 Oui, je veux qu'on se voie bientôt ! Ce week-end, c'est parfait pour moi, il faut juste qu'on trouve une heure. Pour sortir, je te propose d'aller au resto ici, à Liège : la nourriture y est très bonne. Après, on pourrait faire une balade dans la ville.
-En attendant, je te conseille « Le Transporteur », un très bon film d'action avec Jason Statham. Ce serait une bonne idée de le regarder parce que l'histoire est passionnante et qu'il y a beaucoup de rebondissements. Je ne pense pas que tu sois déçu ! Tous mes amis l'ont adoré.
-Et si tu préfères un livre, je te conseille « Nous serons heureux » de Luc Baba. C'est un roman touchant et je suis sûr qu'il va te plaire.
+En attendant, je te conseille « Le Transporteur », un très bon film d'action avec Jason Statham. Ce serait une bonne idée de le regarder parce que l'histoire est passionnante et qu'il y a beaucoup de rebondissements. À mon avis, Jason Statham joue très bien et les scènes de voitures sont impressionnantes. Je ne pense pas que tu sois déçu ! Tous mes amis l'ont adoré.
+Et si tu préfères un livre, je te conseille « Nous serons heureux » de Luc Baba. C'est un roman touchant et je suis sûr qu'il va te plaire. Je trouve qu'il est facile à lire et plein d'émotions.
 J'espère qu'on passera un bon moment ensemble.
 À bientôt !
 Ahmad""",
@@ -171,6 +171,8 @@ Ahmad""",
         Ue5Fix('la nourriture est très bonne là-bas', 'la nourriture y est très bonne', 'Use the pronoun y for the place: the chapter grammar.'),
         Ue5Fix('(no indéfini)', "Tous mes amis l'ont adoré.", 'Added: the teacher works a lot on the indéfinis. Tous + mes amis (masculine plural); here the s of tous is silent [tou].'),
         Ue5Fix('« The Transporter »', '« Le Transporteur »', 'Give the French title of the film when there is one.'),
+        Ue5Fix('(peu d\'opinion)', 'À mon avis, Jason Statham joue très bien… Je trouve qu\'il est facile à lire…',
+            'Added: the teacher wrote « Décris un peu plus ton opinion sur ce film et ce livre ». Both opinion expressions take the indicative.'),
       ],
       'Add chapter vocabulary (rebondissements, intrigue bien menée, touchant) and a negative opinion with the subjonctif: « Je ne pense pas que tu sois déçu ! »'),
   Ue5Essay('🌙', "Présentation d'une tradition : l'Aïd al-Fitr", 'ue5_fete',
@@ -195,6 +197,31 @@ Je trouve que c'est la plus belle fête de l'année. À mon avis, il est importa
         Ue5Fix('(no date, no « il faut que vous »)', 'Elle a lieu à la fin du Ramadan… Si vous y participez, il faut que vous…', 'The teacher\'s plan: when / where / who / why, the steps with time words (après avoir prié), « il faut que vous… », then your opinion.'),
       ],
       'This is also your oral subject: learn the plan (présentation, déroulement, « si vous y participez, il faut que vous… », mon avis), say it without reading, and end with « Merci de m\'avoir écouté ! ».'),
+  Ue5Essay('♻️', 'Capsule éco-conso : économiser l\'électricité', 'ue5_capsule',
+      """Réduire la consommation d'électricité.
+D'abord, il faut que vous n'utilisiez pas consommer d'électricité plus c'est necessaire. Pour ça, il faut eteindre le lumiere en sortant de chaque pièce.
+Ensuite, si vous avez un chauffage électric, on peut le copper en sortant.
+Puis, on peut faire le lessive une fois par semaine (le mois possible).
+Enfin, il est necessaire que vous profitiez au max de la lumière naturelle.""",
+      """Bienvenue dans notre capsule « Les bons gestes éco-conso » ! Nous allons vous donner des conseils pour réduire la consommation d'électricité.
+D'abord, il ne faut pas que vous consommiez plus d'électricité que nécessaire. Pour ça, éteignez la lumière en sortant de chaque pièce.
+Ensuite, si vous avez un chauffage électrique, vous pouvez le couper en quittant la maison. En effet, le chauffage consomme beaucoup.
+Puis, il vaut mieux que vous fassiez la lessive une seule fois par semaine, en remplissant bien la machine. Comme ça, vous économisez aussi de l'eau.
+De même, débranchez les chargeurs : même sans téléphone, ils consomment un peu.
+Enfin, il est nécessaire que vous profitiez au maximum de la lumière naturelle, en ouvrant les rideaux. À mon avis, c'est facile et gratuit !
+En bref, en suivant ces petits gestes, vous paierez moins et vous protégerez la planète. Petit à petit, l'oiseau fait son nid !""",
+      [
+        Ue5Fix("il faut que vous n'utilisiez pas consommer … plus c'est necessaire", "il ne faut pas que vous consommiez plus d'électricité que nécessaire",
+            'One verb is enough (consommer). « Il ne faut pas que » + subjonctif; « plus … que nécessaire ».'),
+        Ue5Fix('eteindre le lumiere', 'éteignez la lumière', 'La lumière is feminine; accents: é, è.'),
+        Ue5Fix('chauffage électric', 'chauffage électrique', 'Spelling.'),
+        Ue5Fix('on peut le copper', 'vous pouvez le couper', 'couper (to switch off). Keep « vous » in the whole text.'),
+        Ue5Fix('le lessive', 'la lessive', 'Faire la lessive.'),
+        Ue5Fix('le mois possible', 'le moins possible', 'moins = less; mois = month.'),
+        Ue5Fix('necessaire', 'nécessaire', 'Accent é.'),
+        Ue5Fix('(4th gesture empty)', 'De même, débranchez les chargeurs…', 'The sheet asks for five gestures, an introduction and a conclusion.'),
+      ],
+      'The sheet asks for the gérondif (en sortant, en quittant, en remplissant, en ouvrant, en suivant) and the subjonctif (consommiez, fassiez, profitiez). Justify each gesture.'),
   Ue5Essay('🌍', 'Un mode de vie plus écologique (texte modèle)', 'ue5_mode_vie',
       '',
       """Comment vivre de façon plus écologique ?
