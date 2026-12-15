@@ -39,7 +39,7 @@ void main() {
 
   test('the tricks cover subjonctif, the little words, the indéfinis and the pronouns', () {
     final all = ue5Tricks.expand((g) => g.blocks).expand((b) => b.words).map((w) => w.fr).join(' | ');
-    for (final w in ['il faut que', "j'espère que", 'avant que', 'bien que', 'pour que', "jusqu'à ce que", 'après que', 'dès que', 'chaque', 'chacun', 'aucun', 'personne', 'la plupart', 'lui', 'leur', 'les', 'moi, toi, lui, elle, nous, vous, eux, elles']) {
+    for (final w in ['il faut que', "j'espère que", 'avant que', 'bien que', 'pour que', "jusqu'à ce que", 'après que', 'dès que', 'chaque', 'chacun', 'aucun', 'personne', 'la plupart', 'lui', 'leur', 'les', 'moi, toi, lui, elle, nous, vous, eux, elles', 'vouloir + inf.', 'être content(e) de', 'décider de', 'commencer à']) {
       expect(all, contains(w));
     }
     for (final v in ue5Verbs) {

@@ -99,7 +99,7 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
           _group('📖 ادرس'),
           _tile(1, '🗺️', 'خطة الدراسة', 'شو تدرس وبأي يوم، بالترتيب',
               () => _openSection('🗺️ خطة الدراسة', () => [const Ue5StudyPlan()])),
-          _tile(2, '🎯', 'التركات', 'subjonctif ولا indicatif، الكلمات الصغيرة، indéfinis، الضمائر', () => _open(const Ue5TricksPage())),
+          _tile(2, '🎯', 'التركات', 'subjonctif ولا indicatif، الكلمات الصغيرة، indéfinis، الضمائر، de / à', () => _open(const Ue5TricksPage())),
           _tile(3, '🔤', 'الأفعال الأساسية', 'présent · subjonctif · passé composé', () => _open(const Ue5VerbsPage())),
           _tile(4, '📌', 'أهم شي (ملخّصات)', 'قواعد الأستاذ بسرعة، مع الأغلاط',
               () => _openSection('📌 أهم شي', () => [for (final n in ue5Notes) _note(n)])),

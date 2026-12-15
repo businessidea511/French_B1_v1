@@ -291,6 +291,53 @@ const ue5Tricks = <PrepGroup>[
         PrepMistake('Moi je suis d\'accord, et toi aussi ? — Moi aussi pas.', 'Moi non plus.', 'نفي + نفي ← moi non plus.'),
         PrepMistake('Il est plus grand que je.', 'Il est plus grand que moi.', 'بعد que بالمقارنة ← moi.'),
       ]),
+  PrepGroup('🔀', 'de ولا à ولا بلا حرف؟ (قبل الـ infinitif)',
+      'الحرف قبل الفعل التاني بيتحدد بالفعل أو الصفة اللي قبله، مش بالمعنى. الحل: احفظ الفعل مع حرفه.',
+      [
+        'فعل من الأفعال الشائعة (vouloir, pouvoir, devoir, aimer, préférer, savoir, falloir) ← infinitif مباشرة، بلا حرف: Je veux partir. ما بنقول "Je veux de partir".',
+        'être + صفة (content, heureux, fier, triste, important, facile…) ← de + infinitif: Je suis content de voir ce film. ناقصها de = غلط.',
+        'أفعال بتاخد de: décider de, essayer de, finir de, arrêter de, oublier de, refuser de, avoir envie de.',
+        'أفعال بتاخد à: commencer à, apprendre à, réussir à, hésiter à, continuer à, aider qqn à.',
+        'القاعدة العملية: فعل شائع ← مباشرة. être + صفة ← de. غير هيك ← احفظ الفعل مع حرفه.',
+        'نفس الشخص ← infinitif. شخصين مختلفين ← que + subjonctif: Je veux partir ≠ Je veux que tu partes.',
+      ],
+      [
+        PrepBlock(PrepKind.inf, 'بلا حرف (مباشرة)', [
+          PrepWord('vouloir + inf.', 'بدي', 'Je veux partir.', 'بدي فلّ.'),
+          PrepWord('pouvoir + inf.', 'بقدر', 'Je peux venir demain.', 'بقدر إجي بكرة.'),
+          PrepWord('devoir + inf.', 'لازم (عليّ)', 'Je dois travailler.', 'لازم أشتغل.'),
+          PrepWord('aimer / préférer + inf.', 'بحب / بفضّل', "J'aime lire. Je préfère rester.", 'بحب أقرا. بفضّل أضلّ.'),
+          PrepWord('savoir + inf.', 'بعرف (أعمل)', 'Je sais nager.', 'بعرف أسبح.'),
+          PrepWord('il faut + inf.', 'لازم (عام)', 'Il faut trier les déchets.', 'لازم نفرز النفايات.'),
+        ]),
+        PrepBlock(PrepKind.info, 'être + صفة + de', [
+          PrepWord('être content(e) de', 'مبسوط إنو', 'Je suis content de voir ce film.', 'مبسوط إني بشوف هالفيلم.'),
+          PrepWord('être heureux(-se) / fier(-ère) de', 'سعيد / فخور إنو', 'Je suis fier de parler français.', 'فخور إني بحكي فرنسي.'),
+          PrepWord("c'est facile / difficile de", 'سهل / صعب إنو', "C'est difficile de se lever tôt.", 'صعب تقوم بكّير.'),
+          PrepWord('il est important / utile de', 'مهم / مفيد إنو', 'Il est important de partager.', 'مهم نشارك.'),
+        ]),
+        PrepBlock(PrepKind.info, 'أفعال + de', [
+          PrepWord('décider de', 'يقرر', "J'ai décidé de partir.", 'قررت فلّ.'),
+          PrepWord('essayer de', 'يحاول', "J'essaie de comprendre.", 'عم حاول أفهم.'),
+          PrepWord('finir / arrêter de', 'يخلّص / يوقّف', "J'ai fini de manger. Il arrête de fumer.", 'خلّصت أكل. عم يوقّف تدخين.'),
+          PrepWord('oublier de', 'ينسى', "N'oublie pas de trier.", 'لا تنسى تفرز.'),
+          PrepWord('refuser de', 'يرفض', 'Elle refuse de venir.', 'ترفض تجي.'),
+          PrepWord('avoir envie de', 'بدّو (نفسو)', "J'ai envie de voyager.", 'نفسي أسافر.'),
+        ]),
+        PrepBlock(PrepKind.info, 'أفعال + à', [
+          PrepWord('commencer à', 'يبدأ', 'Je commence à comprendre.', 'عم ابدأ أفهم.'),
+          PrepWord('apprendre à', 'يتعلّم', "J'apprends à nager.", 'عم تعلّم أسبح.'),
+          PrepWord('réussir à', 'ينجح (بـ)', "J'ai réussi à trouver la gare.", 'نجحت ألاقي المحطة.'),
+          PrepWord('continuer à', 'يكمّل', 'Je continue à étudier.', 'عم كمّل دراسة.'),
+          PrepWord('hésiter à', 'يتردّد', "J'hésite à partir.", 'عم تردّد أفلّ.'),
+        ]),
+      ],
+      [
+        PrepMistake('Je veux de partir.', 'Je veux partir.', 'vouloir بلا حرف.'),
+        PrepMistake('Je suis content voir ce film.', 'Je suis content de voir ce film.', 'être + صفة ← de.'),
+        PrepMistake("J'ai décidé partir.", "J'ai décidé de partir.", 'décider ← de.'),
+        PrepMistake('Je commence de comprendre.', 'Je commence à comprendre.', 'commencer ← à.'),
+      ]),
 ];
 
 /// A key verb: présent, passé composé, subjonctif, with its Arabic meaning.
