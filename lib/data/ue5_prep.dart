@@ -491,6 +491,15 @@ const ue5MockExam = <MockPart>[
 Chaque année, le 6 décembre, les enfants de Belgique fêtent Saint-Nicolas. La veille au soir, ils déposent leurs chaussures près de la cheminée ou de la porte. Ils laissent aussi une carotte pour l'âne et un verre de lait pour le saint. Pendant la nuit, Saint-Nicolas passe dans toutes les maisons. Le matin, les enfants sages trouvent des jouets, des mandarines, du chocolat et des spéculoos. Dans les écoles et les magasins, on peut rencontrer Saint-Nicolas avec sa grande barbe blanche, son long manteau rouge et sa mitre. Attention : cette fête n'existe pas partout ! Elle est surtout célébrée en Belgique, aux Pays-Bas et dans le nord-est de la France.'''),
 ];
 
+/// A word of a class lesson: French, Arabic, and English (the English is
+/// translated for the other languages, like the rest of the app).
+class VocabItem {
+  final String fr;
+  final String ar;
+  final String en;
+  const VocabItem(this.fr, this.ar, this.en);
+}
+
 /// Reading and listening practice on the class themes (Wallonia, fêtes,
 /// ecology, culture), at the level of the exam: normal, not hard.
 class PracticeText {
@@ -499,7 +508,9 @@ class PracticeText {
   final bool listening; // true: hear it first, the text shows after
   final String text;
   final List<MockQ> qs;
-  const PracticeText(this.emoji, this.title, this.listening, this.text, this.qs);
+  final String lesson; // the class lesson it comes from, '' for the others
+  final List<VocabItem> vocab; // the words of that lesson used in the text
+  const PracticeText(this.emoji, this.title, this.listening, this.text, this.qs, {this.lesson = '', this.vocab = const []});
 }
 
 const _vf = ['Vrai', 'Faux'];
@@ -601,4 +612,177 @@ Mais le plus beau, c'est la rencontre. Des personnes de tous les âges et de tou
     MockQ('Vrai ou faux : Paul adore les fêtes.', _vf, 1, 'je n\'aime pas trop les fêtes'),
     MockQ('Où va Paul cette année ?', ['en France', 'en Espagne', 'au Maroc'], 1, 'je pars en Espagne'),
   ]),
+];
+
+const _isole = ['[tou]  (le s est muet)', '[tous]  (le s se prononce)'];
+const _pa = ['un pronom', 'un adjectif'];
+
+/// Texts built from the three class lessons: their vocabulary, and the
+/// indéfinis the teacher likes to ask about (tous: [tou] or [tous]?, pronoun
+/// or adjective, aucun / aucune, chacun…).
+const ue5LessonReadings = <PracticeText>[
+  PracticeText('🎉', 'Mon premier mois à Liège', false,
+      '''Quand je suis arrivé à Liège, je ne parlais pas bien français. Chaque matin, j'écoutais la radio en prenant mon petit-déjeuner, et tous les soirs, je regardais un épisode d'une série belge avec les sous-titres. Mes voisins, des gens très accueillants, m'ont invité à un repas. Aucun d'eux ne parlait ma langue, alors j'ai dû faire des efforts ! Tout le monde a été patient. À table, plusieurs invités m'ont posé des questions sur mon pays, et chacun a voulu goûter le plat que j'avais apporté.
+
+J'ai compris que pour s'intégrer, il faut que l'on ose parler, même si on fait des erreurs. Maintenant, je connais quelques expressions belges comme « une drache » et « à tantôt », et je les utilise tous les jours.''', [
+    MockQ('Quand écoutait-il la radio ?', ['le matin', 'le soir', 'la nuit'], 0, "Chaque matin, j'écoutais la radio"),
+    MockQ("Que regardait-il tous les soirs ?", ['un film', "un épisode d'une série belge", 'le journal'], 1, "tous les soirs, je regardais un épisode d'une série belge"),
+    MockQ('Vrai ou faux : ses voisins parlaient sa langue.', _vf, 1, "Aucun d'eux ne parlait ma langue"),
+    MockQ("Qu'ont fait les invités à table ?", ['ils ont dormi', 'ils ont posé des questions et goûté son plat', 'ils sont partis'], 1, "plusieurs invités m'ont posé des questions… chacun a voulu goûter"),
+    MockQ("« Aucun d'eux » : « aucun » est…", _pa, 0, "بعده d'eux وما في اسم ← pronom (ضمير)."),
+    MockQ('« tous les soirs » : « tous » est…', _pa, 1, 'بعده اسم (les soirs) ← adjectif.'),
+    MockQ('Dans « tous les soirs », comment dit-on « tous » ?', _isole, 0, 'tous + اسم ← "تو" (s muet).'),
+    MockQ('« je les utilise tous les jours » : « les » remplace…', ['les voisins', 'les expressions belges', 'les erreurs'], 1, 'COD: les expressions belges.'),
+    MockQ("« il faut que l'on ose » : pourquoi « ose » ?", ['il faut que + subjonctif', "c'est un futur", "c'est un impératif"], 0, 'il faut que ← subjonctif.'),
+  ],
+      lesson: 'Langues, fêtes et traditions',
+      vocab: [
+        VocabItem("s'intégrer", 'يندمج بالمجتمع', 'to fit in'),
+        VocabItem('un voisin / une voisine', 'جار / جارة', 'a neighbour'),
+        VocabItem('accueillant(e)', 'مضياف، بيرحّب', 'welcoming'),
+        VocabItem('oser', 'يتجرأ', 'to dare'),
+        VocabItem('une erreur', 'غلطة', 'a mistake'),
+        VocabItem('goûter', 'يتذوّق', 'to taste'),
+        VocabItem('les sous-titres (m.)', 'الترجمة عالشاشة', 'subtitles'),
+        VocabItem('une drache', 'زخّة مطر قوية، بلجيكية', 'a heavy shower (Belgian)'),
+        VocabItem('à tantôt', 'بشوفك بعدين، بلجيكية', 'see you later (Belgian)'),
+        VocabItem('un invité', 'ضيف / مدعو', 'a guest'),
+      ]),
+  PracticeText('🎄', 'Un repas de Noël en Belgique', false,
+      '''Chaque année, la famille de Madame Dupont organise un grand repas de Noël. Le 24 décembre au soir, tous les invités arrivent vers dix-huit heures avec un petit cadeau ou des fleurs. Ils sont tous à l'heure : en Belgique, c'est poli. Certains apportent du vin, d'autres un dessert.
+
+Avant de manger, chacun dit « Bon appétit ! » et on trinque : « Santé ! ». Madame Dupont propose toujours plusieurs plats, mais elle n'oblige personne à tout manger. « Je veux bien encore un peu ! » dit Paul, qui adore la dinde. Aucune fête n'est aussi importante pour elle : elle prépare le menu pendant toute la semaine. Après le repas, les enfants ouvrent leurs cadeaux, et toute la famille chante des chansons jusqu'à minuit.''', [
+    MockQ('Quand a lieu le repas ?', ['le 24 décembre au soir', 'le 6 décembre', 'le 31 décembre'], 0, 'Le 24 décembre au soir'),
+    MockQ('Que fait-on avant de manger ?', ['on danse', 'on dit « Bon appétit ! » et on trinque', 'on ouvre les cadeaux'], 1, 'chacun dit « Bon appétit ! » et on trinque'),
+    MockQ('Vrai ou faux : les invités arrivent en retard.', _vf, 1, "Ils sont tous à l'heure"),
+    MockQ('Que mange-t-on ?', ['de la dinde', 'des frites seulement', 'du poisson'], 0, 'Paul, qui adore la dinde'),
+    MockQ("« Ils sont tous à l'heure » : « tous » est…", _pa, 0, "بعده à l'heure ما في اسم ← pronom."),
+    MockQ("Dans « Ils sont tous à l'heure », comment dit-on « tous » ?", _isole, 1, 'tous لحالها (pronom) ← "توس" (s prononcé).'),
+    MockQ('Dans « tous les invités », comment dit-on « tous » ?', _isole, 0, 'tous + اسم ← "تو".'),
+    MockQ("« elle n'oblige personne » : on écrit…", ['ne … pas personne', 'ne … personne (sans pas)', 'ne … rien'], 1, 'personne بتاخد محل pas.'),
+    MockQ('« toute la semaine » veut dire…', ['la semaine entière', 'une partie de la semaine', 'jamais'], 0, 'toute + مفرد مؤنث = كل الأسبوع.'),
+  ],
+      lesson: 'Langues, fêtes et traditions',
+      vocab: [
+        VocabItem('un cadeau', 'هدية', 'a gift'),
+        VocabItem("à l'heure", 'بالوقت', 'on time'),
+        VocabItem('poli(e) ≠ impoli(e)', 'مؤدّب ≠ قليل أدب', 'polite ≠ rude'),
+        VocabItem('trinquer', 'يشرب نخب، يقرّع الكاسات', 'to clink glasses'),
+        VocabItem('Santé ! / Bon appétit !', 'بصحتك! / بالهنا!', 'Cheers! / Enjoy your meal!'),
+        VocabItem('la dinde', 'الديك الرومي', 'the turkey'),
+        VocabItem('obliger qqn à', 'يجبر حدا على', 'to force someone to'),
+        VocabItem('un plat / un dessert', 'طبق / تحلية', 'a dish / a dessert'),
+        VocabItem('une chanson', 'أغنية', 'a song'),
+        VocabItem('un invité', 'ضيف / مدعو', 'a guest'),
+      ]),
+  PracticeText('📺', 'Ma soirée série du vendredi', false,
+      '''Le vendredi soir, tous mes amis se retrouvent chez moi pour regarder une série. Chacun apporte quelque chose à manger. Ce soir, nous regardons « Dix pour cent » en VO avec des sous-titres. Certains préfèrent les films, mais la plupart aiment les séries, parce qu'on peut suivre l'histoire pendant plusieurs semaines.
+
+Aucun épisode n'est trop long : quarante minutes, c'est parfait ! À la fin, tout le monde donne son avis. Je trouve que les acteurs jouent très bien, mais je ne pense pas que l'histoire soit réaliste. Quelques-uns de mes amis disent qu'ils veulent revoir la saison entière.''', [
+    MockQ('Quand les amis se retrouvent-ils ?', ['le vendredi soir', 'le samedi matin', 'le dimanche'], 0, 'Le vendredi soir'),
+    MockQ('Où regardent-ils la série ?', ['au cinéma', "chez l'auteur", 'chez Julie'], 1, 'chez moi'),
+    MockQ('Vrai ou faux : tous ses amis préfèrent les films.', _vf, 1, 'Certains préfèrent les films, mais la plupart aiment les séries'),
+    MockQ('Pourquoi la plupart aiment-ils les séries ?', ["on peut suivre l'histoire pendant plusieurs semaines", 'elles sont courtes', 'elles sont gratuites'], 0, "on peut suivre l'histoire pendant plusieurs semaines"),
+    MockQ('« Aucun épisode » : « aucun » est…', _pa, 1, 'بعده اسم (épisode) ← adjectif.'),
+    MockQ('Dans « tous mes amis », comment dit-on « tous » ?', _isole, 0, 'tous + اسم ← "تو".'),
+    MockQ("« Quelques-uns de mes amis » : c'est…", _pa, 0, 'quelques-uns لحالها ← pronom.'),
+    MockQ("« je ne pense pas que l'histoire soit réaliste » : pourquoi « soit » ?", ['ne pas penser que + subjonctif', 'penser que + indicatif', "c'est un futur"], 0, 'النفي ← subjonctif.'),
+    MockQ('« tout le monde donne son avis » : le verbe est au…', ['singulier', 'pluriel'], 0, 'tout le monde ← فعل مفرد.'),
+  ],
+      lesson: 'Vie culturelle : livres, films, séries',
+      vocab: [
+        VocabItem('une série', 'مسلسل', 'a series'),
+        VocabItem('en VO (version originale)', 'بلغتها الأصلية', 'in the original language'),
+        VocabItem('un épisode / une saison', 'حلقة / موسم', 'an episode / a season'),
+        VocabItem('un acteur', 'ممثّل', 'an actor'),
+        VocabItem('réaliste', 'واقعي', 'realistic'),
+        VocabItem('un avis', 'رأي', 'an opinion'),
+        VocabItem('suivre une histoire', 'يتابع قصة', 'to follow a story'),
+        VocabItem('revoir', 'يعيد المشاهدة', 'to watch again'),
+        VocabItem('les sous-titres (m.)', 'الترجمة', 'subtitles'),
+        VocabItem('se retrouver', 'يلتقوا', 'to meet up'),
+      ]),
+  PracticeText('🎬', 'Le débrief au cinéma', false,
+      '''Hier soir, je suis allé au cinéma avec Julie et Karim voir le dernier film des frères Dardenne. À la sortie, nous avons fait le débrief. Karim a adoré : « Chaque scène est émouvante ! » Julie, elle, n'est pas d'accord : « Je ne trouve pas que ce soit un chef-d'œuvre. Certaines scènes sont trop longues. »
+
+Moi, je suis partagé. Les acteurs sont tous excellents, mais l'histoire est un peu triste. Aucune scène n'est violente, ce qui est rare ! Nous avons tous aimé la musique. J'ai demandé aux autres spectateurs ce qu'ils en pensaient : plusieurs ont applaudi, d'autres sont partis sans rien dire. En rentrant, nous avons décidé qu'il fallait que chacun écrive une critique.''', [
+    MockQ('Avec qui est-il allé au cinéma ?', ['avec Julie et Karim', 'avec ses parents', 'tout seul'], 0, 'avec Julie et Karim'),
+    MockQ('Qui a adoré le film ?', ['Julie', 'Karim', 'personne'], 1, 'Karim a adoré'),
+    MockQ("Vrai ou faux : Julie pense que c'est un chef-d'œuvre.", _vf, 1, "Je ne trouve pas que ce soit un chef-d'œuvre"),
+    MockQ("Que pense l'auteur de l'histoire ?", ['elle est un peu triste', 'elle est drôle', 'elle est violente'], 0, "l'histoire est un peu triste"),
+    MockQ('« Les acteurs sont tous excellents » : « tous » est…', _pa, 0, 'بعده excellents ما في اسم ← pronom.'),
+    MockQ('Dans « Les acteurs sont tous excellents », « tous » se dit…', _isole, 1, 'pronom ← "توس" (s prononcé).'),
+    MockQ('Dans « Nous avons tous aimé la musique », « tous » se dit…', _isole, 1, 'pronom (بعد nous avons) ← "توس".'),
+    MockQ('« Aucune scène » : pourquoi « aucune » ?', ['scène est féminin', 'scène est pluriel', "c'est un pronom"], 0, 'scène مؤنث ← aucune.'),
+    MockQ('« sans rien dire » : on écrit…', ['sans pas rien', 'sans rien (une seule négation)', 'sans personne'], 1, 'rien بتاخد محل pas.'),
+  ],
+      lesson: 'Vie culturelle : livres, films, séries',
+      vocab: [
+        VocabItem('un débrief', 'نقاش بعد الفيلم', 'a discussion afterwards'),
+        VocabItem('émouvant(e)', 'مؤثّر', 'moving'),
+        VocabItem("un chef-d'œuvre", 'تحفة', 'a masterpiece'),
+        VocabItem('un réalisateur', 'مخرج', 'a director'),
+        VocabItem('une scène', 'مشهد', 'a scene'),
+        VocabItem('partagé(e)', 'متردّد، نص نص', 'torn, undecided'),
+        VocabItem('triste', 'حزين', 'sad'),
+        VocabItem('applaudir', 'يصفّق', 'to applaud'),
+        VocabItem('une critique', 'نقد / مراجعة', 'a review'),
+        VocabItem('un spectateur', 'مشاهد', 'a viewer'),
+      ]),
+  PracticeText('♻️', 'Une semaine zéro déchet au bureau', false,
+      '''Dans mon bureau, nous avons décidé de réduire nos déchets pendant une semaine. D'abord, chacun a apporté sa gourde et un mug : plus de bouteilles en plastique ! Ensuite, tous les collègues ont trié leurs déchets en utilisant trois poubelles. Aucun papier n'est parti à la poubelle normale. En économisant le papier, nous avons aussi sauvé quelques arbres.
+
+Certains ont refusé la paille et les sacs jetables, et plusieurs ont acheté en vrac. Pour que tout le monde participe, il faut que le chef donne l'exemple, alors il vient maintenant au travail à vélo. À la fin de la semaine, la plupart des collègues étaient fiers. Ils ont tous promis de continuer, car petit à petit, ces gestes deviennent des habitudes.''', [
+    MockQ('Pendant combien de temps ont-ils réduit leurs déchets ?', ['une semaine', 'un mois', 'un jour'], 0, 'pendant une semaine'),
+    MockQ("Qu'a apporté chacun ?", ['une gourde et un mug', 'un sac en plastique', 'une bouteille'], 0, 'chacun a apporté sa gourde et un mug'),
+    MockQ("Vrai ou faux : du papier est parti à la poubelle normale.", _vf, 1, "Aucun papier n'est parti à la poubelle normale"),
+    MockQ('Comment le chef vient-il au travail maintenant ?', ['en voiture', 'à vélo', 'en bus'], 1, 'il vient maintenant au travail à vélo'),
+    MockQ('« tous les collègues » : « tous » se dit…', _isole, 0, 'tous + اسم ← "تو".'),
+    MockQ('« Ils ont tous promis » : « tous » est…', _pa, 0, 'بعد ils ont ما في اسم ← pronom.'),
+    MockQ('Dans « Ils ont tous promis », « tous » se dit…', _isole, 1, 'pronom ← "توس".'),
+    MockQ('« Aucun papier » : « aucun » est…', _pa, 1, 'بعده اسم ← adjectif.'),
+    MockQ("« En économisant le papier » : c'est…", ['un gérondif', 'un subjonctif', 'un futur'], 0, 'en + participe présent = gérondif.'),
+    MockQ('« Pour que tout le monde participe » : « participe » est au…', ['subjonctif', 'indicatif'], 0, 'pour que ← subjonctif.'),
+  ],
+      lesson: 'Je sauvegarde la Terre',
+      vocab: [
+        VocabItem('réduire', 'يقلّل', 'to reduce'),
+        VocabItem('un déchet', 'نفاية', 'waste'),
+        VocabItem('trier', 'يفرز', 'to sort'),
+        VocabItem('une gourde', 'قنينة ماء', 'a water bottle'),
+        VocabItem('une poubelle', 'سلّة نفايات', 'a bin'),
+        VocabItem('jetable', 'للاستعمال مرة وحدة', 'disposable'),
+        VocabItem('en vrac', 'بدون تغليف، بالوزن', 'loose, unpackaged'),
+        VocabItem('la paille', 'القشّة', 'the straw'),
+        VocabItem("donner l'exemple", 'يعطي مثال، قدوة', 'to set an example'),
+        VocabItem('économiser', 'يوفّر', 'to save'),
+      ]),
+  PracticeText('🌿', 'Lettre à un ami : mes petits gestes verts', false,
+      '''Salut Sam,
+Tu me demandes comment je fais pour vivre de façon plus écologique ? C'est facile ! Chaque matin, je prends une douche au lieu d'un bain, et je coupe l'eau en me savonnant. Je mange moins de viande et je choisis des produits locaux et de saison. Je ne jette rien dans la nature : si je trouve quelques déchets, je les ramasse.
+
+Beaucoup de gens pensent que les gestes verts sont trop contraignants, mais je ne crois pas que ce soit vrai. Toutes mes amies font déjà un effort : elles sont toutes passées au vrac ! Aucune d'elles n'a regretté. À mon avis, il est important que chacun commence par un seul geste. Essaie, et tu verras !''', [
+    MockQ("Que fait l'auteur chaque matin ?", ['un bain', 'une douche', 'du sport'], 1, "je prends une douche au lieu d'un bain"),
+    MockQ('Que fait-il en se savonnant ?', ["il coupe l'eau", 'il chante', 'il écoute la radio'], 0, "je coupe l'eau en me savonnant"),
+    MockQ('Que fait-il des déchets trouvés dans la nature ?', ['il les ramasse', 'il les laisse', 'il les brûle'], 0, 'je les ramasse'),
+    MockQ("Vrai ou faux : l'auteur pense que les gestes verts sont contraignants.", _vf, 1, 'je ne crois pas que ce soit vrai'),
+    MockQ('« Toutes mes amies » : « toutes » est…', _pa, 1, 'بعده اسم ← adjectif.'),
+    MockQ('« elles sont toutes passées » : « toutes » est…', _pa, 0, 'بعد sont ما في اسم ← pronom.'),
+    MockQ('Comment dit-on « toutes » dans « elles sont toutes passées » ?', ['[tout]  (avec un t)', '[touz]  (avec un z)'], 0, 'toutes دايماً "توت". بس tous (pronom مذكر) بيتلفظ "توس".'),
+    MockQ("« Aucune d'elles » : c'est…", _pa, 0, "aucune d'elles ← pronom مؤنث."),
+    MockQ('« il est important que chacun commence » : « commence » est au…', ['subjonctif', 'indicatif'], 0, 'il est important que ← subjonctif.'),
+  ],
+      lesson: 'Je sauvegarde la Terre',
+      vocab: [
+        VocabItem('se savonner', 'يتصبّن', 'to soap oneself'),
+        VocabItem('une douche ≠ un bain', 'دوش ≠ بانيو', 'a shower ≠ a bath'),
+        VocabItem('local(e), de saison', 'محلّي، موسمي', 'local, seasonal'),
+        VocabItem('jeter', 'يرمي', 'to throw away'),
+        VocabItem('ramasser', 'يلمّ', 'to pick up'),
+        VocabItem('contraignant(e)', 'مقيِّد، متعب', 'restrictive'),
+        VocabItem('un geste', 'تصرّف صغير', 'a gesture, an action'),
+        VocabItem('regretter', 'يندم', 'to regret'),
+        VocabItem('la nature', 'الطبيعة', 'nature'),
+        VocabItem("couper l'eau", 'يسكّر المي', 'to turn off the water'),
+      ]),
 ];

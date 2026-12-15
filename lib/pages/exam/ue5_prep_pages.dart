@@ -7,6 +7,11 @@ import '../../services/tts_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/motion.dart';
 import '../../widgets/ui_kit.dart';
+import '../examen/examen_one_page.dart';
+import '../../services/language_provider.dart';
+import '../../services/ui_strings.dart';
+import '../../widgets/translated_text.dart';
+import 'package:provider/provider.dart';
 import 'writing_practice_page.dart';
 
 // Ahmad's UE 5 prep pages: the study plan, the tricks with their Arabic
@@ -486,10 +491,24 @@ class Ue5PracticeListPage extends StatelessWidget {
       body: PageBody(children: [
         arText('نصوص عن مواضيع الصف (السياحة بفالوني، الأعياد، البيئة، السينما)، بمستوى الامتحان: عادي، مش صعب.',
             style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.5, height: 1.5)),
-        SectionTitle('📖 القراءة'),
+        SectionTitle('📚 نصوص من دروس الصف'),
+        arText('كل نص معه مفردات الدرس، وأسئلة عن النطق: tous [تو] أو [توس]؟ pronom ولا adjectif؟',
+            style: TextStyle(color: AppTheme.textTertiary, fontSize: 13.5, height: 1.5)),
+        const SizedBox(height: 8),
+        for (final lesson in ['Langues, fêtes et traditions', 'Vie culturelle : livres, films, séries', 'Je sauvegarde la Terre']) ...[
+          Padding(padding: const EdgeInsets.only(top: 6, bottom: 6), child: frText(lesson, style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.primary))),
+          for (final t in ue5LessonReadings.where((t) => t.lesson == lesson)) tile(t),
+        ],
+        SectionTitle('📖 قراءة (مواضيع أخرى)'),
         for (final t in ue5Practice.where((t) => !t.listening)) tile(t),
         SectionTitle('🎧 السماع'),
         for (final t in ue5Practice.where((t) => t.listening)) tile(t),
+        const SizedBox(height: 14),
+        GlowButton(
+          label: tr(context, 'Full practice exam'),
+          icon: Icons.quiz_rounded,
+          onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ExamenOnePage(exam: ue5ExamProfile))),
+        ),
       ]),
     );
   }
@@ -527,11 +546,14 @@ class _Ue5PracticeTextPageState extends State<Ue5PracticeTextPage> {
                 : 'اقرا الأسئلة أول، بعدين دوّر عالجواب بالنص.',
             style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.5, height: 1.5)),
         const SizedBox(height: 10),
-        if (t.listening)
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            GlowButton(label: '▶️ اسمع', icon: Icons.volume_up_rounded, onPressed: () => TtsService.instance.speak(t.text, rate: 0.9)),
-            GlowButton(label: '🐢 على مهل', icon: Icons.slow_motion_video_rounded, onPressed: () => TtsService.instance.speak(t.text, rate: 0.65)),
-            GlowButton(label: '⏹️ وقّف', icon: Icons.stop_rounded, onPressed: () => TtsService.instance.stop()),
+        if (t.vocab.isNotEmpty) _vocab(context, t),
+        if (t.listening || t.lesson.isNotEmpty)
+          Row(children: [
+            Expanded(child: GlowButton(label: '▶️ اسمع', onPressed: () => TtsService.instance.speak(t.text, rate: 0.9))),
+            const SizedBox(width: 8),
+            Expanded(child: GlowButton(label: '🐢 على مهل', onPressed: () => TtsService.instance.speak(t.text, rate: 0.65))),
+            const SizedBox(width: 8),
+            Expanded(child: GlowButton(label: '⏹️ وقّف', onPressed: () => TtsService.instance.stop())),
           ]),
         if (!t.listening || _showText || _done) ...[
           const SizedBox(height: 10),
@@ -566,6 +588,50 @@ class _Ue5PracticeTextPageState extends State<Ue5PracticeTextPage> {
               : (_answers.length == t.qs.length ? () => setState(() => _done = true) : null),
         ),
       ]),
+    );
+  }
+
+  /// The words of the lesson, each with its meaning in brackets in the
+  /// language chosen in the app (Arabic, English, or translated).
+  Widget _vocab(BuildContext context, PracticeText t) {
+    final lang = context.watch<LanguageProvider>().currentLanguage;
+    Widget meaning(VocabItem v) {
+      final style = TextStyle(color: AppTheme.textSecondary, fontSize: 14);
+      if (lang == AppLanguage.arabic) return arText('(${v.ar})', style: style);
+      if (lang == AppLanguage.english) return Text('(${v.en})', style: style);
+      if (lang == AppLanguage.french) return const SizedBox.shrink();
+      return TranslatedText(v.en, style: style);
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: GlassCard(
+        radius: 16,
+        padding: EdgeInsets.zero,
+        child: Theme(
+          data: ThemeData(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            initiallyExpanded: true,
+            tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+            childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
+            title: arText('📚 المفردات', style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary)),
+            children: [
+              for (final v in t.vocab)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                      Text(v.fr, style: TextStyle(fontWeight: FontWeight.w800, color: AppTheme.textPrimary, fontSize: 15)),
+                      meaning(v),
+                    ]),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

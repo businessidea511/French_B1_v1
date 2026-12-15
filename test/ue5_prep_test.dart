@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:french_course_b1/data/ue5_prep.dart';
 import 'package:french_course_b1/pages/exam/ue5_prep_pages.dart';
+import 'package:french_course_b1/services/language_provider.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -22,6 +24,17 @@ void main() {
       }
     }
     expect(ue5Practice.where((t) => t.listening).length, greaterThanOrEqualTo(3));
+    for (final t in ue5LessonReadings) {
+      expect(t.vocab.length, greaterThanOrEqualTo(8), reason: t.title);
+      for (final v in t.vocab) {
+        expect(v.en, isNotEmpty);
+        expect(v.ar, isNotEmpty);
+      }
+      for (final q in t.qs) {
+        expect(q.correct, inInclusiveRange(0, q.options.length - 1), reason: q.q);
+      }
+    }
+    expect(ue5LessonReadings.map((t) => t.lesson).toSet().length, 3);
   });
 
   test('the tricks cover subjonctif, the little words, the indéfinis and the pronouns', () {
@@ -39,7 +52,7 @@ void main() {
     tester.view.physicalSize = const Size(1200, 2400);
     addTearDown(tester.view.resetPhysicalSize);
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(MaterialApp(home: page));
+    await tester.pumpWidget(ChangeNotifierProvider(create: (_) => LanguageProvider(), child: MaterialApp(home: page)));
     await tester.pump();
   }
 
@@ -82,5 +95,12 @@ void main() {
     expect(find.textContaining('اسمع'), findsWidgets);
     await pump(tester, const Ue5PracticeListPage());
     expect(find.text('Le Carnaval de Binche'), findsOneWidget);
+  });
+
+  testWidgets('a lesson text shows its vocabulary with the Arabic meaning in brackets', (tester) async {
+    final t = ue5LessonReadings.first;
+    await pump(tester, Ue5PracticeTextPage(text: t));
+    expect(find.text(t.vocab.first.fr), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }

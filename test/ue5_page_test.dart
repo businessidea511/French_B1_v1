@@ -40,8 +40,10 @@ void main() {
     await tester.pumpWidget(_app(const Ue5ExamPage()));
     await tester.pump(const Duration(seconds: 1));
     expect(find.textContaining('خطة الدراسة'), findsOneWidget);
-    expect(find.text('📌 أهم شي (ملخّصات)'), findsOneWidget);
     expect(find.textContaining('الامتحان الأخير'), findsWidgets);
+    expect(find.textContaining('الكتابة: مواضيعي'), findsOneWidget);
+    await tester.tap(find.textContaining('أهم شي (ملخّصات)'));
+    await tester.pumpAndSettle();
     for (final n in ue5Notes) {
       expect(find.text(n.title), findsWidgets); // « Donner des conseils » is also a grammar link below
     }

@@ -175,7 +175,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     Expanded(
                       child: Text(label, style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold, color: AppTheme.textPrimary)),
                     ),
-                    Text('$xp XP · $time', style: TextStyle(color: AppTheme.textSecondary)),
+                    Text('$xp XP · $time', textDirection: TextDirection.ltr, style: TextStyle(color: AppTheme.textSecondary)),
                   ],
                 ),
               ),

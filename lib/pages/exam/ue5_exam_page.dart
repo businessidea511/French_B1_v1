@@ -15,7 +15,6 @@ import '../../theme/app_theme.dart';
 import '../../widgets/motion.dart';
 import '../../widgets/translated_text.dart';
 import '../../widgets/ui_kit.dart';
-import '../examen/examen_one_page.dart';
 import '../grammar/grammar_page.dart';
 import '../lessons/dynamic_lesson_page.dart';
 import '../roleplay/roleplay_page.dart';
@@ -36,6 +35,7 @@ class Ue5ExamPage extends StatefulWidget {
 class _Ue5ExamPageState extends State<Ue5ExamPage> {
   static const _prefKey = 'ue5_checked';
   Set<String> _checked = {};
+  final _tick = ValueNotifier<int>(0);
 
   @override
   void initState() {
@@ -47,8 +47,15 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
 
   Future<void> _toggle(String key) async {
     setState(() => _checked.contains(key) ? _checked.remove(key) : _checked.add(key));
+    _tick.value++;
     final p = await SharedPreferences.getInstance();
     await p.setStringList(_prefKey, _checked.toList());
+  }
+
+  @override
+  void dispose() {
+    _tick.dispose();
+    super.dispose();
   }
 
   void _open(Widget page) => Navigator.push(context, MaterialPageRoute(builder: (_) => page));
@@ -87,64 +94,71 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
       body: PageBody(
         children: [
           _countdown(),
-          _step(1, '🗺️ خطة الدراسة بالترتيب'),
-          const Ue5StudyPlan(),
-          _step(2, '🎯 التركات (subjonctif، الكلمات الصغيرة، indéfinis، الضمائر)'),
-          _bigButton('🎯', 'افتح التركات', 'المعنى بالعربي، أمتى، وبأي جملة', () => _open(const Ue5TricksPage())),
-          _step(3, '🔤 الأفعال الأساسية'),
-          _bigButton('🔤', 'افتح الأفعال', 'présent · subjonctif · passé composé', () => _open(const Ue5VerbsPage())),
-          _step(4, '📌 أهم شي (ملخّصات)'),
-          for (final n in ue5Notes) _note(n),
-          _step(5, '✍️ مواضيعي (كلهم بمحل واحد)'),
-          _writingTips(),
-          for (final e in ue5Essays) _essayCard(e),
-          const SizedBox(height: 6),
-          SectionTitle(tr(context, 'Writing: about 140 words')),
-          for (final s in ue5Subjects) _subjectCard(s),
-          _step(6, '🎤 الشفهي'),
-          _oralPlan(),
-          const SizedBox(height: 12),
-          for (final t in ue5OralTopics) _oralTopic(t),
-          _step(7, '🎧 القراءة والسمع'),
-          _bigButton('🎧', 'تمارين قراءة وسماع', '٣ نصوص للقراءة و٤ للسماع، مع أسئلة متل الامتحان', () => _open(const Ue5PracticeListPage())),
-          const SizedBox(height: 10),
-          _comprehension(),
-          _step(8, '📝 الامتحان الأخير'),
-          _bigButton('📝', 'ابدأ الامتحان الأخير', 'شوف قدّيش صار مستواك', () => _open(const Ue5MockExamPage())),
-          _step(9, '📚 للمراجعة: الفصول والدروس المفصّلة'),
-          _howItWorks(),
-          for (final (i, c) in ue5Chapters.indexed) Entrance(index: i, child: _chapter(c)),
+          _group('📖 ادرس'),
+          _tile(1, '🗺️', 'خطة الدراسة', 'شو تدرس وبأي يوم، بالترتيب',
+              () => _openSection('🗺️ خطة الدراسة', () => [const Ue5StudyPlan()])),
+          _tile(2, '🎯', 'التركات', 'subjonctif ولا indicatif، الكلمات الصغيرة، indéfinis، الضمائر', () => _open(const Ue5TricksPage())),
+          _tile(3, '🔤', 'الأفعال الأساسية', 'présent · subjonctif · passé composé', () => _open(const Ue5VerbsPage())),
+          _tile(4, '📌', 'أهم شي (ملخّصات)', 'قواعد الأستاذ بسرعة، مع الأغلاط',
+              () => _openSection('📌 أهم شي', () => [for (final n in ue5Notes) _note(n)])),
+          _group('✍️ تدرّب'),
+          _tile(5, '✍️', 'الكتابة: مواضيعي', 'نصوصي المصحّحة + مواضيع جديدة (كلهم بمحل واحد)', () => _openSection('✍️ الكتابة', () => [
+                _writingTips(),
+                SectionTitle('📝 ${tr(context, 'My essays, corrected')}'),
+                for (final e in ue5Essays) _essayCard(e),
+                const SizedBox(height: 6),
+                SectionTitle(tr(context, 'Writing: about 140 words')),
+                for (final s in ue5Subjects) _subjectCard(s),
+              ])),
+          _tile(6, '🎤', 'الشفهي', 'الخطة، العلامات، والمواضيع مع ممتحن ذكي', () => _openSection('🎤 الشفهي', () => [
+                _oralPlan(),
+                const SizedBox(height: 12),
+                for (final t in ue5OralTopics) _oralTopic(t),
+              ])),
+          _tile(7, '🎧', 'قراءة وسماع', 'نصوص من دروس الصف مع المفردات، ونصوص للسماع', () => _open(const Ue5PracticeListPage())),
+          _group('📝 اختبر نفسك'),
+          _tile(8, '📝', 'الامتحان الأخير', '55 سؤال بأسلوب الأستاذ، مع علامة', () => _open(const Ue5MockExamPage())),
+          _group('📚 رجوع للمراجعة'),
+          _tile(9, '📚', 'الفصول والدروس المفصّلة', 'اللي لازم تعرفه بكل فصل، بالتفصيل', () => _openSection('📚 الفصول', () => [
+                _howItWorks(),
+                for (final (i, c) in ue5Chapters.indexed) Entrance(index: i, child: _chapter(c)),
+              ])),
         ],
       ),
     );
   }
 
-  Widget _step(int n, String title) => Padding(
-        padding: const EdgeInsets.only(top: 22, bottom: 10),
-        child: Row(children: [
-          Container(
-            width: 30,
-            height: 30,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: AppTheme.primary),
-            child: Text('$n', style: const TextStyle(color: AppTheme.onColor, fontWeight: FontWeight.w900)),
-          ),
-          const SizedBox(width: 10),
-          Expanded(child: arText(title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: AppTheme.textPrimary))),
-        ]),
+  /// A page of the exam hub, rebuilt when a checkbox changes.
+  void _openSection(String title, List<Widget> Function() children) =>
+      _open(_SectionPage(title: title, tick: _tick, children: children));
+
+  Widget _group(String title) => Padding(
+        padding: const EdgeInsets.only(top: 20, bottom: 8),
+        child: arText(title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: AppTheme.textTertiary)),
       );
 
-  Widget _bigButton(String emoji, String title, String sub, VoidCallback onTap) => GlassCard(
-        radius: 20,
-        padding: EdgeInsets.zero,
-        glow: AppTheme.primary,
-        child: ListTile(
-          contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          leading: Text(emoji, style: const TextStyle(fontSize: 30)),
-          title: arText(title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: AppTheme.textPrimary)),
-          subtitle: arText(sub, style: TextStyle(color: AppTheme.textSecondary, fontSize: 13.5)),
-          trailing: Icon(Icons.chevron_right_rounded, color: AppTheme.primary),
-          onTap: onTap,
+  Widget _tile(int n, String emoji, String title, String sub, VoidCallback onTap) => Padding(
+        padding: const EdgeInsets.only(bottom: 10),
+        child: GlassCard(
+          radius: 20,
+          padding: EdgeInsets.zero,
+          child: Directionality(
+            textDirection: TextDirection.rtl,
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+              leading: Container(
+                width: 34,
+                height: 34,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: AppTheme.primary),
+                child: Text('$n', style: const TextStyle(color: AppTheme.onColor, fontWeight: FontWeight.w900)),
+              ),
+              title: arText('$emoji  $title', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: AppTheme.textPrimary)),
+              subtitle: arText(sub, style: TextStyle(color: AppTheme.textSecondary, fontSize: 13.5, height: 1.4)),
+              trailing: Icon(Icons.chevron_left_rounded, color: AppTheme.primary),
+              onTap: onTap,
+            ),
+          ),
         ),
       );
 
@@ -179,6 +193,7 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
                             fontWeight: FontWeight.w900,
                             color: d.day.isBefore(today) ? AppTheme.textTertiary : AppTheme.primary)),
                   ),
+                  const SizedBox(width: 10),
                   Expanded(
                     child: TranslatedText(d.what,
                         style: TextStyle(
@@ -573,28 +588,6 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
       );
 
   // ─── Comprehension ────────────────────────────────────────────────────────
-  Widget _comprehension() {
-    return GlassCard(
-      radius: 20,
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TranslatedText(
-            'The texts and recordings are about the themes seen in class. Read the questions first, then look for the answers; '
-            'with vrai / faux, find the sentence that proves it. Revise the vocabulary of the two lessons.',
-            style: TextStyle(color: AppTheme.textSecondary, height: 1.45),
-          ),
-          const SizedBox(height: 12),
-          GlowButton(
-            label: tr(context, 'Full practice exam'),
-            icon: Icons.quiz_rounded,
-            onPressed: () => _open(const ExamenOnePage(exam: ue5ExamProfile)),
-          ),
-        ],
-      ),
-    );
-  }
 }
 
 /// One of Ahmad's essays: the corrected text, every correction explained, and the original.
@@ -693,4 +686,18 @@ class _Ue5EssayPageState extends State<Ue5EssayPage> {
       ),
     );
   }
+}
+
+/// One page of the exam hub: a title and a list that is rebuilt on [tick].
+class _SectionPage extends StatelessWidget {
+  final String title;
+  final ValueNotifier<int> tick;
+  final List<Widget> Function() children;
+  const _SectionPage({required this.title, required this.tick, required this.children});
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(title)),
+        body: ValueListenableBuilder<int>(valueListenable: tick, builder: (_, __, ___) => PageBody(children: children())),
+      );
 }
