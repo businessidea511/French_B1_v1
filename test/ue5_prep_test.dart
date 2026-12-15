@@ -34,6 +34,9 @@ void main() {
         expect(q.correct, inInclusiveRange(0, q.options.length - 1), reason: q.q);
       }
     }
+    for (final t in ue5Practice.where((t) => !t.listening)) {
+      expect(t.vocab.length, greaterThanOrEqualTo(8), reason: t.title);
+    }
     expect(ue5LessonReadings.map((t) => t.lesson).toSet().length, 3);
   });
 

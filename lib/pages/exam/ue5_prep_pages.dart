@@ -12,6 +12,7 @@ import '../../services/language_provider.dart';
 import '../../services/ui_strings.dart';
 import '../../widgets/translated_text.dart';
 import 'package:provider/provider.dart';
+import '../../services/deepseek_service.dart';
 import 'writing_practice_page.dart';
 
 // Ahmad's UE 5 prep pages: the study plan, the tricks with their Arabic
@@ -547,8 +548,7 @@ class _Ue5PracticeTextPageState extends State<Ue5PracticeTextPage> {
             style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.5, height: 1.5)),
         const SizedBox(height: 10),
         if (t.vocab.isNotEmpty) _vocab(context, t),
-        if (t.listening || t.lesson.isNotEmpty)
-          Row(children: [
+        Row(children: [
             Expanded(child: GlowButton(label: '▶️ اسمع', onPressed: () => TtsService.instance.speak(t.text, rate: 0.9))),
             const SizedBox(width: 8),
             Expanded(child: GlowButton(label: '🐢 على مهل', onPressed: () => TtsService.instance.speak(t.text, rate: 0.65))),
@@ -562,6 +562,8 @@ class _Ue5PracticeTextPageState extends State<Ue5PracticeTextPage> {
             decoration: BoxDecoration(color: AppTheme.fg.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(12)),
             child: frText(t.text, style: TextStyle(color: AppTheme.textPrimary, height: 1.55, fontSize: 15)),
           ),
+          const SizedBox(height: 8),
+          _translateBox(context, t),
         ] else
           TextButton(onPressed: () => setState(() => _showText = true), child: const Text('👀 فرجيني النص (بعد ما تجاوب)')),
         const SizedBox(height: 8),
@@ -589,6 +591,49 @@ class _Ue5PracticeTextPageState extends State<Ue5PracticeTextPage> {
         ),
       ]),
     );
+  }
+
+  String? _translation;
+  bool _translating = false;
+  String? _translatedFor;
+
+  /// A button under the text that translates it into the app language.
+  Widget _translateBox(BuildContext context, PracticeText t) {
+    final lang = context.watch<LanguageProvider>().currentLanguage;
+    if (lang == AppLanguage.french) return const SizedBox.shrink();
+    if (_translatedFor != lang.name) {
+      _translation = null;
+      _translatedFor = lang.name;
+    }
+    final rtl = lang == AppLanguage.arabic;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      GlowButton(
+        label: _translation != null
+            ? (rtl ? '🔄 ترجمة النص من جديد' : '🔄 ${tr(context, 'Translate')}')
+            : (_translating ? '⏳ …' : (rtl ? '🌐 ترجم النص' : '🌐 ${tr(context, 'Translate')} (${lang.englishName})')),
+        onPressed: _translating
+            ? () {}
+            : () async {
+                setState(() => _translating = true);
+                final result = await DeepSeekService.translateText(t.text, lang.name);
+                if (!mounted) return;
+                setState(() {
+                  _translation = result;
+                  _translating = false;
+                });
+              },
+      ),
+      if (_translation != null)
+        Container(
+          margin: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(color: AppTheme.primary.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
+          child: Directionality(
+            textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+            child: Text(isolateLatin(_translation!), style: TextStyle(color: AppTheme.textPrimary, height: 1.6, fontSize: 15)),
+          ),
+        ),
+    ]);
   }
 
   /// The words of the lesson, each with its meaning in brackets in the
