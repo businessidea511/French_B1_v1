@@ -661,3 +661,64 @@ class _Ue5PracticeTextPageState extends State<Ue5PracticeTextPage> {
     );
   }
 }
+
+// ─── Quick review before each exam ──────────────────────────────────────────
+class Ue5QuickReviewPage extends StatelessWidget {
+  const Ue5QuickReviewPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final next = ue5QuickReview.where((e) => !e.day.isBefore(today)).firstOrNull;
+    return Scaffold(
+      appBar: AppBar(title: const Text('⚡ قبل الامتحان')),
+      body: PageBody(children: [
+        arText('مراجعة قصيرة لكل امتحان: شو تركّز عليه بالضبط، وبأي ترتيب. افتح اللي بعده بس.',
+            style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.5, height: 1.5)),
+        const SizedBox(height: 10),
+        for (final e in ue5QuickReview)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: GlassCard(
+              radius: 20,
+              glow: identical(e, next) ? AppTheme.primary : null,
+              padding: EdgeInsets.zero,
+              child: Theme(
+                data: ThemeData(dividerColor: Colors.transparent),
+                child: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: ExpansionTile(
+                    initiallyExpanded: identical(e, next),
+                    tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                    expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+                    leading: Text(e.emoji, style: const TextStyle(fontSize: 28)),
+                    title: arText(e.title, style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: AppTheme.textPrimary)),
+                    subtitle: arText(e.when, style: TextStyle(color: AppTheme.primary, fontSize: 13.5, fontWeight: FontWeight.w700)),
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        margin: const EdgeInsets.only(bottom: 8),
+                        decoration: BoxDecoration(color: AppTheme.success.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
+                        child: arText('🙂 ${e.calm}', style: TextStyle(color: AppTheme.textPrimary, fontSize: 14.5, height: 1.5)),
+                      ),
+                      for (final part in e.parts) ...[
+                        const SizedBox(height: 8),
+                        arText(part.head, style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.primary, fontSize: 15)),
+                        const SizedBox(height: 4),
+                        for (final l in part.lines)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: arText('• $l', style: TextStyle(color: AppTheme.textPrimary, fontSize: 14.5, height: 1.5)),
+                          ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+}

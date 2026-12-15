@@ -94,6 +94,8 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
       body: PageBody(
         children: [
           _countdown(),
+          _group('⚡ قبل الامتحان'),
+          _tile(0, '⚡', 'مراجعة سريعة قبل كل امتحان', 'قراءة، سماع، كتابة، شفهي: شو تركّز عليه بالضبط', () => _open(const Ue5QuickReviewPage())),
           _group('📖 ادرس'),
           _tile(1, '🗺️', 'خطة الدراسة', 'شو تدرس وبأي يوم، بالترتيب',
               () => _openSection('🗺️ خطة الدراسة', () => [const Ue5StudyPlan()])),
@@ -151,7 +153,7 @@ class _Ue5ExamPageState extends State<Ue5ExamPage> {
                 height: 34,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(shape: BoxShape.circle, color: AppTheme.primary),
-                child: Text('$n', style: const TextStyle(color: AppTheme.onColor, fontWeight: FontWeight.w900)),
+                child: Text(n == 0 ? '⚡' : '$n', style: const TextStyle(color: AppTheme.onColor, fontWeight: FontWeight.w900)),
               ),
               title: arText('$emoji  $title', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17, color: AppTheme.textPrimary)),
               subtitle: arText(sub, style: TextStyle(color: AppTheme.textSecondary, fontSize: 13.5, height: 1.4)),

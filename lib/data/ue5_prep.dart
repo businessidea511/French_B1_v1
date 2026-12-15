@@ -786,3 +786,117 @@ Beaucoup de gens pensent que les gestes verts sont trop contraignants, mais je n
         VocabItem("couper l'eau", 'يسكّر المي', 'to turn off the water'),
       ]),
 ];
+
+/// A short review for the day before / the morning of one exam.
+class ExamCheat {
+  final DateTime day;
+  final String when; // shown, e.g. "الأربعاء 16/12"
+  final String emoji;
+  final String title; // Arabic
+  final String calm; // one calm sentence
+  final List<CheatPart> parts;
+  const ExamCheat(this.day, this.when, this.emoji, this.title, this.calm, this.parts);
+}
+
+class CheatPart {
+  final String head; // Arabic
+  final List<String> lines; // Arabic with French inside
+  const CheatPart(this.head, this.lines);
+}
+
+final ue5QuickReview = <ExamCheat>[
+  ExamCheat(DateTime(2026, 12, 16), 'الأربعاء 16/12', '📖', 'امتحان القراءة', 'نص بلجيكي عادي وأسئلة. مش لازم تفهم كل كلمة، لازم تلاقي الجواب.', [
+    CheatPart('📌 الشكل (متل الامتحان الماضي)', [
+      'نص حقيقي من موقع سياحة أو بيئة، وعليه: اختيارات، vrai / faux، و«Cite 3…».',
+      'وفي أسئلة قواعد جوّا الجمل: indéfinis، ضمائر، subjonctif، depuis / pendant.',
+    ]),
+    CheatPart('🧭 شو تعمل بالامتحان (بالترتيب)', [
+      '١. اقرا الأسئلة كلها أول، بعدين النص.',
+      '٢. vrai / faux: دوّر على الجملة اللي بتثبت، وإذا ما لقيتها ← غالباً faux.',
+      '٣. Cite 3…: انسخ الكلمات من النص متل ما هيي، بلا تغيير.',
+      '٤. كلمة صعبة؟ كمّل. افهمها من الجملة.',
+      '٥. جاوب كل سؤال، ما تترك فاضي.',
+    ]),
+    CheatPart('🔎 قواعد لازم تكون براسك (٥ دقايق قبل)', [
+      'tous + اسم ← "تو" (tous les jours). tous لحالها ← "توس" (ils sont tous là). toutes ← "توت" دايماً.',
+      'aucun + اسم ← adjectif (aucun épisode). aucun d\'eux ← pronom. معها ne بلا pas.',
+      'chaque + اسم مفرد. chacun لحالها. tout le monde ← فعل مفرد.',
+      'بلا à ← le / la / les. à + شخص ← lui / leur. à + مكان ← y. de / كمية ← en.',
+      'depuis + مدّة (لسا مستمر). pendant + مدّة (خلصت). il y a (من). pendant que / depuis que ← فاعل وفعل.',
+      'il faut que، je ne pense pas que، avant que، bien que، pour que ← subjonctif. j\'espère que ← indicatif.',
+    ]),
+    CheatPart('🌙 الليلة', [
+      'اعمل نصين من "قراءة وسماع" (البطاقة ٧)، واقرا التركات ١ و٤ بس.',
+      'نام بكّير. ٧٠٪ بتكفي علامة منيحة.',
+    ]),
+  ]),
+  ExamCheat(DateTime(2026, 12, 18), 'الجمعة 18/12', '🎧', 'امتحان السماع', 'بتسمع مرتين. كلمات مفتاحية بس، ما بدك تكتب كل شي.', [
+    CheatPart('📌 الشكل', [
+      'تسجيل قصير (إذاعة، مقابلة، رسالة صوتية) على مواضيع الصف: أعياد، بيئة، ثقافة، نصايح.',
+      'أسئلة: choix multiple، vrai / faux، وأرقام وأوقات.',
+    ]),
+    CheatPart('🧭 شو تعمل (بالترتيب)', [
+      '١. قبل التسجيل: اقرا الأسئلة وحزّر شو بيسأل (مين؟ وين؟ متى؟ كم؟).',
+      '٢. السمعة الأولى: افهم الفكرة العامة، واكتب كلمات مفتاحية بس.',
+      '٣. السمعة التانية: جاوب وتأكد.',
+      '٤. فاتتك كلمة؟ كمّل، ما توقف وتفكّر فيها.',
+      '٥. الأرقام والأوقات: انتبه septante = 70، nonante = 90.',
+    ]),
+    CheatPart('🔎 كلمات بتنتظرها', [
+      'Saint-Nicolas (6 déc.)، Noël، le réveillon، un cadeau، une drache (مطر)، à tantôt (بعدين).',
+      'trier، réduire، en vrac، une gourde، éteindre la lumière، économiser.',
+      'un acteur، un réalisateur، un épisode، le débrief، émouvant.',
+      'les conseils: il faut que، tu devrais، je te conseille de.',
+    ]),
+    CheatPart('🌙 قبل', [
+      'اسمع ١٥ دقيقة فرنسي سهل (بودكاست أو أخبار).',
+      'جرّب نص سماع من البطاقة ٧، وما تشوف النص قبل ما تجاوب.',
+    ]),
+  ]),
+  ExamCheat(DateTime(2027, 1, 6), 'الأربعاء 6/1 (١٣:١٥ - ١٤:١٥)', '✍️', 'امتحان الكتابة', 'ساعة وحدة، حوالي ١٤٠ كلمة. أنت حافظ جملك، استعملها.', [
+    CheatPart('📌 قائمة الأستاذ (٦ أشياء لازم تبيّنها)', [
+      'اكتب للقارئ: «Chers lecteurs،» أو «Salut Luc،» (مش لـ «الأستاذ»).',
+      '٢ مرات subjonctif على الأقل (il faut que، c\'est important que، bien que).',
+      '٢ آراء: «À mon avis،» «Je trouve que…» «Je ne pense pas que + subjonctif».',
+      '٣ كلمات زمن: d\'abord، ensuite، puis، dès que، pendant que، depuis que، enfin.',
+      'indéfini (tous، chacun، aucun، plusieurs)، ونصيحة (je te conseille de، tu devrais).',
+      'gérondif لو بتقدر: en sortant، en triant، en suivant.',
+    ]),
+    CheatPart('⏱️ الساعة', [
+      '٥ دقايق: اختار الموضوع واكتب خطة من ٤ كلمات (d\'abord…).',
+      '٤٠ دقيقة: اكتب، وما توقف.',
+      '١٠ دقايق: اقرا من جديد (accents، -s مع tu، الاتفاق، الأفعال).',
+      '٥ دقايق احتياط للعدّ والعنوان.',
+    ]),
+    CheatPart('🎯 مواضيعك (البطاقة ٥)', [
+      'العيد: «Chers lecteurs…» + الخطة + «Bien que je sois loin…»',
+      'النصايح: il faut que tu écoutes… il est important que tu lises…',
+      'لوك: مطعم + فيلم + كتاب + رأيك فيهن (زدنا جملتين).',
+      'الأرض والكهربا: «Bienvenue dans notre capsule… D\'abord… En bref…»',
+    ]),
+    CheatPart('⚠️ أغلاطك المعروفة', [
+      'j\'espère qu\'on passera (مش passe). tu préfères بـ s. la lessive، la lumière مؤنث.',
+      'pendant qu\'il cherchait (مش depuis). après avoir visité (بلا j\'ai).',
+    ]),
+  ]),
+  ExamCheat(DateTime(2027, 1, 6), 'الأربعاء 6/1 الساعة ١٧:٠٠ (وحتى 8/1)', '🎤', 'الشفهي', 'ما تقرا من الورقة (هيك بيرسبوا). احكي من راسك، الأفكار عندك.', [
+    CheatPart('📌 العلامة من ١٥', [
+      'مفردات ٥ + قواعد ٥ + نطق وطلاقة ٥.',
+      'احكي واضح وبهدوء، ومش بسرعة.',
+    ]),
+    CheatPart('🧭 الخطة (٥-٧ دقايق)', [
+      '١. مقدمة: Je voudrais vous présenter… C\'est une fête qui…',
+      '٢. الأحداث: D\'abord… Ensuite, après avoir… Dès que… Enfin…',
+      '٣. نصيحة: Si un jour vous participez, il faut que vous goûtiez…',
+      '٤. رأيك: À mon avis… Bien que je sois loin de mon pays, je ne regrette rien.',
+    ]),
+    CheatPart('🗣️ إذا نسيت', [
+      'قول « Comment dire… » أو « Alors… » وكمّل بجملة تانية. ما تسكت.',
+      'استعمل جملك الجاهزة: il faut que، je pense que، c\'est important de.',
+    ]),
+    CheatPart('🎯 احضّر هالمواضيع (بتختار واحد)', [
+      '🌙 العيد (الأقوى عندك). 🗣️ نصايح لتعلم لغة. 🎬 فيلم أو كتاب. 🌍 البيئة.',
+      'تدرّب بالممتحن الذكي (البطاقة ٦)، وسجّل صوتك مرة.',
+    ]),
+  ]),
+];

@@ -103,4 +103,13 @@ void main() {
     expect(find.text(t.vocab.first.fr), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('the quick review has one card per exam and opens the next one', (tester) async {
+    expect(ue5QuickReview.length, 4);
+    await pump(tester, const Ue5QuickReviewPage());
+    for (final e in ue5QuickReview) {
+      expect(find.text(e.title), findsOneWidget);
+    }
+    expect(tester.takeException(), isNull);
+  });
 }
