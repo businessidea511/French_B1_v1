@@ -1107,7 +1107,7 @@ List<VocabTheme> ue5AllVocab() {
       ];
   final themes = [
     VocabTheme('🌍 البيئة', [...ue5ClassReading.vocab, ...lesson('Je sauvegarde la Terre'), ...text('Repair'), ..._vocabClimat]),
-    VocabTheme('🎬 الأفلام، المسلسلات، الكتب', [...lesson('Vie culturelle : livres, films, séries'), ..._vocabLivres, ..._vocabStreaming]),
+    VocabTheme('🎬 الأفلام، المسلسلات، الكتب', [for (final t in ue5ClassCulture) ...t.vocab, ...lesson('Vie culturelle : livres, films, séries'), ..._vocabLivres, ..._vocabStreaming]),
     VocabTheme('🎉 اللغات، الأعياد، التقاليد', [...lesson('Langues, fêtes et traditions'), ...text('Binche'), ..._vocabCliches]),
     VocabTheme('🌲 السياحة (Ardennes)', text('Ardennes')),
   ];
@@ -1116,3 +1116,84 @@ List<VocabTheme> ue5AllVocab() {
     for (final th in themes) VocabTheme(th.title, [for (final v in th.words) if (seen.add(v.fr)) v]),
   ];
 }
+
+/// Two more readings from the class pages « Vie culturelle » (p. 31 and p. 9).
+const ue5ClassCulture = <PracticeText>[
+  PracticeText('📺', 'Trois générations de téléspectateurs', false,
+      '''Chaque année, le temps passé devant le petit écran diminue d'environ 30 minutes par personne. Même si la soirée télé reste la première activité des Français, l'observation de trois générations d'une famille française interroge sur l'avenir de la télé.
+
+Les grands-parents
+Ce sont les plus « téléphages ». Ils passent à peu près 7 heures 30 par jour devant la télévision. Jeux, feuilletons, débats… ils sont souvent fidèles à leurs émissions préférées. Le journal télévisé de 13 heures ou de 20 heures est un moment clé de la journée.
+
+Les parents
+Il y a ceux qui ont plusieurs télévisions à la maison, et ceux qui ont un immense écran plat dans le salon. Ils y regardent du sport, des reportages, des séries documentaires, ou des films à la demande. Ils ont connu la naissance de la téléréalité et avouent regarder quelques programmes, plus par nostalgie que par intérêt.
+
+Les jeunes
+Les 15-24 ans passent plus de temps sur Internet que devant la télévision. Ils préfèrent regarder la plupart des émissions sur YouTube en replay, et visionnent un peu tout et n'importe quoi : des tutoriels, des documentaires, des publicités, des bandes-annonces… L'important, pour eux, c'est de pouvoir regarder des vidéos, n'importe où, n'importe quand, et sur n'importe quel appareil.
+
+Malgré ces différents usages, les grands évènements sportifs ou politiques diffusés en direct rassemblent toute la famille. Il est difficile de prédire l'avenir de la télé, mais ces questions peuvent nous donner des idées : Combien de temps passons-nous devant un écran ? Quel écran ? Regardons-nous des programmes seuls ou à plusieurs ? Quels types de programmes regardons-nous ?''', [
+    MockQ('Chaque année, le temps passé devant la télé…', ['augmente de 30 minutes', "diminue d'environ 30 minutes", 'ne change pas'], 1, "diminue d'environ 30 minutes par personne"),
+    MockQ('Qui regarde le plus la télévision ?', ['les grands-parents', 'les parents', 'les jeunes'], 0, 'Ce sont les plus « téléphages »'),
+    MockQ('Combien de temps les grands-parents passent-ils devant la télé ?', ['3 heures par jour', 'à peu près 7 heures 30 par jour', '7 heures 30 par semaine'], 1, 'à peu près 7 heures 30 par jour'),
+    MockQ('Pourquoi les parents regardent-ils encore la téléréalité ?', ['plus par nostalgie que par intérêt', 'plus par intérêt que par nostalgie', 'pour leurs enfants'], 0, 'الفخ: plus par nostalgie que par intérêt = حنين أكتر ما هو اهتمام.'),
+    MockQ('Vrai ou faux : les 15-24 ans passent plus de temps devant la télé que sur Internet.', _vf, 1, 'plus de temps sur Internet que devant la télévision'),
+    MockQ("Qu'est-ce qui est important pour les jeunes ?", ["regarder la télé en famille", "regarder des vidéos n'importe où et n'importe quand", 'avoir un grand écran plat'], 1, "n'importe où, n'importe quand, et sur n'importe quel appareil"),
+    MockQ("Qu'est-ce qui rassemble toute la famille ?", ['les feuilletons', 'les tutoriels', 'les grands évènements sportifs ou politiques en direct'], 2, 'diffusés en direct rassemblent toute la famille'),
+    MockQ('« quelques programmes » : « quelques » est…', _pa, 1, 'بعده اسم (programmes) ← adjectif indéfini.'),
+    MockQ("« n'importe quand » veut dire…", ['jamais', 'à tout moment', 'rarement'], 1, "n'importe quand = إيمتى ما كان."),
+  ],
+      vocab: [
+        VocabItem('le petit écran', 'التلفزيون', 'television'),
+        VocabItem('diminuer', 'يقلّ', 'to decrease'),
+        VocabItem("l'avenir", 'المستقبل', 'the future'),
+        VocabItem('téléphage', 'مدمن تلفزيون', 'a TV addict'),
+        VocabItem('un feuilleton', 'مسلسل طويل', 'a soap, a serial'),
+        VocabItem('fidèle à', 'وفيّ لـ', 'loyal to'),
+        VocabItem('le journal télévisé', 'نشرة الأخبار', 'the TV news'),
+        VocabItem('un écran plat', 'شاشة مسطّحة', 'a flat screen'),
+        VocabItem('à la demande', 'حسب الطلب', 'on demand'),
+        VocabItem('la téléréalité', 'تلفزيون الواقع', 'reality TV'),
+        VocabItem('avouer', 'يعترف', 'to admit'),
+        VocabItem('une bande-annonce', 'إعلان فيلم', 'a trailer'),
+        VocabItem("n'importe où / quand", 'وين ما كان / إيمتى ما كان', 'anywhere / anytime'),
+        VocabItem('un appareil', 'جهاز', 'a device'),
+        VocabItem('malgré', 'رغم', 'despite'),
+        VocabItem('en direct', 'مباشر', 'live'),
+        VocabItem('rassembler', 'يجمع', 'to bring together'),
+        VocabItem('prédire', 'يتنبّأ', 'to predict'),
+      ]),
+  PracticeText('📚', 'Mon blog littéraire : trois critiques', false,
+      '''A. Ce que le jour doit à la nuit, de Yasmina Khadra
+En Algérie, dans les années 30, le jeune Younes va vivre chez son oncle, un notable d'Oran marié à une Française, parce que ses parents sont trop pauvres pour lui offrir une bonne éducation. Rebaptisé Jonas, Younes intègre alors la jeunesse pied-noir de l'Algérie des années 1950. Sur fond de guerre d'Algérie, Yasmina Khadra nous parle de son pays humilié, de la beauté de ses paysages, de personnages profondément humains qui prennent des chemins différents. Je trouve que ce livre décrit très bien les émotions et la complexité d'une Histoire traumatisante pour la France et l'Algérie. Par contre, j'ai vu le film, et je ne pense pas qu'il soit à la hauteur du livre. Trop mélodramatique !
+
+B. La Malédiction du Lamantin, de Moussa Konaté
+Je suis sûr que ce polar africain va vous plaire ! Le commissaire Habib Keita et son jeune inspecteur Sosso mènent l'enquête autour de la découverte du corps d'un vieux chef et de celui de sa femme sur une île, au bord du fleuve Niger, près de Bamako. Les habitants de l'île sont persuadés que c'est Maa, le dieu du fleuve, qui est à l'origine de leur mort. Mais l'inspecteur n'est pas convaincu que ce soit la bonne explication. Le policier rationnel et éduqué « à l'école des Blancs » va devoir aller à la rencontre des habitants de cette île, des membres de l'ethnie Bozo. Cette intrigue nous fait voyager entre modernité et tradition, et c'est une lecture idéale pour occuper quelques heures d'été. Enfin, les critiques sont élogieuses !
+
+C. Les Dix enfants que Madame Ming n'a jamais eus, d'Éric-Emmanuel Schmitt
+Voici encore un joli conte que nous offre Éric-Emmanuel Schmitt. C'est l'histoire de la rencontre entre Madame Ming, qui travaille dans les toilettes d'un grand hôtel et d'un Parisien qui voyage souvent en Chine pour signer des contrats avec des magasins de jouets chinois. Au cours de ses négociations, il aime aller se réfugier dans les toilettes du Grand Hôtel. C'est là qu'il fait la connaissance de Madame Ming, avec qui il commence d'interminables conversations sur la vie, la Chine, et les dix enfants de Madame Ming. Mais croyez-vous vraiment qu'elle soit la mère de dix enfants, au pays de l'enfant unique ? Le mystère reste entier jusqu'aux dernières pages du livre. Je pense que vous apprécierez les paroles de Confucius qui incitent à la réflexion, et que vous serez séduits par le charme et la sympathie de cette mère chinoise. Un tout petit livre (115 pages) pour un grand plaisir.''', [
+    MockQ('Livre A : où se passe l\'histoire ?', ['en Algérie', 'au Mali', 'en Chine'], 0, 'En Algérie, dans les années 30'),
+    MockQ('Livre A : pourquoi Younes va-t-il chez son oncle ?', ['ses parents sont morts', 'ses parents sont trop pauvres pour lui offrir une bonne éducation', 'il veut faire la guerre'], 1, 'parce que ses parents sont trop pauvres'),
+    MockQ('Livre A : que pense l\'auteur de la critique du film ?', ['il est meilleur que le livre', 'il est moins bon que le livre', "il ne l'a pas vu"], 1, "je ne pense pas qu'il soit à la hauteur du livre"),
+    MockQ('Livre B : quel est le genre du livre ?', ['un polar', 'une biographie', 'un conte'], 0, 'ce polar africain (polar = قصة بوليسية)'),
+    MockQ("Livre B : vrai ou faux : l'inspecteur croit que le dieu du fleuve a tué le chef.", _vf, 1, "الأهالي بيصدقوا هيك، أما l'inspecteur n'est pas convaincu."),
+    MockQ('Livre C : qui sont les deux personnages ?', ['un chef et sa femme', 'Madame Ming et un Parisien', 'Younes et son oncle'], 1, "la rencontre entre Madame Ming… et d'un Parisien"),
+    MockQ("Livre C : pourquoi doute-t-on qu'elle ait dix enfants ?", ["parce qu'elle est trop jeune", "parce que c'est le pays de l'enfant unique", "parce qu'elle travaille trop"], 1, "au pays de l'enfant unique"),
+    MockQ("« je ne pense pas qu'il soit » : pourquoi « soit » ?", ['ne pas penser que + subjonctif', 'penser que + indicatif', "c'est un passé"], 0, 'رأي بالنفي ← subjonctif.'),
+    MockQ('« Je suis sûr que ce polar … vous plaire » : quel mode après « je suis sûr que » ?', ['indicatif (va)', 'subjonctif (aille)'], 0, 'أكيد ← indicatif.'),
+  ],
+      vocab: [
+        VocabItem('être à la hauteur de', 'يكون بمستوى', 'to live up to'),
+        VocabItem('par contre', 'بالمقابل', 'on the other hand'),
+        VocabItem('un polar', 'رواية بوليسية', 'a crime novel'),
+        VocabItem("mener l'enquête", 'يحقّق', 'to investigate'),
+        VocabItem('une île', 'جزيرة', 'an island'),
+        VocabItem('un fleuve', 'نهر', 'a river'),
+        VocabItem('être persuadé(e) que', 'مقتنع إنو', 'to be persuaded that'),
+        VocabItem('une intrigue', 'حبكة', 'a plot'),
+        VocabItem('élogieux / élogieuse', 'فيه مديح', 'full of praise'),
+        VocabItem('un conte', 'حكاية', 'a tale'),
+        VocabItem('interminable', 'ما بيخلص', 'endless'),
+        VocabItem('inciter à', 'يشجّع على', 'to encourage'),
+        VocabItem('être séduit(e) par', 'ينعجب بـ', 'to be charmed by'),
+      ]),
+];

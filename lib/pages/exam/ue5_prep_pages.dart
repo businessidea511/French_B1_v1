@@ -492,8 +492,9 @@ class Ue5PracticeListPage extends StatelessWidget {
       body: PageBody(children: [
         arText('نصوص عن مواضيع الصف (السياحة بفالوني، الأعياد، البيئة، السينما)، بمستوى الامتحان: عادي، مش صعب.',
             style: TextStyle(color: AppTheme.textSecondary, fontSize: 14.5, height: 1.5)),
-        SectionTitle('📄 النص اللي أخذناه بالصف'),
+        SectionTitle('📄 النصوص اللي أخذناها بالصف'),
         tile(ue5ClassReading),
+        for (final t in ue5ClassCulture) tile(t),
         SectionTitle('📚 نصوص من دروس الصف'),
         arText('كل نص معه مفردات الدرس، وأسئلة عن النطق: tous [تو] أو [توس]؟ pronom ولا adjectif؟',
             style: TextStyle(color: AppTheme.textTertiary, fontSize: 13.5, height: 1.5)),

@@ -39,6 +39,13 @@ void main() {
     }
     expect(ue5ClassReading.qs.map((q) => q.correct), [0, 1, 0, 1]);
     expect(ue5ClassReading.vocab, isNotEmpty);
+    expect(ue5ClassCulture.length, 2);
+    for (final t in ue5ClassCulture) {
+      expect(t.vocab, isNotEmpty);
+      for (final q in t.qs) {
+        expect(q.correct, inInclusiveRange(0, q.options.length - 1), reason: q.q);
+      }
+    }
     expect(ue5LessonReadings.map((t) => t.lesson).toSet().length, 3);
   });
 
