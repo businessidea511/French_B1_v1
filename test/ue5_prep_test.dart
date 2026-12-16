@@ -37,6 +37,8 @@ void main() {
     for (final t in ue5Practice.where((t) => !t.listening)) {
       expect(t.vocab.length, greaterThanOrEqualTo(8), reason: t.title);
     }
+    expect(ue5ClassReading.qs.map((q) => q.correct), [0, 1, 0, 1]);
+    expect(ue5ClassReading.vocab, isNotEmpty);
     expect(ue5LessonReadings.map((t) => t.lesson).toSet().length, 3);
   });
 

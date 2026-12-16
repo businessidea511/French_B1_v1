@@ -989,3 +989,77 @@ final ue5QuickReview = <ExamCheat>[
     ]),
   ]),
 ];
+
+/// The reading the teacher gave in class (Sauver l'environnement, UE5),
+/// with the questions of the sheet. Question d is open on paper; here it is
+/// a choice around the answer written in class.
+const ue5ClassReading = PracticeText('🌱', "Témoignage : J'ai essayé la vie 100% écolo", false,
+    '''Au lieu de partir en vacances au soleil, Françoise a consacré ses congés à réinventer son mode de vie pour devenir plus écolo.
+
+« Quand le père de mes deux fils m'a demandé s'il pouvait les emmener durant les deux mois d'été en voyage aux États-Unis, je n'ai pas sauté de joie. Deux mois sans les gamins, ça allait faire un grand vide… Mais en même temps, ils allaient vivre une aventure incroyable et moi, j'allais enfin pouvoir profiter à fond de mes trois semaines annuelles de congé. J'ai donc dressé la liste de mes projets. Réserver un all inclusive au Mexique ? Faire une cure sport et santé dans un spa select ? Rester à Bruxelles et organiser de grandes fêtes chaque soir avec mes potes ? J'étais super excitée. Puis le bon sens a pris le pas sur mes envies : j'étais fauchée.
+
+L'année avait été émotionnellement compliquée et j'avais dépensé mon argent en séances de shopping compulsives et consolatrices. Sur mon compte bancaire, il y avait juste de quoi assurer un mois ordinaire. J'étais à deux doigts de plonger dans une bouderie de longue durée quand un de mes collègues m'a parlé de son projet de simplifier sa vie. Le côté bobo-bio ne m'a jamais vraiment attirée, même si j'ai toujours été attentive aux gestes écolo de base. Mais ce qu'il m'a expliqué m'a vraiment touchée. C'est là qu'est née l'idée de consacrer mes congés à épurer, réorganiser et réinventer mon environnement, ma façon d'être et de consommer.
+
+Au début, j'ai juste envisagé quelques allers-retours à la déchetterie. Mais très vite, le projet a grandi. J'étais impatiente et je n'arrêtais pas de dresser des listes de tout ce que j'avais envie de mettre en place : nettoyage par le vide, recyclage de la déco, préparation de conserves…
+
+Je me demandais : « Par où commencer ? » La première fois que je suis allée au magasin bio de mon quartier, la caissière m'a donné la réponse à cette question : « Commencez par trier. Ne jetez pas. Donnez, vendez, recyclez. Quand vous y verrez plus clair, ça sera déjà gagné. »
+
+O.K. J'allais commencer par les garde-robes. En une après-midi, j'étais noyée sous les vêtements trop petits, jamais portés ou carrément démodés. J'ai donné la moitié et organisé un vide-dressing à prix bradés. À coup de « tout à 5 euros », en quelques heures, j'en avais récupéré près de 400. Je les ai immédiatement convertis en matériel pour installer quatre potagers en carré.
+
+Le hic, c'est que je n'avais jamais touché à une pelle de ma vie et que j'ai une peur panique des insectes. J'ai demandé à des amis de m'aider et on a passé toute une journée à installer ce qui allait devenir mon petit garde-manger. Mais une graine, ça met du temps à pousser… Tout le monde s'est moqué de moi quand, déçue, j'ai compris qu'il allait falloir patienter avant de consommer ma première salade du jardin…
+
+J'allais donc devoir me documenter pour de vrai, réfléchir au côté pratique plutôt qu'à la seule esthétique.
+
+On était à J+5 et il ne me restait que deux grosses semaines pour vraiment rectifier le tir. J'ai appelé le collègue qui m'avait inspirée. Il m'a envoyé par mail une liste de choses basiques à faire : analyser ma consommation d'eau et d'électricité et mettre en place des moyens simples pour économiser, remplacer les produits ménagers polluants par des ingrédients simples et efficaces comme le vinaigre, le bicarbonate de soude, le savon de Marseille. Acheter de la nourriture locale en grande quantité et la stocker. Penser les déplacements plus intelligemment… C'était un peu chiant, j'avoue, mais aussi très éclairant.
+
+Je me suis calmée. J'ai appliqué. Le vrai choc, ça a été quand j'ai mesuré le volume et l'impact de mes déchets. J'étais du genre à jeter mon mégot dans la haie, jusqu'à ce que j'apprenne que ça met un à deux ans à se dégrader. Une bouteille en plastique non recyclée met 400 ans à disparaître. Une pile, c'est 8 000 ans. Flippant. Jusque-là, sans penser, je croyais que tout ce qui partait avec les poubelles n'existait plus. Erreur de base… Alors j'ai recyclé. Et j'ai commencé à faire attention aux emballages (j'ai honte de le dire mais avant, quand j'achetais un melon au supermarché, je le mettais dans un sachet plastique par réflexe…). Les trois semaines se sont terminées et j'ai continué. J'ai appris à lire les étiquettes des produits conditionnés, à me passer de t-shirts achetés par dizaine, à 10 euros, mais dont la fabrication ne respecte ni la nature ni les humains qui les fabriquent. Quand les garçons sont rentrés, ils ont trouvé la maison transformée. Plus clean, plus saine, moins encombrée.
+
+(…)
+
+Ma vie a changé. Je ne prétends pas que je suis moins angoissée, ni que les soucis du quotidien ne m'atteignent pas. Mais je relativise un peu plus. Je prends le temps d'apprécier ce que j'ai. Je suis moins dépensière, plus réfléchie. Du coup, avec les garçons, l'été prochain, on va pouvoir s'offrir un beau voyage… »
+
+(Juliette Debruxelles, elle.be, 27/04/2017)''', [
+  MockQ("a) Pourquoi Juliette s'est retrouvée seule pendant ses congés annuels ?", [
+    'Parce que ses enfants étaient en vacances avec leur père pendant plusieurs semaines.',
+    'Parce que ses enfants ne voulaient plus la voir.',
+    "Parce qu'elle voulait être seule, pour se reposer après une année difficile.",
+  ], 0, "le père de mes deux fils m'a demandé s'il pouvait les emmener durant les deux mois d'été"),
+  MockQ("b) Pourquoi Juliette était fauchée (= n'avait plus d'argent) ?", [
+    'Elle avait pris trop de congés non payés.',
+    "Elle avait fait beaucoup d'achats pour se consoler.",
+    'Elle avait tout donné pour son loyer.',
+  ], 1, "j'avais dépensé mon argent en séances de shopping compulsives et consolatrices"),
+  MockQ('c) Quelle a été la première action de Juliette pour « se désencombrer » ?', [
+    "Elle s'est débarrassée de ses vêtements en les vendant ou en les donnant.",
+    'Elle a fait ses produits ménagers elle-même.',
+    'Elle a fait un potager.',
+    'Elle a acheté des poules pour avoir ses œufs.',
+    'Elle a fait un compost pour ses déchets verts.',
+  ], 0, "J'ai donné la moitié et organisé un vide-dressing. الخزانة أول، والـ potager بعدين بالمصاري."),
+  MockQ('d) Juliette a décidé de faire des potagers en carré. Mais quels étaient les deux problèmes ?', [
+    "Elle n'avait pas de jardin et elle n'avait pas d'amis.",
+    "Elle n'avait jamais touché à une pelle et elle a une peur panique des insectes.",
+    "Elle n'avait pas de temps et les graines coûtaient trop cher.",
+  ], 1, "je n'avais jamais touché à une pelle de ma vie et… j'ai une peur panique des insectes"),
+], vocab: [
+  VocabItem('les congés', 'العطلة من الشغل', 'time off work'),
+  VocabItem('les gamins', 'الولاد', 'the kids'),
+  VocabItem('le bon sens', 'المنطق', 'common sense'),
+  VocabItem('être fauché(e)', 'يكون مفلس', 'to be broke'),
+  VocabItem('être à deux doigts de', 'يكون على وشك', 'to be about to'),
+  VocabItem('une bouderie', 'زعل، حرد', 'a sulk'),
+  VocabItem('la déchetterie', 'مركز النفايات', 'the recycling centre'),
+  VocabItem('les conserves', 'المونة، أكل مخزّن', 'preserved food'),
+  VocabItem('le potager', 'بستان الخضرة', 'the vegetable garden'),
+  VocabItem('le hic', 'المشكلة', 'the catch'),
+  VocabItem('une pelle', 'رفش', 'a shovel'),
+  VocabItem('une graine', 'بزرة', 'a seed'),
+  VocabItem('les produits ménagers', 'مواد التنظيف', 'cleaning products'),
+  VocabItem('un mégot', 'عقب سيجارة', 'a cigarette butt'),
+  VocabItem('une haie', 'سياج شجر', 'a hedge'),
+  VocabItem('une pile', 'بطارية', 'a battery'),
+  VocabItem('flippant', 'بخوّف', 'scary'),
+  VocabItem('un emballage', 'تغليف', 'packaging'),
+  VocabItem('se passer de', 'يستغني عن', 'to do without'),
+  VocabItem('dépensier / dépensière', 'مصرفجي', 'a big spender'),
+]);
