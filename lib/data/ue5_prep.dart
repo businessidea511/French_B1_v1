@@ -653,6 +653,61 @@ Mais le plus beau, c'est la rencontre. Des personnes de tous les âges et de tou
         VocabItem('économiser', 'يوفّر', 'to save'),
         VocabItem('une rencontre', 'لقاء', 'a meeting'),
       ]),
+  PracticeText('🗑️', 'Les bons gestes pour réduire ses déchets', false,
+      '''Comment remplir moins sa poubelle ? Voici sept gestes simples.
+
+1. Limiter les emballages
+Pour faire les courses, on prend un cabas ou un panier. On peut acheter en vrac (les céréales, les fruits secs) ou à la coupe (le fromage, la charcuterie) et apporter ses bocaux en verre. Par contre, il vaut mieux éviter les portions individuelles, parce qu'elles produisent beaucoup d'emballages.
+
+2. Acheter la quantité juste
+Avant de partir, on regarde ce qu'il reste dans le frigo et on fait une liste. Au magasin, on suit sa liste et on fait attention aux dates de péremption. Il ne faut acheter que ce qu'on a le temps de manger.
+
+3. Cuisiner les restes
+Au lieu de jeter, on peut cuisiner : du pain perdu avec du pain rassis, un gratin avec un reste de pâtes, une ratatouille avec des légumes un peu abîmés, ou un gâteau avec des œufs qu'il faut manger vite.
+
+4. Offrir une expérience
+Pour un cadeau, pourquoi acheter un objet ? On peut offrir un abonnement de cinéma ou un séjour à la campagne. C'est plus original et plus personnel.
+
+5. Donner ou vendre
+Un objet qui ne nous sert plus peut avoir une seconde vie. On peut donner ses meubles, ses vêtements ou ses jouets à une association, ou les vendre sur Internet.
+
+6. Faire du compost
+Environ un tiers de notre poubelle est fait de déchets organiques. Avec les épluchures et les déchets du jardin, on peut faire du compost pour les plantes. Il existe même de petits composteurs pour un balcon ou une cuisine.
+
+7. Rapporter les médicaments à la pharmacie
+Il ne faut jamais jeter ses médicaments à la poubelle ou dans les toilettes. On les rapporte à la pharmacie : ils seront détruits correctement et ne pollueront pas les rivières.
+
+(Résumé en français simple d'un article de RTBF, 01/09/2016.)''', [
+    MockQ("Qu'est-ce qu'il vaut mieux éviter ?", ['acheter en vrac', 'les portions individuelles', 'les bocaux en verre'], 1, "elles produisent beaucoup d'emballages"),
+    MockQ('Cite deux choses à faire avant de partir au magasin.', ['regarder dans le frigo et faire une liste', 'faire du compost et vendre ses meubles', 'acheter un panier et des œufs'], 0, "on regarde ce qu'il reste dans le frigo et on fait une liste"),
+    MockQ('Que peut-on faire avec du pain rassis ?', ['une ratatouille', 'du pain perdu', 'du compost seulement'], 1, 'du pain perdu avec du pain rassis'),
+    MockQ('Vrai ou faux : le texte conseille d\'offrir des objets chers.', _vf, 1, 'بينصح تهدي تجربة: سينما أو عطلة بالريف.'),
+    MockQ('Quelle part de la poubelle est organique ?', ['la moitié', 'un tiers', 'un dixième'], 1, 'Environ un tiers'),
+    MockQ('Vrai ou faux : on ne peut faire du compost que si on a un jardin.', _vf, 1, 'الفخ: في composteurs صغار للبلكون أو المطبخ.'),
+    MockQ('Que fait-on des vieux médicaments ?', ['on les jette dans les toilettes', 'on les met dans le compost', 'on les rapporte à la pharmacie'], 2, 'On les rapporte à la pharmacie'),
+    MockQ('« On les rapporte à la pharmacie » : « les » remplace…', ['les médicaments', 'les toilettes', 'les rivières'], 0, 'COD: les médicaments.'),
+    MockQ('« Il ne faut acheter que ce qu\'on a le temps de manger » : « ne … que » veut dire…', ['jamais', 'seulement', 'pas encore'], 1, 'ne … que = بس.'),
+  ],
+      vocab: [
+        VocabItem('un cabas', 'كيس تسوّق قماش', 'a shopping bag'),
+        VocabItem('en vrac', 'بدون تغليف (بالوزن)', 'loose, unpackaged'),
+        VocabItem('à la coupe', 'بيتقطّع قدامك حسب طلبك', 'cut to order'),
+        VocabItem('un bocal (des bocaux)', 'مرطبان', 'a jar'),
+        VocabItem('un emballage', 'تغليف', 'packaging'),
+        VocabItem('la date de péremption', 'تاريخ انتهاء الصلاحية', 'the expiry date'),
+        VocabItem('les restes', 'الأكل اللي بيضل', 'leftovers'),
+        VocabItem('le pain rassis', 'خبز يابس', 'stale bread'),
+        VocabItem('le pain perdu', 'خبز بالبيض والحليب مقلي', 'French toast'),
+        VocabItem('abîmé(e)', 'تعبان، خربان شوي', 'damaged'),
+        VocabItem('un séjour', 'إقامة، كم يوم بمحل', 'a stay'),
+        VocabItem('une seconde vie', 'حياة تانية (استعمال من جديد)', 'a second life'),
+        VocabItem('les meubles', 'الأثاث', 'furniture'),
+        VocabItem('un tiers', 'تلت', 'a third'),
+        VocabItem('les épluchures', 'القشر', 'peelings'),
+        VocabItem('rapporter', 'يرجّع', 'to take back'),
+        VocabItem('les médicaments', 'الأدوية', 'medicines'),
+        VocabItem('détruire', 'يتلف', 'to destroy'),
+      ]),
   // ─── Listening ───
   PracticeText('🎄', 'Le Village de Noël de Liège', true,
       '''Bonjour à tous et bienvenue dans notre émission « Sortir en Wallonie ». Aujourd'hui, nous parlons du Village de Noël de Liège, le plus ancien et le plus grand marché de Noël de Belgique. Il existe depuis 1986. Cette année, il est ouvert du 21 novembre au 30 décembre, tous les jours de onze heures à vingt-deux heures. Vous y trouverez environ deux cents chalets, sur la place Saint-Lambert et la place du Marché. Qu'est-ce qu'on peut y manger ? Le fameux péket, une boisson typique de Liège, mais aussi des gaufres, des marrons chauds et du vin chaud. Pour les enfants, il y a une grande roue et une patinoire. Notre conseil : venez en semaine, car le samedi, il y a énormément de monde. Et pour l'environnement, prenez le bus ou le train : il est très difficile de se garer au centre-ville !''', [
@@ -1106,7 +1161,7 @@ List<VocabTheme> ue5AllVocab() {
         for (final t in ue5Practice.where((t) => t.title.contains(word))) ...t.vocab,
       ];
   final themes = [
-    VocabTheme('🌍 البيئة', [...ue5ClassReading.vocab, ...lesson('Je sauvegarde la Terre'), ...text('Repair'), ..._vocabClimat]),
+    VocabTheme('🌍 البيئة', [...ue5ClassReading.vocab, ...lesson('Je sauvegarde la Terre'), ...text('Repair'), ...text('réduire ses déchets'), ..._vocabClimat]),
     VocabTheme('🎬 الأفلام، المسلسلات، الكتب', [for (final t in ue5ClassCulture) ...t.vocab, ...lesson('Vie culturelle : livres, films, séries'), ..._vocabLivres, ..._vocabStreaming]),
     VocabTheme('🎉 اللغات، الأعياد، التقاليد', [...lesson('Langues, fêtes et traditions'), ...text('Binche'), ..._vocabCliches]),
     VocabTheme('🌲 السياحة (Ardennes)', text('Ardennes')),
