@@ -1063,3 +1063,56 @@ Ma vie a changé. Je ne prétends pas que je suis moins angoissée, ni que les s
   VocabItem('se passer de', 'يستغني عن', 'to do without'),
   VocabItem('dépensier / dépensière', 'مصرفجي', 'a big spender'),
 ]);
+
+/// Words for the subjects on the teacher's sheet that have no reading text.
+const _vocabCliches = <VocabItem>[
+  VocabItem('un cliché', 'صورة نمطية', 'a cliché'),
+  VocabItem('un préjugé', 'حكم مسبق', 'a prejudice'),
+  VocabItem('généraliser', 'يعمّم', 'to generalise'),
+  VocabItem("ce n'est pas vrai que", 'مش صحيح إنو', "it isn't true that"),
+];
+const _vocabLivres = <VocabItem>[
+  VocabItem('un roman', 'رواية', 'a novel'),
+  VocabItem('un auteur', 'كاتب، مؤلّف', 'an author'),
+  VocabItem('un personnage', 'شخصية بالقصة', 'a character'),
+  VocabItem('captivant(e)', 'مشوّق', 'gripping'),
+  VocabItem('ennuyeux / ennuyeuse', 'مملّ', 'boring'),
+];
+const _vocabStreaming = <VocabItem>[
+  VocabItem('une plateforme', 'منصة', 'a platform'),
+  VocabItem('un abonnement', 'اشتراك', 'a subscription'),
+  VocabItem('une chaîne', 'قناة', 'a channel'),
+  VocabItem('disparaître', 'يختفي', 'to disappear'),
+];
+const _vocabClimat = <VocabItem>[
+  VocabItem('une manifestation', 'مظاهرة', 'a demonstration'),
+  VocabItem('manifester', 'يتظاهر', 'to demonstrate'),
+  VocabItem('le réchauffement (climatique)', 'الاحتباس الحراري', 'global warming'),
+  VocabItem("s'engager", 'يلتزم، يشارك بقضية', 'to get involved'),
+];
+
+class VocabTheme {
+  final String title;
+  final List<VocabItem> words;
+  const VocabTheme(this.title, this.words);
+}
+
+/// Every hard word of the reading texts in one place, by theme, each once.
+List<VocabTheme> ue5AllVocab() {
+  List<VocabItem> lesson(String name) => [
+        for (final t in ue5LessonReadings.where((t) => t.lesson == name)) ...t.vocab,
+      ];
+  List<VocabItem> text(String word) => [
+        for (final t in ue5Practice.where((t) => t.title.contains(word))) ...t.vocab,
+      ];
+  final themes = [
+    VocabTheme('🌍 البيئة', [...ue5ClassReading.vocab, ...lesson('Je sauvegarde la Terre'), ...text('Repair'), ..._vocabClimat]),
+    VocabTheme('🎬 الأفلام، المسلسلات، الكتب', [...lesson('Vie culturelle : livres, films, séries'), ..._vocabLivres, ..._vocabStreaming]),
+    VocabTheme('🎉 اللغات، الأعياد، التقاليد', [...lesson('Langues, fêtes et traditions'), ...text('Binche'), ..._vocabCliches]),
+    VocabTheme('🌲 السياحة (Ardennes)', text('Ardennes')),
+  ];
+  final seen = <String>{};
+  return [
+    for (final th in themes) VocabTheme(th.title, [for (final v in th.words) if (seen.add(v.fr)) v]),
+  ];
+}

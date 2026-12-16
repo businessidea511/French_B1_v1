@@ -117,4 +117,14 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('all the vocabulary is on one page, each word once', (tester) async {
+    final words = ue5AllVocab().expand((t) => t.words).map((v) => v.fr).toList();
+    expect(words.toSet().length, words.length);
+    expect(words, containsAll(['un préjugé', 'un roman', 'un abonnement', 'manifester', 'le hic', 'un tambour', 'une randonnée']));
+    await pump(tester, const Ue5VocabPage());
+    expect(find.textContaining('البيئة'), findsWidgets);
+    expect(find.text('les congés'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

@@ -769,3 +769,65 @@ class Ue5QuickReviewPage extends StatelessWidget {
     );
   }
 }
+
+// ─── All the vocabulary in one place ────────────────────────────────────────
+class Ue5VocabPage extends StatelessWidget {
+  const Ue5VocabPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = context.watch<LanguageProvider>().currentLanguage;
+    Widget meaning(VocabItem v) {
+      final style = TextStyle(color: AppTheme.textSecondary, fontSize: 14);
+      if (lang == AppLanguage.arabic) return arText('(${v.ar})', style: style);
+      if (lang == AppLanguage.english) return Text('(${v.en})', style: style);
+      if (lang == AppLanguage.french) return const SizedBox.shrink();
+      return TranslatedText(v.en, style: style);
+    }
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('📚 المفردات')),
+      body: PageBody(children: [
+        for (final (i, th) in ue5AllVocab().indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: GlassCard(
+              radius: 18,
+              padding: EdgeInsets.zero,
+              child: Theme(
+                data: ThemeData(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  initiallyExpanded: i == 0,
+                  tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+                  childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                  expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                  title: arText('${th.title}  ·  ${th.words.length} كلمة', style: TextStyle(fontWeight: FontWeight.w900, color: AppTheme.textPrimary)),
+                  children: [
+                    for (final v in th.words)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4),
+                        child: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Row(children: [
+                            IconButton(
+                              icon: Icon(Icons.volume_up_rounded, size: 20, color: AppTheme.primary),
+                              onPressed: () => TtsService.instance.speak(v.fr, rate: 0.85),
+                            ),
+                            Expanded(
+                              child: Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                                Text(v.fr, style: TextStyle(fontWeight: FontWeight.w800, color: AppTheme.textPrimary, fontSize: 15)),
+                                meaning(v),
+                              ]),
+                            ),
+                          ]),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+}
