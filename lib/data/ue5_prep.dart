@@ -1168,6 +1168,10 @@ const _vocabBenevolat = <VocabItem>[
   VocabItem('Elles se sentent utiles et les enfants aiment écouter leurs histoires.', 'بيحسوا إنهم مفيدين، والأولاد بيحبوا يسمعوا قصصهم.', 'They feel useful and the children like listening to their stories.'),
 ];
 const _vocabEcoListen = <VocabItem>[
+  VocabItem('Il faut éteindre la lumière avant de sortir et utiliser moins de plastique.', 'لازم نطفّي الضو قبل ما نطلع ونستعمل بلاستيك أقل.', 'We must turn off the light before going out and use less plastic.'),
+  VocabItem('Il est important d\'éteindre la lumière avant de sortir et d\'utiliser moins de plastique.', 'من المهم نطفّي الضو قبل ما نطلع ونستعمل بلاستيك أقل.', 'It is important to turn off the light before going out and to use less plastic.'),
+  VocabItem('Éteins la lumière avant de sortir. Utilise moins de plastique.', 'طفّي الضو قبل ما تطلع. استعمل بلاستيك أقل. (أمر لشخص واحد)', 'Turn off the light before going out. Use less plastic. (to one person)'),
+  VocabItem('Éteignez la lumière avant de sortir. Utilisez moins de plastique.', 'طفّوا الضو قبل ما تطلعوا. استعملوا بلاستيك أقل. (أمر لجماعة أو بشكل رسمي)', 'Turn off the light before going out. Use less plastic. (to several people / formal)'),
   VocabItem('Éteignez la lumière avant de sortir.', 'طفّوا الضو قبل ما تطلعوا.', 'Turn off the light before going out.'),
   VocabItem('Utilisez moins de plastique.', 'استعملوا بلاستيك أقل.', 'Use less plastic.'),
   VocabItem('Allez vous promener à pied plutôt qu\'en voiture.', 'روحوا تتمشّوا مشي بدل السيارة.', 'Go for a walk instead of taking the car.'),
