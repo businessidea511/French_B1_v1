@@ -284,6 +284,13 @@ const ue5OralTopics = [
     'Pensez-vous qu\'il y a des combats plus urgents que la défense de l\'environnement ?',
     'D\'accord ou pas d\'accord : « L\'écologie est un problème de riches. »',
   ]),
+  Ue5OralTopic('🤝', 'Le bénévolat : des seniors qui lisent des histoires aux enfants', [
+    'Pensez-vous que les personnes âgées doivent faire du bénévolat ? Pourquoi ?',
+    'Quels sont les avantages pour les enfants ? Et pour les seniors ?',
+    'Connaissez-vous une association où des bénévoles lisent des histoires aux enfants ?',
+    'Avez-vous déjà été bénévole ? Aimeriez-vous le devenir ?',
+    'Dans votre pays, les grands-parents racontent-ils des histoires aux petits-enfants ?',
+  ]),
 ];
 
 /// The practice exam with the UE 5 exam sheet's themes, grammar and writing subjects.
