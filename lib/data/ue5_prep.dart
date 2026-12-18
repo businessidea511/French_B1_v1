@@ -737,6 +737,21 @@ Il ne faut jamais jeter ses médicaments à la poubelle ou dans les toilettes. O
     MockQ('Vrai ou faux : son mari a tout de suite aimé l\'idée.', _vf, 1, 'il était un peu sceptique au début'),
     MockQ('Quel est son conseil ?', ['tout changer en même temps', 'commencer par un seul geste', 'ne rien changer'], 1, 'Commencez par un seul geste'),
   ]),
+  PracticeText('📖', 'Lire et faire lire : des retraités qui racontent des histoires', true,
+      '''Lire et faire lire est une association soutenue par l'Éducation nationale, de nombreuses entreprises et cent soixante-dix écrivains. Elle propose aux personnes de plus de cinquante ans d'enchanter leur quotidien en racontant des histoires aux enfants.
+
+Des séances de lecture ont lieu chaque semaine, en petits groupes de deux à six enfants volontaires, pendant toute l'année scolaire. Le but est de donner le plaisir des livres, de faire découvrir des histoires et de développer l'expression orale des enfants.
+
+Dans le département, plus de deux cents bénévoles interviennent dans une centaine de structures : des crèches, des écoles, des bibliothèques, des centres de loisirs et des centres hospitaliers. Mais, comme l'expliquent les organisatrices, on manque de bénévoles en milieu rural. Elles ont donc invité une vingtaine de grands-pères et de grands-mères pour faire appel aux personnes disponibles. Les bénévoles sont accompagnés et formés régulièrement.''', [
+    MockQ('Qui peut devenir bénévole ?', ['les enfants', 'les personnes de plus de 50 ans', 'les écrivains seulement'], 1, 'les personnes de plus de cinquante ans'),
+    MockQ('Que font les bénévoles ?', ['ils racontent des histoires aux enfants', 'ils réparent des objets', 'ils donnent des cours de maths'], 0, 'racontant des histoires aux enfants'),
+    MockQ('Combien d\'enfants y a-t-il dans un groupe ?', ['un seul', 'de 2 à 6', 'plus de 20'], 1, 'de deux à six enfants'),
+    MockQ('Les séances ont lieu...', ['une fois par an', 'chaque semaine', 'chaque mois'], 1, 'chaque semaine'),
+    MockQ('Combien d\'écrivains soutiennent l\'association ?', ['70', '107', '170'], 2, 'cent soixante-dix écrivains'),
+    MockQ('Combien de bénévoles interviennent dans le département ?', ['plus de 20', 'plus de 100', 'plus de 200'], 2, 'plus de deux cents bénévoles'),
+    MockQ('Où manque-t-on de bénévoles ?', ['en ville', 'en milieu rural', 'à l\'étranger'], 1, 'on manque de bénévoles en milieu rural'),
+    MockQ('Vrai ou faux : les bénévoles sont formés régulièrement.', _vf, 0, 'accompagnés et formés régulièrement'),
+  ]),
   PracticeText('🎬', 'Message : une sortie au cinéma', true,
       '''Salut Karim, c'est Julie ! J'espère que tu vas bien. Je t'appelle parce qu'on organise une sortie au cinéma vendredi soir avec Marco et Lina. On voudrait voir le nouveau film des frères Dardenne, tu sais, les réalisateurs belges qui ont gagné deux Palmes d'or à Cannes. L'histoire se passe à Seraing, près de Liège : c'est l'histoire d'une jeune mère qui cherche du travail. Il paraît qu'il est très émouvant. La séance commence à vingt heures quinze, au cinéma Sauvenière. Je propose qu'on se retrouve à dix-neuf heures trente devant le cinéma, comme ça on a le temps de prendre un verre. Les places coûtent neuf euros, mais avec ta carte d'étudiant, c'est seulement six euros. Est-ce que tu peux me répondre avant jeudi pour que je réserve les places ? Bisous, à bientôt !''', [
     MockQ('Pourquoi Julie appelle-t-elle Karim ?', ['pour un anniversaire', 'pour une sortie au cinéma', 'pour un examen'], 1, 'une sortie au cinéma vendredi soir'),
